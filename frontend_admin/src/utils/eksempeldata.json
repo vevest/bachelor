@@ -1,0 +1,293 @@
+[
+  {
+    "service_pk": "service-001",
+    "service_slug": "mariatjenesten",
+    "organisation_fk": "org-001",
+    "service_name": "Mariatjenesten",
+    "service_logo": "/icons/logos/kirkens_korshaer_2.png",
+    "service_is_open": true,
+    "service_open_until": "18:00",
+    "service_accommodations": [
+      {
+        "id": "4",
+        "label": "Laundry access",
+        "icon": "laundry"
+      },
+      {
+        "id": "7",
+        "label": "Legal advice",
+        "icon": "advice"
+      },
+      {
+        "id": "1",
+        "label": "Hot meal",
+        "icon": "meal"
+      }
+    ],
+    "service_street": "Istegade",
+    "service_street_number": "20",
+    "service_zip": "1650",
+    "service_city": "København V",
+    "service_phone": "+45 51834710",
+    "service_email": "mariatjenesten@kirkenskorshaer.dk",
+    "service_needs_cpr": false,
+    "service_website": "https://kirkenskorshaer.dk/sociale-tilbud/kirkens-korshaer-mariatjenesten/",
+    "service_cvr": "82883711",
+    "created_at": "2026-11-13T09:00:00Z",
+    "updated_at": "2026-11-13T09:00:00Z",
+    "deleted_at": null,
+    "service_description": "The Mariatjenesten in Vesterbro is a day shelter and counselling service offering the possibility to be part of a social community. It provides a space where even the most marginalised can find belonging and support.",
+    "opening_hours": {
+      "weekly": {
+        "1": [
+          {
+            "opens": "18:00",
+            "closes": "22:00"
+          }
+        ],
+        "2": [
+          {
+            "opens": "12:00",
+            "closes": "16:00"
+          }
+        ],
+        "3": [
+          {
+            "opens": "12:00",
+            "closes": "16:00"
+          },
+          {
+            "opens": "18:00",
+            "closes": "22:00"
+          }
+        ],
+        "4": [
+          {
+            "opens": "18:00",
+            "closes": "22:00"
+          }
+        ],
+        "5": [
+          {
+            "opens": "12:00",
+            "closes": "16:00"
+          }
+        ],
+        "6": [],
+        "0": []
+      }
+    },
+    "service_news": [
+      {
+        "title": "New opening hours",
+        "date": "2026-11-15",
+        "description": "We have updated our opening hours for the winter season."
+      },
+      {
+        "title": "Christmas event",
+        "date": "2026-11-10",
+        "description": "Join us for our annual Christmas event."
+      }
+    ],
+    "service_long": "12.56036372449081",
+    "service_lat": "55.671837787169125"
+  },
+  {
+    "service_pk": "service-002",
+    "service_slug": "shelter-in-hilleroedgade",
+    "organisation_fk": "org-001",
+    "service_name": "Shelter in Hillerødgade",
+    "service_logo": "/icons/logos/kirkens_korshaer_2.png",
+    "service_is_open": false,
+    "service_open_until": null,
+    "service_accommodations": [
+      {
+        "id": "3",
+        "label": "Hot shower",
+        "icon": "shower"
+      },
+      {
+        "id": "7",
+        "label": "Legal advice",
+        "icon": "advice"
+      },
+      {
+        "id": "5",
+        "label": "Warm clothes",
+        "icon": "clothes"
+      }
+    ],
+    "service_street": "Hillerødgade",
+    "service_street_number": "62-64",
+    "service_zip": "2200",
+    "service_city": "København N",
+    "service_phone": "+45 38348125",
+    "service_email": "hilleroedgade@kirkenskorshaer.dk",
+    "service_needs_cpr": true,
+    "service_website": "https://kirkenskorshaer.dk/sociale-tilbud/kirkens-korshaer-herberg-hilleroedgade/",
+    "service_cvr": "00000002",
+    "created_at": "2026-11-13T09:15:00Z",
+    "updated_at": "2026-11-13T10:30:00Z",
+    "deleted_at": null,
+    "service_description": "The shelter offers temporary accommodation to people with specific social problems who do not have, or cannot stay in, their own homes, and who are in need of support, care, and subsequent assistance.",
+    "opening_hours": {
+      "weekly": {
+        "1": [
+          {
+            "opens": "00:00",
+            "closes": "00:00"
+          }
+        ],
+        "2": [
+          {
+            "opens": "00:00",
+            "closes": "00:00"
+          }
+        ],
+        "3": [
+          {
+            "opens": "00:00",
+            "closes": "00:00"
+          }
+        ],
+        "4": [
+          {
+            "opens": "00:00",
+            "closes": "00:00"
+          }
+        ],
+        "5": [
+          {
+            "opens": "00:00",
+            "closes": "00:00"
+          }
+        ],
+        "6": [
+          {
+            "opens": "00:00",
+            "closes": "00:00"
+          }
+        ],
+        "0": [
+          {
+            "opens": "00:00",
+            "closes": "00:00"
+          }
+        ]
+      }
+    },
+    "service_news": [
+      {
+        "title": "New opening hours",
+        "date": "2026-11-15",
+        "description": "We have updated our opening hours for the winter season."
+      },
+      {
+        "title": "Christmas event",
+        "date": "2026-11-10",
+        "description": "Join us for our annual Christmas event."
+      }
+    ],
+    "service_long": "12.531774982164166",
+    "service_lat": "55.69707580186644"
+  },
+  {
+    "service_pk": "service-003",
+    "service_slug": "emergency-night-shelter-hellig-kors-kirke",
+    "organisation_fk": "org-002",
+    "service_name": "Emergency Night Shelter in Copenhagen - Hellig Kors Kirke",
+    "service_logo": "/icons/logos/kirkens_korshaer_2.png",
+    "service_is_open": true,
+    "service_open_until": "20:00",
+    "service_accommodations": [
+      {
+        "id": "2",
+        "label": "Place to sleep",
+        "icon": "shelter"
+      },
+      {
+        "id": "6",
+        "label": "Healtcare",
+        "icon": "health"
+      },
+      {
+        "id": "3",
+        "label": "Hot shower",
+        "icon": "shower"
+      }
+    ],
+    "service_street": "Kapelvej",
+    "service_street_number": "38",
+    "service_zip": "2200",
+    "service_city": "København N",
+    "service_phone": "+45 20411163",
+    "service_email": "s.kristiansen@kirkenskorshaer.dk ",
+    "service_needs_cpr": false,
+    "service_website": "https://kirkenskorshaer.dk/sociale-tilbud/emergency-night-shelter-hellig-kors-kirke/",
+    "service_cvr": "00000003",
+    "created_at": "2026-11-13T09:30:00Z",
+    "updated_at": "2026-11-13T09:30:00Z",
+    "deleted_at": null,
+    "service_description": "The emergency night shelter at Hellig Kors Church is an overnight service available throughout the winter season. It provides shelter for the night for 40 vulnerable individuals. The shelter offers emergency overnight accommodation to vulnerable people. It also facilitates connections to other relevant services that users need help accessing- such as hospitals, psychiatric care, medical clinics, physiotherapy, detoxification programs, legal advice, and more. The opening hours are only valid during the winter months.",
+    "opening_hours": {
+      "weekly": {
+        "1": [
+          {
+            "opens": "22:00",
+            "closes": "06:45"
+          }
+        ],
+        "2": [
+          {
+            "opens": "22:00",
+            "closes": "06:45"
+          }
+        ],
+        "3": [
+          {
+            "opens": "22:00",
+            "closes": "06:45"
+          }
+        ],
+        "4": [
+          {
+            "opens": "22:00",
+            "closes": "06:45"
+          }
+        ],
+        "5": [
+          {
+            "opens": "22:00",
+            "closes": "06:45"
+          }
+        ],
+        "6": [
+          {
+            "opens": "22:00",
+            "closes": "06:45"
+          }
+        ],
+        "0": [
+          {
+            "opens": "22:00",
+            "closes": "06:45"
+          }
+        ]
+      }
+    },
+    "service_news": [
+      {
+        "title": "New opening hours",
+        "date": "2026-11-15",
+        "description": "We have updated our opening hours for the winter season."
+      },
+      {
+        "title": "Christmas event",
+        "date": "2026-11-10",
+        "description": "Join us for our annual Christmas event."
+      }
+    ],
+    "service_long": "12.55141756682027",
+    "service_lat": "55.68783759661694"
+  }
+]

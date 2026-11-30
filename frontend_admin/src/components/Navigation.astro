@@ -1,0 +1,20 @@
+---
+import { BottomNavigation } from "webcoreui/astro";
+const items = [
+    {
+        icon: 'home',
+        name: 'Feed'
+    },
+    {
+        icon: 'order',
+        name: 'Dashboard'
+    },
+    {
+        icon: 'plus',
+        name: 'Posts'
+    }
+]
+
+---
+
+<BottomNavigation items={items}></BottomNavigation>

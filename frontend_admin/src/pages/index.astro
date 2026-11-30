@@ -1,5 +1,12 @@
 ---
+
 import Layout from "../layouts/Layout.astro";
+import type { service } from "../types/service.type";
+import services from '../utils/eksempeldata.json'
+import FeedWrapper from "../components/FeedWrapper"
+const serviceList: service[] = services
 ---
 
-<Layout />
+<Layout>
+   <FeedWrapper services={serviceList} client:load></FeedWrapper>
+</Layout>

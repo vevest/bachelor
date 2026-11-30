@@ -1,3 +1,8 @@
+---
+import { Grid } from "webcoreui/astro";
+import Navigation from "../components/Navigation.astro";
+import "../styles.scss";
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -9,7 +14,13 @@
     <title></title>
   </head>
   <body>
-    <slot />
+    <Grid>
+         <slot />
+    <div class="spacer"></div>
+    </Grid>
+ 
+    <Navigation></Navigation>
+    
   </body>
 </html>
 
@@ -19,5 +30,8 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+  }
+  .spacer{
+        height: 75px;
   }
 </style>
