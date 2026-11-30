@@ -1,15 +1,12 @@
 ---
-import { Grid } from "webcoreui/astro";
-import ServiceCard from "../components/ServiceCard";
+
 import Layout from "../layouts/Layout.astro";
 import type { service } from "../types/service.type";
 import services from '../utils/eksempeldata.json'
+import FeedWrapper from "../components/FeedWrapper"
 const serviceList: service[] = services
 ---
 
 <Layout>
-    <Grid>
-      {serviceList.map((service)=>{return <ServiceCard service={service} client:load></ServiceCard>})}
-  
-    </Grid>
+   <FeedWrapper services={serviceList} client:load></FeedWrapper>
 </Layout>

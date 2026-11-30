@@ -1,4 +1,4 @@
-import { Button, Card, Grid, Input } from "webcoreui/react";
+import { Button, Card, Grid, Input, OTPInput } from "webcoreui/react";
 
 export default function SignupForm() {
   return (
@@ -7,7 +7,7 @@ export default function SignupForm() {
 
       <form>
         <Grid>
-          <Input type="text" placeholder="" label="One time code" />
+          <OTPInput length={5}></OTPInput>
           <Input type="text" placeholder="" label="Username" />
           <Input type="text" placeholder="" label="Email" />
           <Input type="text" placeholder="" label="Password" />

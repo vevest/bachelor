@@ -1,9 +1,11 @@
 import { Button, Card, Flex, Grid, List } from "webcoreui/react";
 import type { service } from "../types/service.type";
 import OpeningHoursToday from "./OpenUntil";
+import { useEffect, useState } from "react";
 
 export default function ServiceCard({ service }: { service: service }) {
   const address = `${service.service_street} ${service.service_street_number}, ${service.service_zip} ${service.service_city}`;
+  const [openingHours, setOpeningHours] = useState([{ items: [{ name: "" }] }]);
   const list = [
     {
       items: [
@@ -13,6 +15,36 @@ export default function ServiceCard({ service }: { service: service }) {
       ],
     },
   ];
+  //! Temporary
+  const weekdayDictionary = [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+  ];
+  //! Temporary
+  useEffect(() => {
+    console.log(service);
+    if (service) {
+      setOpeningHours([
+        {
+          items: Object.entries(service.opening_hours.weekly)
+            .map((e) => {
+              if (e[1].length == 0) {
+                return "";
+              }
+              return `${weekdayDictionary[Number(e[0])]}: ${e[1][0]["opens"]}-${e[1][0]["closes"]}`;
+            })
+            .map((e) => {
+              return { name: e };
+            }),
+        },
+      ]);
+    }
+  }, [service]);
   return (
     <Card>
       <Grid>
@@ -27,7 +59,12 @@ export default function ServiceCard({ service }: { service: service }) {
             <Card>
               <p>{service.service_description}</p>
             </Card>
-            <Card></Card>
+
+            {openingHours[0].items.length > 1 ? (
+              <List itemGroups={openingHours}></List>
+            ) : (
+              false
+            )}
           </Grid>
 
           <List itemGroups={list}></List>
