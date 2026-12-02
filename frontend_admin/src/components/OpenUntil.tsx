@@ -19,7 +19,7 @@ export default function OpeningHoursToday({
     <Flex>
       {todaysOpeningHours.map((hours) => {
         return (
-          <Badge>
+          <Badge key={`openingHours${Number(Math.random().toFixed(2)) * 10}`}>
             today: {hours.opens}-{hours.closes}
           </Badge>
         );
