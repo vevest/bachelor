@@ -32,11 +32,5 @@ services:
       MYSQL_ROOT_PASSWORD: password
     ports:
       - 8080:80
-
 volumes:
   mariadb_data:
-  arango_data:
-
-networks:
-  arango-network:
-    driver: bridge
