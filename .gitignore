@@ -24,3 +24,7 @@ pnpm-debug.log*
 .idea/
 
 .venv/
+
+# Python compiled files
+*.pyc
+__pycache__/
