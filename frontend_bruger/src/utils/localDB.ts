@@ -1,20 +1,21 @@
-import type { localSettings } from "../types/localStettings.type";
+import type { localSettings } from "../types/localSettings.type";
 
 export function openSettingsDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open("local-settings", 1);
 
-    request.onupgradeneeded = () => {
-      request.result.createObjectStore("settings");
+     request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains("settings")) {
+        request.result.createObjectStore("settings");
+      }
     };
-
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
   });
 }
 
 async function withSettings<T>(
-  mode: IDBTransactionMode,
+   mode: IDBTransactionMode,
   run: (store: IDBObjectStore) => IDBRequest<T>,
 ): Promise<T> {
   const db = await openSettingsDb();
@@ -24,7 +25,12 @@ async function withSettings<T>(
       const transaction = db.transaction("settings", mode);
       const request = run(transaction.objectStore("settings"));
 
-      transaction.oncomplete = () => resolve(request.result);
+      transaction.oncomplete = () => 
+        resolve(request.result);
+      
+      transaction.onerror = () =>
+        reject(transaction.error ?? new Error("Settings transaction failed"));
+     
       transaction.onabort = () =>
         reject(transaction.error ?? new Error("Settings transaction aborted"));
     });
@@ -47,31 +53,25 @@ export async function setSetting<K extends keyof localSettings>(
 }
 
 export async function setCheckboxSetting(
-  key: "situation" | "accommodations",
   id: string,
   checked: boolean,
 ): Promise<void> {
-  const current = await getSetting(key);
+  const current = await getSetting("accommodations");
 
-  await setSetting(key, {
+  await setSetting("accommodations", {
     ...current,
     [id]: checked,
   });
 }
 
-export async function settingsValid() {
-  if (
-    (await getSetting("accommodations")) !== undefined ||
-    (await getSetting("situation")) !== undefined
-  ) {
-  return true
-  } else if (
-    (await getSetting("accommodations")) === undefined ||
-    (await getSetting("situation")) === undefined ||
-    (await getSetting("language")) === undefined
-  ) {
-return false
-  } else {
-    return;
-  }
+export async function settingsValid(): Promise<boolean> {
+  const language = await getSetting("language");
+  const accommodations = await getSetting("accommodations");
+  const introCompleted = await getSetting("introCompleted");
+
+return (
+   language !== undefined &&
+   accommodations !== undefined &&
+   introCompleted === true
+  );
 }

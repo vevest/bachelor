@@ -13,6 +13,7 @@ from functools import wraps
 from icecream import ic
 ic.configureOutput(prefix=f'----- | ', includeContext=True)
 
+############# Connect to DB #################
 def db():
     try:
         db = mysql.connector.connect(
@@ -38,3 +39,45 @@ def no_cache(view):
         response.headers["Expires"] = "0"
         return response
     return no_cache_view
+
+
+###################### Validate JSON #########################
+def validate_json():
+    filters = request.get_json(silent=True)
+
+    if not isinstance(filters, dict):
+        raise Exception("Invalid JSON filters", 400)
+
+    return filters
+
+
+###################### Validate language #########################
+ALLOWED_LANGUAGES = {"bg", "da", "en", "es", "pl", "ro"}
+def validate_language(filters):
+    language = filters.get("language", "en")
+
+    if not isinstance(language, str):
+        raise Exception("Invalid language", 400)
+
+    if language not in ALLOWED_LANGUAGES:
+        raise Exception("Invalid language", 400)
+
+    return language
+
+
+###################### Validate accommodations #########################
+ALLOWED_ACCOMMODATIONS = set(range(1, 9))
+def validate_accommodations(filters):
+    accommodations = filters.get("accommodations", [])
+    
+    if not isinstance(accommodations, list):
+        raise Exception("Invalid accommodations", 400)
+
+    if not all(isinstance(accommodation, str) and accommodation.isascii() and accommodation.isdecimal() for accommodation in accommodations):
+        raise Exception("Invalid accommodation ID", 400)
+
+    accommodation_ids = sorted(set( int(accommodation) for accommodation in accommodations))
+    
+    if not set(accommodation_ids).issubset(ALLOWED_ACCOMMODATIONS):
+        raise Exception("Invalid accommodation ID", 400)
+    return accommodation_ids

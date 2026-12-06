@@ -1,32 +1,33 @@
 import { useEffect, useState } from "react";
 import { Card, Checkbox } from "webcoreui/react";
-import { getSetting, setSetting } from "../utils/localDB";
-import { setCheckboxSetting } from "../utils/localDB";
+import { getSetting, setCheckboxSetting } from "../utils/localDB";
+
 type CheckboxCardProps = {
   label: string;
-  type: "accommodations" | "situation";
   value: string;
-  checked?: boolean;
 };
 
 export default function CheckboxCard(props: CheckboxCardProps) {
-  const [checked, setCheckbox] = useState(false);
-  useEffect(() => {}, []);
+  const [checked, setChecked] = useState(false);
+
+   // Load saved preference from IndexedDB
+  useEffect(() => {
+    getSetting("accommodations").then((accommodations) => {
+      setChecked(accommodations?.[props.value] ?? false);
+    })
+    .catch(console.error);
+  }, [props.value]);
+
   return (
     <Card>
-      <Checkbox
-        label={props.label}
-        value={props.value}
-        checked={props.checked ?? false}
+      <Checkbox 
+        label={props.label} 
+        value={props.value} 
+        checked={checked} 
         onChange={(e) => {
-          void setCheckboxSetting(
-            props.type,
-            props.value,
-            e.currentTarget.checked,
-          ).catch(console.error);
-        }}
-        onClick={(e) => {
-          setCheckbox(e.currentTarget.checked);
+          const isChecked = e.currentTarget.checked;
+           setChecked(isChecked);
+           void setCheckboxSetting(props.value, isChecked).catch(console.error);
         }}
       />
     </Card>

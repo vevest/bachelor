@@ -5,7 +5,7 @@ import LanguageSelect from "./LanguageSelect";
 import { getSetting, setSetting } from "../utils/localDB";
 import { situations } from "../types/situation.type";
 import { accommodations } from "../types/accommodation.type";
-import type { localSettings } from "../types/localStettings.type";
+import type { localSettings } from "../types/localSettings.type";
 
 export default function SettingsDashboard() {
   const [settings, setSettings] = useState<localSettings | null>(null);

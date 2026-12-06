@@ -33,3 +33,20 @@ export type service = {
     service_long: string
     service_lat: string
 }
+
+export type ServiceResult = {
+  service_pk: string;
+  service_name: string;
+  service_street: string;
+  service_street_number: string;
+  service_zip: string;
+  service_city: string;
+  service_description: string | null;
+  match_count: number;
+  service_accommodations: accommodation[];
+};
+
+export type ServicesResponse = {
+  services: ServiceResult[];
+  total: number;
+};
