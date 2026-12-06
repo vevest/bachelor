@@ -1,7 +1,7 @@
 export type accommodation = {
   id: string;
-  label: string;
-  icon?: string;
+  label: string | null;
+  iconPath?: string;
 };
 
 export const accommodations: accommodation[] = [

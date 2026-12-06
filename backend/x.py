@@ -8,6 +8,8 @@ import uuid
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from datetime import datetime, time, timedelta
+from zoneinfo import ZoneInfo
 from werkzeug.utils import secure_filename
 from functools import wraps
 from icecream import ic
@@ -29,7 +31,7 @@ def db():
         raise Exception("App exception - Database under maintenance", 500)
 
 
-##############################
+############# Cache handling #################
 def no_cache(view):
     @wraps(view)
     def no_cache_view(*args, **kwargs):
@@ -41,7 +43,114 @@ def no_cache(view):
     return no_cache_view
 
 
-###################### Validate JSON #########################
+
+######################################################################
+####                          HELPERS                             ####
+######################################################################
+
+#################### Convert time to minutes ####################
+def time_to_minutes(opening_hours):
+    if opening_hours is None:
+        return None
+
+    if isinstance(opening_hours, timedelta):
+        return int(opening_hours.total_seconds() // 60)
+
+    if isinstance(opening_hours, time):
+        return opening_hours.hour * 60 + opening_hours.minute
+
+    hours, minutes = str(opening_hours).split(":")[:2]
+    return int(hours) * 60 + int(minutes)
+
+
+
+#################### Prepare opening hours ####################
+def prepare_opening_hours(opening_hours):
+    opening_hours_dict = {}
+
+    always_open = (
+        len(opening_hours) == 7 and all(
+            opening_hour["open"]
+            and time_to_minutes(opening_hour["start_time"]) == 0
+            and time_to_minutes(opening_hour["end_time"]) == 0
+            for opening_hour in opening_hours
+        )
+    )
+    for opening_hour in opening_hours:
+        day = opening_hour["day_name"].lower()
+
+        if not opening_hour["open"]:
+            opening_hours_dict[day] = "Closed"
+            continue
+
+        start_time = time_to_minutes(opening_hour["start_time"])
+        end_time = time_to_minutes(opening_hour["end_time"])
+
+        if start_time is None or end_time is None:
+            opening_hours_dict[day] = "Opening hours unavailable"
+
+        elif start_time == 0 and end_time == 0:
+            opening_hours_dict[day] = ("Open 24/7" if always_open else "Open 24 hours")
+
+        else:
+            start_text = f"{start_time // 60:02d}:{start_time % 60:02d}"
+            end_text = f"{end_time // 60:02d}:{end_time % 60:02d}"
+            opening_hours_dict[day] = f"{start_text}-{end_text}"
+
+    return opening_hours_dict
+
+
+#################### Calculate if service is open or closed ####################
+def service_open_or_closed(opening_hours):
+    now = datetime.now(ZoneInfo("Europe/Copenhagen"))
+    current_day = now.isoweekday()
+    current_time = now.hour * 60 + now.minute
+    previous_day = 7 if current_day == 1 else current_day - 1
+
+    for opening_hour in opening_hours:
+        if not opening_hour["open"]:
+            continue
+
+        day = opening_hour["day_name_fk"]
+        start_time = time_to_minutes(opening_hour["start_time"])
+        end_time = time_to_minutes(opening_hour["end_time"])
+
+        if start_time is None or end_time is None:
+            continue
+
+        # If service Open 24 hours
+        if day == current_day and start_time == 0 and end_time == 0:
+            return True, None
+
+        # Service regular opening hours 
+        if day == current_day and start_time < end_time:
+            if start_time <= current_time < end_time:
+                return True, f"{end_time // 60:02d}:{end_time % 60:02d}"
+
+        # If service Opening hours continuing past midnight
+        if start_time > end_time:
+            if day == current_day and current_time >= start_time:
+                return True, f"{end_time // 60:02d}:{end_time % 60:02d}"
+
+            if day == previous_day and current_time < end_time:
+                return True, f"{end_time // 60:02d}:{end_time % 60:02d}"
+
+    return False, None
+
+
+
+
+
+
+
+
+
+
+######################################################################
+####                        VALIDATIONS                           ####
+######################################################################
+
+#################### Validate JSON ####################
 def validate_json():
     filters = request.get_json(silent=True)
 
@@ -51,7 +160,7 @@ def validate_json():
     return filters
 
 
-###################### Validate language #########################
+#################### Validate language ####################
 ALLOWED_LANGUAGES = {"bg", "da", "en", "es", "pl", "ro"}
 def validate_language(filters):
     language = filters.get("language", "en")
@@ -65,7 +174,7 @@ def validate_language(filters):
     return language
 
 
-###################### Validate accommodations #########################
+#################### Validate accommodations ####################
 ALLOWED_ACCOMMODATIONS = set(range(1, 9))
 def validate_accommodations(filters):
     accommodations = filters.get("accommodations", [])
