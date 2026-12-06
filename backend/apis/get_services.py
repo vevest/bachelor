@@ -156,9 +156,10 @@ def api_get_services():
             # Add opening hours and open status to services
             for service in services:
                 opening_hours = [opening_hour for opening_hour in opening_hours if opening_hour["service_fk"] == service["service_pk"]]
-
+                
                 service["opening_hours"] = x.prepare_opening_hours(opening_hours)
                 service_is_open, service_open_until = x.service_open_or_closed(opening_hours)
+            
                 service["service_is_open"] = service_is_open
                 service["service_open_until"] = service_open_until
 
