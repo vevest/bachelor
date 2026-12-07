@@ -3,7 +3,7 @@ from app import app
 from icecream import ic
 import x
 
-@app.route("/get-single-service/<service_pk>", methods=["GET"])
+@app.get("/get-single-service/<service_pk>")
 def api_get_single_service(service_pk):
     try:
         # Validate input
@@ -14,7 +14,11 @@ def api_get_single_service(service_pk):
         db, cursor = x.db()
 
         # Get selected language
-        q = """SELECT lang_pk FROM langs WHERE lang = %s"""
+        q = """
+        SELECT lang_pk 
+        FROM langs 
+        WHERE lang = %s
+        """
         
         cursor.execute(q, (lang,))
         lang = cursor.fetchone()
@@ -24,21 +28,12 @@ def api_get_single_service(service_pk):
 
         lang_pk = lang["lang_pk"]
 
-        # Get selected service
+        # Get single service
+        # Get single service with opening hours note
         q = """
         SELECT
-            services.service_pk,
-            services.service_name,
-            services.service_logo,
-            services.service_street,
-            services.service_street_number,
-            services.service_zip,
-            services.service_city,
-            services.service_phone,
-            services.service_email,
-            services.service_needs_cpr,
-            services.service_website,
-            services.service_cvr,
+            services.*,
+            opening_hours_note_trans.opening_hours_note
             service_description_trans.service_description
         FROM services
         LEFT JOIN service_descriptions
@@ -46,51 +41,42 @@ def api_get_single_service(service_pk):
         LEFT JOIN service_description_trans
             ON service_description_trans.service_description_fk = service_descriptions.service_description_pk
             AND service_description_trans.lang_fk = %s
-        WHERE services.service_pk = %s AND services.deleted_at = '0000-00-00 00:00:00'
+        LEFT JOIN opening_hours_notes
+            ON opening_hours_notes.service_fk = services.service_pk
+        LEFT JOIN opening_hours_note_trans
+            ON opening_hours_note_trans.opening_hours_note_fk = opening_hours_notes.opening_hours_note_pk
+            AND opening_hours_note_trans.lang_fk = %s
+        WHERE services.service_pk = %s
+            AND services.deleted_at = '0000-00-00 00:00:00'
         """
 
-        cursor.execute(q, (lang_pk, service_pk))
+        cursor.execute(q, (lang_pk, lang_pk, service_pk))
         service = cursor.fetchone()
 
         if not service:
             return jsonify({"error": "Service not found"}), 404
 
-        # Get accommodations belonging to selected service
+        # Get accommodations for selected service
         q = """
         SELECT
-            accommodation_types.accommodation_pk,
-            accommodation_types.accommodation_icon,
+            accommodation_types.*,
             accommodation_trans.accommodation_text
-        FROM accommondations
+        FROM accommodations
         JOIN accommodation_types
-            ON accommodation_types.accommodation_pk = accommondations.accommodation_fk
+            ON accommodation_types.accommodation_type_pk = accommodations.accommodation_type_fk
         LEFT JOIN accommodation_trans
-            ON accommodation_trans.accommodation_fk = accommodation_types.accommodation_pk
+            ON accommodation_trans.accommodation_type_fk = accommodation_types.accommodation_type_pk
             AND accommodation_trans.lang_fk = %s
-        WHERE accommondations.service_fk = %s
+        WHERE accommodations.service_fk = %s
         """
-
         cursor.execute(q, (lang_pk, service_pk))
         accommodations = cursor.fetchall()
-
-        # Add accommodations to service
-        service["service_accommodations"] = []
-        for accommodation in accommodations:
-            service["service_accommodations"].append({
-                "id": str(accommodation["accommodation_pk"]),
-                "label": accommodation["accommodation_text"],
-                "iconPath": "/icons/" + accommodation["accommodation_icon"]
-            })
 
         # Get opening hours for selected service
         q = """
         SELECT
-            opening_hours.service_fk,
-            opening_hours.day_name_fk,
-            day_names.day_name,
-            opening_hours.open,
-            opening_hours.start_time,
-            opening_hours.end_time
+            opening_hours.*,
+            day_names.day_name
         FROM opening_hours
         JOIN day_names
             ON opening_hours.day_name_fk = day_names.day_name_pk
@@ -99,12 +85,9 @@ def api_get_single_service(service_pk):
         cursor.execute(q, (service_pk,))
         opening_hours = cursor.fetchall()
 
-        # Add opening hours and open status to service
-        service["opening_hours"] = x.prepare_opening_hours(opening_hours)
-        service_is_open, service_open_until = x.service_open_or_closed(opening_hours)
-        
-        service["service_is_open"] = service_is_open
-        service["service_open_until"] = service_open_until
+        # Attach data to service
+        service["service_accommodations"] = accommodations
+        service["opening_hours"] = opening_hours
 
         return jsonify({"service": service}), 200
 
