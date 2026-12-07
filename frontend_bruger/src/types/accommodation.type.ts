@@ -1,6 +1,6 @@
 export type accommodation = {
   id: string;
-  label: string | null;
+  label: string;
   iconPath?: string;
 };
 

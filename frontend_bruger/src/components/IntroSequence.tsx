@@ -25,7 +25,10 @@ export default function IntroSequence() {
       }
 
       if ((await getSetting("accommodations")) === undefined) {
-        await setSetting("accommodations", Object.fromEntries(accommodations.map(({ id }) => [id, false])));
+        await setSetting(
+          "accommodations",
+          Object.fromEntries(accommodations.map(({ id }) => [id, false])),
+        );
       }
 
       setReady(true);
@@ -48,48 +51,50 @@ export default function IntroSequence() {
 
   return (
     <>
-    <section>
-       {stepcount === 0 && (
-        <>
-        <Card secondary={true}>
-          <h3>Welcome</h3>
-          <p>Please choose your preferred language below</p>
-        </Card>
-        
-        <LanguageSelect 
-          value={language} 
-          onChange={(key, value) => {setLanguage(value); 
-          return setSetting(key, value); }}
-        />
-        </>
-      )}
+      <section>
+        {stepcount === 0 && (
+          <>
+            <Card secondary={true}>
+              <h3>Welcome</h3>
+              <p>Please choose your preferred language below</p>
+            </Card>
 
-      {stepcount === 1 && (
-        <>
-        <Card secondary={true}>
-          <h3>Accommodations</h3>
-          <p>Please choose the accommodations you are in need of</p>
-        </Card>
-        <Card>
-          {accommodations.map((accommodation) => (
-            <CheckboxCard key={accommodation.id} label={accommodation.label} value={accommodation.id}/>
-          ))}
-        </Card>
-        </>
-      )}
-    </section>
+            <LanguageSelect
+              value={language}
+              onChange={(key, value) => {
+                setLanguage(value);
+                return setSetting(key, value);
+              }}
+            />
+          </>
+        )}
 
-    <Button onClick={() => void nextStep().catch(console.error)} theme="outline">
-      Next
-      <Icon type="chevron-right" />
-    </Button>
+        {stepcount === 1 && (
+          <>
+            <Card secondary={true}>
+              <h3>Accommodations</h3>
+              <p>Please choose the accommodations you are in need of</p>
+            </Card>
+            <Card>
+              {accommodations.map((accommodation) => (
+                <CheckboxCard
+                  key={accommodation.id}
+                  label={accommodation.label}
+                  value={accommodation.id}
+                />
+              ))}
+            </Card>
+          </>
+        )}
+      </section>
+
+      <Button
+        onClick={() => void nextStep().catch(console.error)}
+        theme="outline"
+      >
+        Next
+        <Icon type="chevron-right" />
+      </Button>
     </>
   );
 }
-
-        
-        
-        
-        
-      
-   
