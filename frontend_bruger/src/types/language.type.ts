@@ -27,7 +27,7 @@ export const languages: language[] = [
   },
   {
     dbIndex: 4,
-    languageCode: "po",
+    languageCode: "pl",
     icon: flags.po,
     title: "Polski",
   },

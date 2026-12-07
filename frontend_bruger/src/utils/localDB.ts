@@ -52,17 +52,6 @@ export async function setSetting<K extends keyof localSettings>(
   await withSettings("readwrite", (store) => store.put(value, key));
 }
 
-export async function setCheckboxSetting(
-  id: string,
-  checked: boolean,
-): Promise<void> {
-  const current = await getSetting("accommodations");
-
-  await setSetting("accommodations", {
-    ...current,
-    [id]: checked,
-  });
-}
 
 export async function settingsValid(): Promise<boolean> {
   const language = await getSetting("language");
