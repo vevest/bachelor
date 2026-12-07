@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Vært: mariadb
--- Genereringstid: 07. 12 2026 kl. 09:47:04
+-- Genereringstid: 07. 12 2026 kl. 19:20:25
 -- Serverversion: 10.6.20-MariaDB-ubu2004
 -- PHP-version: 8.3.26
 
@@ -28,7 +28,7 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `accommodation_trans` (
-  `accommodation_fk` tinyint(3) UNSIGNED NOT NULL,
+  `accommodation_type_fk` tinyint(3) UNSIGNED NOT NULL,
   `lang_fk` tinyint(2) UNSIGNED NOT NULL,
   `accommodation_text` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -37,7 +37,7 @@ CREATE TABLE `accommodation_trans` (
 -- Data dump for tabellen `accommodation_trans`
 --
 
-INSERT INTO `accommodation_trans` (`accommodation_fk`, `lang_fk`, `accommodation_text`) VALUES
+INSERT INTO `accommodation_trans` (`accommodation_type_fk`, `lang_fk`, `accommodation_text`) VALUES
 (1, 1, 'Храна'),
 (1, 2, 'Mad'),
 (1, 3, 'Food'),
@@ -94,7 +94,7 @@ INSERT INTO `accommodation_trans` (`accommodation_fk`, `lang_fk`, `accommodation
 --
 
 CREATE TABLE `accommodation_types` (
-  `accommodation_pk` tinyint(3) UNSIGNED NOT NULL,
+  `accommodation_type_pk` tinyint(3) UNSIGNED NOT NULL,
   `accommodation_icon` varchar(20) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -102,7 +102,7 @@ CREATE TABLE `accommodation_types` (
 -- Data dump for tabellen `accommodation_types`
 --
 
-INSERT INTO `accommodation_types` (`accommodation_pk`, `accommodation_icon`) VALUES
+INSERT INTO `accommodation_types` (`accommodation_type_pk`, `accommodation_icon`) VALUES
 (1, 'meal.svg'),
 (2, 'shelter.svg'),
 (3, 'shower.svg'),
@@ -119,7 +119,7 @@ INSERT INTO `accommodation_types` (`accommodation_pk`, `accommodation_icon`) VAL
 --
 
 CREATE TABLE `accommondations` (
-  `accommodation_fk` tinyint(3) UNSIGNED NOT NULL,
+  `accommodation_type_fk` tinyint(3) UNSIGNED NOT NULL,
   `service_fk` char(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -127,7 +127,7 @@ CREATE TABLE `accommondations` (
 -- Data dump for tabellen `accommondations`
 --
 
-INSERT INTO `accommondations` (`accommodation_fk`, `service_fk`) VALUES
+INSERT INTO `accommondations` (`accommodation_type_fk`, `service_fk`) VALUES
 (1, '045f5d9f-d288-407f-a29a-935870224d04'),
 (1, '0dfa4f6f-df41-40cd-8897-9a4bcafeb375'),
 (1, '16bceda0-d91a-4b6a-b37c-bb9454b9cfb5'),
@@ -1451,20 +1451,20 @@ INSERT INTO `service_description_trans` (`service_description_fk`, `lang_fk`, `s
 -- Indeks for tabel `accommodation_trans`
 --
 ALTER TABLE `accommodation_trans`
-  ADD PRIMARY KEY (`accommodation_fk`,`lang_fk`),
+  ADD PRIMARY KEY (`accommodation_type_fk`,`lang_fk`),
   ADD KEY `fk_accommodation_trans_lang` (`lang_fk`);
 
 --
 -- Indeks for tabel `accommodation_types`
 --
 ALTER TABLE `accommodation_types`
-  ADD PRIMARY KEY (`accommodation_pk`);
+  ADD PRIMARY KEY (`accommodation_type_pk`);
 
 --
 -- Indeks for tabel `accommondations`
 --
 ALTER TABLE `accommondations`
-  ADD PRIMARY KEY (`accommodation_fk`,`service_fk`),
+  ADD PRIMARY KEY (`accommodation_type_fk`,`service_fk`),
   ADD KEY `fk_accommodation_service` (`service_fk`);
 
 --
@@ -1564,14 +1564,14 @@ ALTER TABLE `service_description_trans`
 -- Begrænsninger for tabel `accommodation_trans`
 --
 ALTER TABLE `accommodation_trans`
-  ADD CONSTRAINT `fk_accommodation_trans_accommodation_type` FOREIGN KEY (`accommodation_fk`) REFERENCES `accommodation_types` (`accommodation_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_accommodation_trans_accommodation_type` FOREIGN KEY (`accommodation_type_fk`) REFERENCES `accommodation_types` (`accommodation_type_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_accommodation_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Begrænsninger for tabel `accommondations`
 --
 ALTER TABLE `accommondations`
-  ADD CONSTRAINT `fk_accommodation_accommondation_type` FOREIGN KEY (`accommodation_fk`) REFERENCES `accommodation_types` (`accommodation_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_accommodation_accommondation_type` FOREIGN KEY (`accommodation_type_fk`) REFERENCES `accommodation_types` (`accommodation_type_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_accommodation_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
