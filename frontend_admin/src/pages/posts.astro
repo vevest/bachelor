@@ -1,0 +1,9 @@
+---
+import PostDashboard from "../components/PostDashboard";
+import Layout from "../layouts/Layout.astro";
+import services from "../utils/eksempeldata.json";
+---
+
+<Layout>
+  <PostDashboard client:load service={services[1]} />
+</Layout>

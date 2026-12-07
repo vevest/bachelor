@@ -1,0 +1,9 @@
+---
+import Dashboard from "../components/Dashboard";
+import Layout from "../layouts/Layout.astro";
+import services from "../utils/eksempeldata.json"
+
+---
+<Layout>
+    <Dashboard client:load service={services[1]}></Dashboard>
+</Layout>

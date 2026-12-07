@@ -3,7 +3,6 @@ import { Card } from "webcoreui/react";
 import CheckboxCard from "./CheckboxCard";
 import LanguageSelect from "./LanguageSelect";
 import { getSetting, setSetting } from "../utils/localDB";
-import { situations } from "../types/situation.type";
 import { accommodations } from "../types/accommodation.type";
 import type { localSettings } from "../types/localSettings.type";
 
@@ -13,15 +12,13 @@ export default function SettingsDashboard() {
 
   useEffect(() => {
     async function loadSettings() {
-      const [language, situation, savedAccommodations] = await Promise.all([
+      const [language, savedAccommodations] = await Promise.all([
         getSetting("language"),
-        getSetting("situation"),
         getSetting("accommodations"),
       ]);
 
       setSettings({
         language: language ?? "en",
-        situation: situation ?? {},
         accommodations: savedAccommodations ?? {},
       });
     }
@@ -44,18 +41,6 @@ export default function SettingsDashboard() {
             void setSetting(key, value).catch(console.error);
           }}
         />
-      </Card>
-
-      <Card title="Your situation" secondary>
-        {situations.map((situation) => (
-          <CheckboxCard
-            key={situation.id}
-            label={situation.label}
-            value={situation.id}
-            type="situation"
-            checked={settings.situation[situation.id] ?? false}
-          />
-        ))}
       </Card>
 
       <Card title="What you need" secondary>
