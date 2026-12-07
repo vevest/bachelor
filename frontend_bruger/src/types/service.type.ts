@@ -53,3 +53,17 @@ export type ServicesResponse = {
   services: ServiceResult[];
   total: number;
 };
+
+// Omit reuses the rest from "ServiceResult" and only adds the extra things needed for single service info page
+export type SingleServiceResult = Omit<ServiceResult, "match_count"> & {
+  service_logo: string | null;
+  service_phone: string | null;
+  service_email: string | null;
+  service_needs_cpr: boolean;
+  service_website: string | null;
+  service_cvr: string | null;
+};
+
+export type SingleServiceResponse = {
+  service: SingleServiceResult;
+};

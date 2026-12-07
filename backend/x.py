@@ -159,6 +159,14 @@ def validate_json():
 
     return filters
 
+#################### Validate uuid4 ####################
+REGEX_UUID4 = "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+def validate_uuid4(uuid4 = ""):
+    if not uuid4:
+        uuid4 = request.values.get("uuid4", "").strip()
+    if not re.match(REGEX_UUID4, uuid4): raise Exception("Webapp exception - Invalid uuid4", 400)
+    return uuid4
+
 
 #################### Validate language ####################
 ALLOWED_LANGUAGES = {"bg", "da", "en", "es", "pl", "ro"}

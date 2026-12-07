@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getServices } from "../utils/getServices";
+import { getServices } from "../utils/api";
 import ServiceCard from "./ServiceCard";
 import type { ServiceResult } from "../types/service.type";
 

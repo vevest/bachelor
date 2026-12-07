@@ -1,33 +1,15 @@
 ---
-import services from '../../utils/eksempeldata.json'
-import type { service } from '../../types/service.type'
+// Allow dynamic routes also for services added after docker build
+export const prerender = false;
+
 import Layout from '../../layouts/Layout.astro'
-import ServiceInfo from '../../components/ServiceInfo.astro'
+import SingleServiceCard from '../../components/SingleServiceCard'
 
-export function getStaticPaths() {
-    return services
-        .filter((service) => service.deleted_at === null)
-        .map((service) => ({
-            params: {
-                service: service.service_slug
-            },
-            props: {
-                service
-            }
-        }))
-}
-
-interface Props {
-    service: service
-}
-
-const { service } = Astro.props
+// Get the service_pk from the URL
+const { service } = Astro.params
 ---
 
 <Layout>
-<ServiceInfo service={service}></ServiceInfo>
+     {/* Fetch and display the service dynamically with service_pk */}
+    <SingleServiceCard service_pk={service} client:load />
 </Layout>
-
-
-
-
