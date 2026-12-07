@@ -25,10 +25,7 @@ export default function IntroSequence() {
       }
 
       if ((await getSetting("accommodations")) === undefined) {
-        await setSetting(
-          "accommodations",
-          Object.fromEntries(accommodations.map(({ id }) => [id, false])),
-        );
+        await setSetting("accommodations", []);
       }
 
       setReady(true);
@@ -52,7 +49,7 @@ export default function IntroSequence() {
   return (
     <>
       <section>
-        {stepcount === 0 && (
+        {stepcount === 0 ? (
           <>
             <Card secondary={true}>
               <h3>Welcome</h3>
@@ -67,24 +64,39 @@ export default function IntroSequence() {
               }}
             />
           </>
+        ) : (
+          false
         )}
 
-        {stepcount === 1 && (
+        {stepcount === 1 ? (
           <>
             <Card secondary={true}>
               <h3>Accommodations</h3>
               <p>Please choose the accommodations you are in need of</p>
             </Card>
             <Card>
-              {accommodations.map((accommodation) => (
-                <CheckboxCard
-                  key={accommodation.id}
-                  label={accommodation.label}
-                  value={accommodation.id}
-                />
-              ))}
+              <form
+                onChange={(e) => {
+                  const data = Object.fromEntries(
+                    new FormData(e.currentTarget),
+                  );
+                  console.log(Object.keys(data));
+                  setSetting("accommodations", Object.keys(data));
+                }}
+              >
+                {accommodations.map((accommodation) => (
+                  <CheckboxCard
+                    key={accommodation.id}
+                    label={accommodation.label}
+                    value={accommodation.id}
+                    checked={false}
+                  />
+                ))}
+              </form>
             </Card>
           </>
+        ) : (
+          false
         )}
       </section>
 

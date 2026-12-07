@@ -19,11 +19,12 @@ export default function SettingsDashboard() {
 
       setSettings({
         language: language ?? "en",
-        accommodations: savedAccommodations ?? {},
+        accommodations: savedAccommodations ?? [],
+        introCompleted: true,
       });
     }
 
-    void loadSettings().catch((error) => {
+    loadSettings().catch((error) => {
       console.error(error);
       setError(true);
     });
@@ -38,21 +39,32 @@ export default function SettingsDashboard() {
         <LanguageSelect
           value={settings.language}
           onChange={(key, value) => {
-            void setSetting(key, value).catch(console.error);
+            setSetting(key, value).catch(console.error);
           }}
         />
       </Card>
 
       <Card title="What you need" secondary>
-        {accommodations.map((accommodation) => (
-          <CheckboxCard
-            key={accommodation.id}
-            label={accommodation.label}
-            value={accommodation.id}
-            type="accommodations"
-            checked={settings.accommodations[accommodation.id] ?? false}
-          />
-        ))}
+        <form
+          onChange={(e) => {
+            const data = Object.fromEntries(new FormData(e.currentTarget));
+            setSetting("accommodations", Object.keys(data));
+          }}
+        >
+          {accommodations.map((accommodation) => {
+            console.log(settings.accommodations);
+            return (
+              <CheckboxCard
+                key={accommodation.id}
+                label={accommodation.label}
+                value={accommodation.id}
+                checked={
+                  settings.accommodations.includes(accommodation.id) ?? false
+                }
+              />
+            );
+          })}
+        </form>
       </Card>
     </section>
   );

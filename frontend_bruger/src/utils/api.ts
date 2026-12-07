@@ -1,6 +1,8 @@
 import { getSetting } from "./localDB";
-import type { ServicesResponse, SingleServiceResponse } from "../types/service.type";
-
+import type {
+  ServicesResponse,
+  SingleServiceResponse,
+} from "../types/service.type";
 
 // ------------ Get all services ---------------------
 export async function getServices(): Promise<ServicesResponse> {
