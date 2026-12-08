@@ -1,12 +1,12 @@
 import { Badge, Button, Card, Flex, Grid } from "webcoreui/react";
-import type { ServiceResult } from "../types/service.type";
 import Icon from "./Icon.astro";
 import OpeningHoursToday from "./OpenUntil";
+import type { service } from "../types/service.type";
 
 const descriptionMaxLength = 100;
 
 type Props = {
-  service: ServiceResult;
+  service: service;
 };
 
 export default function ServiceCard({ service }: Props) {

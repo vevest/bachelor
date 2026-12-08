@@ -1,15 +1,19 @@
 ---
-import Layout from '../layouts/Layout.astro'
-import Feed from '../components/Feed'
-import { Grid } from 'webcoreui/astro'
+import Layout from "../layouts/Layout.astro";
+import Feed from "../components/Feed";
+import { Grid } from "webcoreui/astro";
+import { getServices } from "../utils/api";
+const services = await getServices();
 ---
 
 <Layout>
   <Grid>
-      <Feed client:load />
-      <div class="spacer"></div>
+    <Feed services={services} client:load />
+    <div class="spacer"></div>
   </Grid>
   <style>
-      .spacer {height: 75px;}
+    .spacer {
+      height: 75px;
+    }
   </style>
 </Layout>

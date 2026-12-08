@@ -11,5 +11,5 @@ const { service } = Astro.params
 
 <Layout>
      {/* Fetch and display the service dynamically with service_pk */}
-    <SingleServiceCard service_pk={service} client:load />
+    <SingleServiceCard service={service} client:load />
 </Layout>

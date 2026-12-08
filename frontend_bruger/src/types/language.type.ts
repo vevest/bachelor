@@ -2,7 +2,7 @@ import { flags } from "../../public/icons/icons";
 export type language = {
   dbIndex: number;
   languageCode: string;
-  icon: string;
+  icon?: string ;
   title: string;
 };
 
