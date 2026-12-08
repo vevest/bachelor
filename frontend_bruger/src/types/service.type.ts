@@ -3,11 +3,10 @@ import type { OpeningHours } from "./openingHours.type";
 
 export type service = {
   service_pk: string;
-  service_slug: string;
   organisation_fk: string;
   service_name: string;
   service_logo: string;
-  service_is_open: boolean;
+  open: boolean;
   service_open_until: string | null;
   service_accommodations: accommodation[];
   service_street: string;

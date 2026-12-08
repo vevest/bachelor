@@ -2,16 +2,15 @@
 import type { service } from "../types/service.type";
 
 // ------------ Get all services ---------------------
-export async function getServices(): Promise<service[]> {
+export async function getServices(lang?: string): Promise<service[]> {
   const language = "en";
   //(await getSetting("language")) ?? "en";
   console.log(import.meta.env.PUBLIC_BACKEND_BASE_URL + "/get-services");
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/get-services",
+    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/get-services?language="     + lang,
     {
-      method: "POST",
+      method: "GET",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ language }),
     },
   );
 

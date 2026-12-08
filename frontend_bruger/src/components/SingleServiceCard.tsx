@@ -1,36 +1,7 @@
-import { useEffect, useState } from "react";
 import { Badge, Button, Card, Flex, Grid } from "webcoreui/react";
-import { getSingleService } from "../utils/api";
-import type { SingleServiceResult } from "../types/service.type";
+import type { service } from "../types/service.type";
 
-interface Props {
-  service_pk: string;
-}
-
-export default function SingleServiceCard({ service }: Props) {
-  const [service, setService] = useState<SingleServiceResult | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function loadService() {
-      try {
-        const data = await service;
-        setService(data.service);
-      } catch (ex) {
-        setError("Failed to load service");
-        console.error(ex);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadService();
-  }, [service_pk]);
-
-  if (loading) return <p>Loading service...</p>;
-  if (error) return <p>{error}</p>;
-  if (!service) return <p>Service not found</p>;
-
+export default function SingleServiceCard({ service }: { service: service }) {
   return (
     <Card className="service_info">
       <Flex
@@ -42,9 +13,9 @@ export default function SingleServiceCard({ service }: Props) {
         </button>
         <Badge
           className="open_badge"
-          theme={service.service_is_open ? "success" : "alert"}
+          theme={service.open ? "success" : "alert"}
         >
-          {service.service_is_open ? "Open" : "Closed"}
+          {service.open ? "Open" : "Closed"}
         </Badge>
       </Flex>
 
@@ -67,12 +38,18 @@ export default function SingleServiceCard({ service }: Props) {
       <Grid className="service_info_grid">
         <ul className="opening_hours">
           <h3>Opening hours</h3>
-          {Object.entries(service.opening_hours).map(([day, hours]) => (
-            <li key={day}>
-              <p className="opening_day">{day}</p>
-              <p className="opening_hours">{hours}</p>
-            </li>
-          ))}
+          {Object.entries(service.opening_hours).map((opening_hour) => {
+            const day= opening_hour
+            return (
+              <li key={open}>
+                <p className="opening_day">{day}</p>
+
+                <p className="opening_hours">
+                  {hours[0].opens + "-" + hours[0].closes}
+                </p>
+              </li>
+            );
+          })}
         </ul>
 
         <ul className="accommodations">
@@ -81,7 +58,7 @@ export default function SingleServiceCard({ service }: Props) {
             <li key={item.id}>
               <img
                 className="service_icon"
-                src={item.iconPath}
+                src={"/icons/" + item.accommodation_icon}
                 alt="{item.label}"
               />
               <span>{item.label}</span>

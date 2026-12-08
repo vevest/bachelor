@@ -18,15 +18,15 @@ export default function ServiceCard({ service }: Props) {
         <Card flat={true}>
           <Flex alignment={{ horizontal: "between" }}>
             <span>
-              {service.service_is_open
+              {service.open
                 ? service.service_open_until
                   ? `Open until ${service.service_open_until}`
                   : "Open 24 hours"
                 : "Closed"}
             </span>
 
-            <Badge theme={service.service_is_open ? "success" : "alert"}>
-              {service.service_is_open ? "Open" : "Closed"}
+            <Badge theme={service.open ? "success" : "alert"}>
+              {service.open ? "Open" : "Closed"}
             </Badge>
           </Flex>
         </Card>
@@ -45,7 +45,7 @@ export default function ServiceCard({ service }: Props) {
               {service.service_accommodations.map((accommodation) => (
                 <img
                   key={accommodation.id}
-                  src={accommodation.iconPath}
+                  src={"/icons/" + accommodation.accommodation_icon}
                   alt={accommodation.label ?? ""}
                   width={40}
                   height={40}

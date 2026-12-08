@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Feed from "../components/Feed";
 import { Grid } from "webcoreui/astro";
 import { getServices } from "../utils/api";
-const services = await getServices();
+const services = await getServices("en");
 ---
 
 <Layout>

@@ -31,13 +31,13 @@ def api_get_services():
         q = """
         SELECT
             services.*,
-            opening_hours_note_trans.opening_hours_note
+            opening_hours_notes_trans.opening_hours_note
         FROM services
         LEFT JOIN opening_hours_notes
             ON opening_hours_notes.service_fk = services.service_pk
-        LEFT JOIN opening_hours_note_trans
-            ON opening_hours_note_trans.opening_hours_note_fk = opening_hours_notes.opening_hours_note_pk
-            AND opening_hours_note_trans.lang_fk = %s
+        LEFT JOIN opening_hours_notes_trans
+            ON opening_hours_notes_trans.opening_hours_note_fk = opening_hours_notes.opening_hours_note_pk
+            AND opening_hours_notes_trans.lang_fk = %s
         WHERE services.deleted_at = '0000-00-00 00:00:00'
         ORDER BY services.service_name ASC
         """
@@ -52,9 +52,9 @@ def api_get_services():
             accommodation_trans.accommodation_text
         FROM accommodations
         JOIN accommodation_types
-            ON accommodation_types.accommodation_type_pk = accommodations.accommodation_type_fk
+            ON accommodation_types.accommodation_pk = accommodations.accommodation_fk
         LEFT JOIN accommodation_trans
-            ON accommodation_trans.accommodation_type_fk = accommodation_types.accommodation_type_pk
+            ON accommodation_trans.accommodation_fk = accommodation_types.accommodation_pk
             AND accommodation_trans.lang_fk = %s
         """
         cursor.execute(q, (lang_pk,))
@@ -62,9 +62,16 @@ def api_get_services():
 
         # Get opening hours for all services
         q = """
-        SELECT opening_hours.*
-        FROM opening_hours
-        """
+SELECT
+    opening_hours_pk,
+    service_fk,
+    day_name_fk,
+    open,
+    TIME_FORMAT(start_time, '%H:%i:%s') AS opens,
+    TIME_FORMAT(end_time, '%H:%i:%s') AS closes,
+    updated_at
+FROM opening_hours
+"""
         cursor.execute(q)
         opening_hours = cursor.fetchall()
 
@@ -85,7 +92,7 @@ def api_get_services():
                     service["opening_hours"].append(opening_hour)
 
         # Return all services
-        return jsonify({"services": services, "total": len(services)}), 200
+        return jsonify(services), 200
 
     except Exception as ex:
         ic(ex)
