@@ -26,6 +26,13 @@ export default function Dashboard({ service }: { service: service }) {
   const updateInfo = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.target));
+    fetch("/edit-service", {
+      method: "POST",
+      headers: {
+        auth: "Example",
+      },
+      body: JSON.stringify(data),
+    });
     console.log(data);
   };
   return (

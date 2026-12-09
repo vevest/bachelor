@@ -1,9 +1,17 @@
 ---
 import Dashboard from "../components/Dashboard";
 import Layout from "../layouts/Layout.astro";
-import services from "../utils/eksempeldata.json"
 
+//!OBS skal skiftes ud når signup virker
+const user_service = "01647168-da87-442a-8131-278622efa8a3";
+export const prerender = false;
+const res = await fetch(
+  `${import.meta.env.PUBLIC_BACKEND_BASE_URL}/get-single-service/${user_service}`,
+);
+const service = await res.json();
+console.log(service);
 ---
+
 <Layout>
-    <Dashboard client:load service={services[1]}></Dashboard>
+  <Dashboard client:load service={service} />
 </Layout>
