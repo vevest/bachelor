@@ -5,34 +5,31 @@ import { getSetting } from "../utils/localDB";
 
 export default function Feed({ services }: { services: service[] }) {
   // Display services
-  console.log(services);
   const [isloading, setIsloading] = useState(true);
   const [filteredServices, setFilteredServices] = useState<service[]>([]);
   useEffect(() => {
     const filters = async () => {
       const accommodationSettings = await getSetting("accommodations");
-      setFilteredServices(
-        services.filter((service) => {
-          return service.service_accommodations
-            .map((acc) => acc.accommodation_pk)
-            .some((i) => new Set(accommodationSettings).has(i));
-        }),
-      );
-      console.log(
-        services.filter((service) => {
-          return service.service_accommodations
-            .map((acc) => acc.accommodation_pk)
-            .some((i) => new Set(accommodationSettings).has(i));
-        }),
-      );
+      if (accommodationSettings?.length == 0) {
+        setFilteredServices(services);
+      } else {
+        setFilteredServices(
+          services.filter((service) => {
+            return service.service_accommodations
+              .map((acc) => acc.id)
+              .some((i) => new Set(accommodationSettings).has(i));
+          }),
+        );
+      }
     };
     if (filteredServices.length == 0) {
       filters();
     }
-    if (filteredServices?.length != 0) {
+    if (filteredServices.length != 0) {
       setIsloading(false);
+      console.log(filteredServices);
     }
-  }, []);
+  }, [filteredServices]);
 
   return (
     <>

@@ -38,16 +38,19 @@ export default function SingleServiceCard({ service }: { service: service }) {
       <Grid className="service_info_grid">
         <ul className="opening_hours">
           <h3>Opening hours</h3>
-          {Object.entries(service.opening_hours).map((opening_hour) => {
-            const day= opening_hour
-            return (
-              <li key={open}>
+          {Object.entries(service.opening_hours.weekly).map(([day, hours]) => {
+            return hours.length > 0 ? (
+              <li
+                key={`${service.service_pk}_${day}_${hours[0].opens}_${hours[0].closes}`}
+              >
                 <p className="opening_day">{day}</p>
 
                 <p className="opening_hours">
                   {hours[0].opens + "-" + hours[0].closes}
                 </p>
               </li>
+            ) : (
+              <p>closed</p>
             );
           })}
         </ul>

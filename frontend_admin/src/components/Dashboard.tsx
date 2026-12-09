@@ -1,9 +1,9 @@
 import {
+  Button,
   Card,
   Checkbox,
   Flex,
   Grid,
-  Group,
   Input,
   Textarea,
 } from "webcoreui/react";
@@ -15,16 +15,26 @@ import {
   type Weekday,
 } from "../types/openingHours.type";
 import { accommodations } from "../types/accommodation.type";
-
+import type { SubmitEvent } from "react";
 export default function Dashboard({ service }: { service: service }) {
   const [descriptionLength, setDescriptionLength] = useState(0);
   const descriptionMaxLength = 500;
   const updateDescriptionLength = (e: any) => {
     setDescriptionLength(e.target.value.length);
   };
+
+  const updateInfo = (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target));
+    console.log(data);
+  };
   return (
     <Card>
-      <form>
+      <form
+        onSubmit={(e) => {
+          updateInfo(e);
+        }}
+      >
         <Grid>
           <Card>
             <Grid>
@@ -34,6 +44,7 @@ export default function Dashboard({ service }: { service: service }) {
                 subText={`${descriptionLength}/${descriptionMaxLength}`}
                 onChange={updateDescriptionLength}
                 maxLength={descriptionMaxLength}
+                name="description"
                 rows={14}
               ></Textarea>
             </Grid>
@@ -67,6 +78,7 @@ export default function Dashboard({ service }: { service: service }) {
               })}
             </Grid>
           </Card>
+          <Button>Update info</Button>
         </Grid>
       </form>
     </Card>
@@ -86,9 +98,9 @@ function ContactInfo({
     <Card>
       <Grid>
         <h3>Contact information</h3>
-        <Input label="address" value={address}></Input>
-        <Input label="phone" value={phone}></Input>
-        <Input label="email" value={email}></Input>
+        <Input label="address" value={address} name="address"></Input>
+        <Input label="phone" value={phone} name="phone"></Input>
+        <Input label="email" value={email} name="email"></Input>
       </Grid>
     </Card>
   );
@@ -133,12 +145,14 @@ function OpeningHoursDay({
                 value={interval.opens}
                 maxLength={5}
                 style={{ width: "4rem" }}
+                name={weekday + "_opens"}
               ></Input>
               -
               <Input
                 value={interval.closes}
                 maxLength={5}
                 style={{ width: "4rem" }}
+                name={weekday + "_closes"}
               ></Input>
             </Flex>
           </Flex>

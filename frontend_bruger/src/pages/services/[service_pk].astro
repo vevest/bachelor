@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths } from "astro";
+// Allow dynamic routes also for services added after docker build
+
+import Layout from "../../layouts/Layout.astro";
+import SingleServiceCard from "../../components/SingleServiceCard";
+import type { service } from "../../types/service.type";
+import { getServices } from "../../utils/api";
+
+// Get the service_pk from the URL
+export async function getStaticPaths() {
+  const services = await getServices("en");
+  return services.map((service: service) => {
+    return {
+      params: { service_pk: service.service_pk },
+      props: { service },
+    };
+  });
+}
+const { service_pk } = Astro.params;
+const { service } = Astro.props;
+---
+
+<Layout>
+  {/* Fetch and display the service dynamically with service_pk */}
+  <SingleServiceCard service={service} client:load />
+</Layout>
