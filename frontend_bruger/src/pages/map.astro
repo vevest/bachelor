@@ -1,6 +1,11 @@
 ---
 import Map from "../components/Map";
 import Layout from "../layouts/Layout.astro";
+import { getServices } from "../utils/api";
+const services = await getServices("en");
+console.log(services);
 ---
 
-<Layout ><Map client:only></Map></Layout>
+<Layout>
+  <Map client:only services={services} />
+</Layout>

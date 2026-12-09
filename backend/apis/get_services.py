@@ -146,8 +146,9 @@ def _map_service(row):
         "service_description": row["service_description"] or "",
         "opening_hours": {"weekly": weekly},
         "service_news": json.loads(row["service_news"] or "[]"),
-        "service_long": "",
-        "service_lat": "",
+        "service_long": row["service_lon"] or "",
+        "service_lat": row["service_lat"] or "",
+        "service_lon": row["service_lon"] or "",
     }
 
 
@@ -179,6 +180,8 @@ def api_get_services_optimized():
                 GROUP BY service_fk
             )
             SELECT s.*, hours.weekly AS weekly_hours,
+                   CAST(s.service_coords_lat AS CHAR) AS service_lat,
+                   CAST(s.service_coords_lon AS CHAR) AS service_lon,
                    (
                        SELECT JSON_ARRAYAGG(
                            JSON_OBJECT(
