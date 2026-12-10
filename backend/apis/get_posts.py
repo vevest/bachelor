@@ -30,7 +30,8 @@ def api_get_service_posts(service_pk):
         q = """
         SELECT
             posts.*,
-            post_trans.post_message
+            post_trans.post_title,
+            post_trans.post_content
         FROM posts
         LEFT JOIN post_trans
             ON post_trans.post_fk = posts.post_pk
