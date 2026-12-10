@@ -1,3 +1,4 @@
+
 from flask import request, jsonify
 from app import app
 from icecream import ic
@@ -15,11 +16,11 @@ def api_get_single_service(service_pk):
 
         # Get selected language
         q = """
-        SELECT lang_pk 
-        FROM langs 
+        SELECT lang_pk
+        FROM langs
         WHERE lang = %s
         """
-        
+
         cursor.execute(q, (lang,))
         lang = cursor.fetchone()
 
@@ -28,12 +29,11 @@ def api_get_single_service(service_pk):
 
         lang_pk = lang["lang_pk"]
 
-        # Get single service
         # Get single service with opening hours note
         q = """
         SELECT
             services.*,
-            opening_hours_note_trans.opening_hours_note
+            opening_hours_notes_trans.opening_hours_note,
             service_description_trans.service_description
         FROM services
         LEFT JOIN service_descriptions
@@ -43,9 +43,9 @@ def api_get_single_service(service_pk):
             AND service_description_trans.lang_fk = %s
         LEFT JOIN opening_hours_notes
             ON opening_hours_notes.service_fk = services.service_pk
-        LEFT JOIN opening_hours_note_trans
-            ON opening_hours_note_trans.opening_hours_note_fk = opening_hours_notes.opening_hours_note_pk
-            AND opening_hours_note_trans.lang_fk = %s
+        LEFT JOIN opening_hours_notes_trans
+            ON opening_hours_notes_trans.opening_hours_note_fk = opening_hours_notes.opening_hours_note_pk
+            AND opening_hours_notes_trans.lang_fk = %s
         WHERE services.service_pk = %s
             AND services.deleted_at = '0000-00-00 00:00:00'
         """
@@ -63,9 +63,9 @@ def api_get_single_service(service_pk):
             accommodation_trans.accommodation_text
         FROM accommodations
         JOIN accommodation_types
-            ON accommodation_types.accommodation_type_pk = accommodations.accommodation_type_fk
+            ON accommodation_types.accommodation_pk = accommodations.accommodation_fk
         LEFT JOIN accommodation_trans
-            ON accommodation_trans.accommodation_type_fk = accommodation_types.accommodation_type_pk
+            ON accommodation_trans.accommodation_fk = accommodation_types.accommodation_pk
             AND accommodation_trans.lang_fk = %s
         WHERE accommodations.service_fk = %s
         """
@@ -75,7 +75,13 @@ def api_get_single_service(service_pk):
         # Get opening hours for selected service
         q = """
         SELECT
-            opening_hours.*,
+            opening_hours.opening_hours_pk,
+            opening_hours.service_fk,
+            opening_hours.day_name_fk,
+            opening_hours.open,
+            TIME_FORMAT(opening_hours.start_time, '%H:%i') AS start_time,
+            TIME_FORMAT(opening_hours.end_time, '%H:%i') AS end_time,
+            opening_hours.updated_at,
             day_names.day_name
         FROM opening_hours
         JOIN day_names
@@ -85,9 +91,27 @@ def api_get_single_service(service_pk):
         cursor.execute(q, (service_pk,))
         opening_hours = cursor.fetchall()
 
+        # Get posts belonging to selected service
+        q = """
+        SELECT
+            posts.*,
+            post_trans.post_title,
+            post_trans.post_content
+        FROM posts
+        LEFT JOIN post_trans
+            ON post_trans.post_fk = posts.post_pk
+            AND post_trans.lang_fk = %s
+        WHERE posts.service_fk = %s
+            AND posts.post_visible = 1
+        ORDER BY posts.created_at DESC
+        """
+        cursor.execute(q, (lang_pk, service_pk))
+        posts = cursor.fetchall()
+
         # Attach data to service
         service["service_accommodations"] = accommodations
         service["opening_hours"] = opening_hours
+        service["posts"] = posts
 
         return jsonify({"service": service}), 200
 
@@ -96,12 +120,10 @@ def api_get_single_service(service_pk):
         # Validation errors
         if len(ex.args) > 1 and ex.args[1] == 400:
             return jsonify({"error": ex.args[0]}), 400
-        
+
         # System error
         return jsonify({"error": "An unexpected error occurred"}), 500
 
     finally:
         if "cursor" in locals(): cursor.close()
         if "db" in locals(): db.close()
-
-

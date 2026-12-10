@@ -1,3 +1,4 @@
+
 import {
   Button,
   Card,
@@ -16,9 +17,11 @@ import {
 } from "../types/openingHours.type";
 import { accommodations } from "../types/accommodation.type";
 import type { SubmitEvent } from "react";
+
 export default function Dashboard({ service }: { service: service }) {
   const [descriptionLength, setDescriptionLength] = useState(0);
   const descriptionMaxLength = 500;
+
   const updateDescriptionLength = (e: any) => {
     setDescriptionLength(e.target.value.length);
   };
@@ -35,6 +38,19 @@ export default function Dashboard({ service }: { service: service }) {
     });
     console.log(data);
   };
+
+  const weekly = Object.fromEntries(
+    Array.from({ length: 7 }, (_, day) => [
+      String(day),
+      (Array.isArray(service.opening_hours) ? service.opening_hours : [])
+        .filter((hour) => hour.open === 1 && hour.day_name_fk % 7 === day)
+        .map((hour) => ({
+          opens: hour.start_time,
+          closes: hour.end_time,
+        })),
+    ]),
+  ) as Record<Weekday, OpeningInterval[]>;
+
   return (
     <Card>
       <form
@@ -58,7 +74,7 @@ export default function Dashboard({ service }: { service: service }) {
           </Card>
 
           <OpeningHoursWeek
-            week={service.opening_hours.weekly}
+            week={weekly}
           ></OpeningHoursWeek>
 
           <ContactInfo
@@ -85,6 +101,7 @@ export default function Dashboard({ service }: { service: service }) {
               })}
             </Grid>
           </Card>
+
           <Button>Update info</Button>
         </Grid>
       </form>
@@ -138,6 +155,7 @@ function OpeningHoursDay({
   openingHours: [string, OpeningInterval[]];
 }) {
   const weekday = weekdayDictionary[Number(openingHours[0])];
+
   return (
     <Grid>
       {openingHours[1].map((interval) => {
