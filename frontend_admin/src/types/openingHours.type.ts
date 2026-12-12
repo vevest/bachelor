@@ -9,13 +9,3 @@ export type OpeningHours = {
   weekly: Record<Weekday, OpeningInterval[]>;
   overrides?: Partial<Record<string, OpeningInterval[]>>; // Local YYYY-MM-DD
 };
-
-export const weekdayDictionary = [
-  "mon",
-  "tue",
-  "wed",
-  "thu",
-  "fri",
-  "sat",
-  "sun",
-];

@@ -20,7 +20,7 @@ export default function MapPopup({ service }: Props) {
         </Flex>
         <p>{service.service_street} {service.service_street_number}</p>
         <p>{service.service_zip} {service.service_city}</p>
-        <a href={`/services/${service.service_slug}`}>See more</a>
+        <a href={`/services/${service.service_pk}`}>See more</a>
       </Card>
     </Popup>
   );

@@ -1,108 +1,147 @@
-
-import {
-  Button,
-  Card,
-  Checkbox,
-  Flex,
-  Grid,
-  Input,
-  Textarea,
-} from "webcoreui/react";
-import type { service } from "../types/service.type";
-import { useState } from "react";
-import {
-  weekdayDictionary,
-  type OpeningInterval,
-  type Weekday,
-} from "../types/openingHours.type";
+import {Button, Card, Checkbox, Flex, Grid, Input, Textarea,} from "webcoreui/react";
+import type { service, OpeningHourRow } from "../types/service.type";
+import type { Weekday } from "../types/openingHours.type";
 import { accommodations } from "../types/accommodation.type";
+import { weekdayToString } from "../utils/weekdayToString";
+import { updateService } from "../utils/api";
+import { useState } from "react";
 import type { SubmitEvent } from "react";
 
 export default function Dashboard({ service }: { service: service }) {
-  const [descriptionLength, setDescriptionLength] = useState(0);
   const descriptionMaxLength = 500;
 
-  const updateDescriptionLength = (e: any) => {
-    setDescriptionLength(e.target.value.length);
-  };
+  const [details, setDetails] = useState(service);
+  const [openingHours, setOpeningHours] = useState<OpeningHourRow[]>(
+    service.opening_hours_rows ?? [],
+  );
+  const [selectedAccommodations, setSelectedAccommodations] = useState<string[]>(
+    service.service_accommodations.map((item) => item.id),
+  );
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
 
-  const updateInfo = (e: SubmitEvent<HTMLFormElement>) => {
+  const updateInfo = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.target));
-    fetch("/edit-service", {
-      method: "POST",
-      headers: {
-        auth: "Example",
-      },
-      body: JSON.stringify(data),
-    });
-    console.log(data);
-  };
+    setSaving(true);
+    setMessage("");
 
-  const weekly = Object.fromEntries(
-    Array.from({ length: 7 }, (_, day) => [
-      String(day),
-      (Array.isArray(service.opening_hours) ? service.opening_hours : [])
-        .filter((hour) => hour.open === 1 && hour.day_name_fk % 7 === day)
-        .map((hour) => ({
-          opens: hour.start_time,
-          closes: hour.end_time,
+    try {
+      await updateService(service.service_pk, {
+        language: "en",
+        service_name: details.service_name,
+        service_description: details.service_description,
+        opening_hours_note: details.opening_hours_note,
+        service_street: details.service_street,
+        service_street_number: details.service_street_number,
+        service_zip: details.service_zip,
+        service_city: details.service_city,
+        service_phone: details.service_phone,
+        service_email: details.service_email,
+        service_website: details.service_website,
+        service_needs_cpr: details.service_needs_cpr ? 1 : 0,
+        service_accommodations: selectedAccommodations.map(Number),
+        opening_hours: openingHours.map((hour) => ({
+          opening_hours_pk: hour.opening_hours_pk,
+          open: hour.open,
+          start_time: hour.start_time,
+          end_time: hour.end_time,
         })),
-    ]),
-  ) as Record<Weekday, OpeningInterval[]>;
+      });
+      setMessage("Service updated successfully");
+    } catch (ex) {
+      setMessage(ex instanceof Error ? ex.message : "Failed to update service");
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <Card>
-      <form
-        onSubmit={(e) => {
-          updateInfo(e);
-        }}
-      >
+      <form onSubmit={updateInfo}>
         <Grid>
           <Card>
             <Grid>
+              <h3>Service information</h3>
+              <Input
+                label="Service name"
+                name="service_name"
+                value={details.service_name}
+                maxLength={100}
+                onChange={(e) => setDetails({ ...details, service_name: e.target.value })}
+              />
               <h3>Description</h3>
               <Textarea
-                value={service.service_description}
-                subText={`${descriptionLength}/${descriptionMaxLength}`}
-                onChange={updateDescriptionLength}
+                name="service_description"
+                value={details.service_description}
+                subText={`${details.service_description.length}/${descriptionMaxLength}`}
                 maxLength={descriptionMaxLength}
-                name="description"
                 rows={14}
-              ></Textarea>
+                onChange={(e) => setDetails({ ...details, service_description: e.target.value })}
+              />
             </Grid>
           </Card>
 
           <OpeningHoursWeek
-            week={weekly}
-          ></OpeningHoursWeek>
-
-          <ContactInfo
-            address={`${service.service_street} ${service.service_street_number}, ${service.service_zip} ${service.service_city}`}
-            phone={service.service_phone}
-            email={service.service_email}
-          ></ContactInfo>
+            openingHours={openingHours}
+            onChange={(updatedHour) =>
+              setOpeningHours(
+                openingHours.map((hour) =>
+                  hour.opening_hours_pk === updatedHour.opening_hours_pk
+                    ? updatedHour
+                    : hour,
+                ),
+              )
+            }
+          />
 
           <Card>
             <Grid>
-              {accommodations.map((accommodation) => {
-                return (
-                  <Checkbox
-                    label={accommodation.label}
-                    name={accommodation.id}
-                    checked={service.service_accommodations
-                      .map((i) => {
-                        return i.id;
-                      })
-                      .includes(accommodation.id)}
-                    key={accommodation.id}
-                  ></Checkbox>
-                );
-              })}
+              <h3>Opening hours note</h3>
+              <Textarea
+                name="opening_hours_note"
+                value={details.opening_hours_note}
+                rows={4}
+                onChange={(e) => setDetails({ ...details, opening_hours_note: e.target.value })}
+              />
             </Grid>
           </Card>
 
-          <Button>Update info</Button>
+          <ContactInfo
+            details={details}
+            onChange={(changes) => setDetails({ ...details, ...changes })}
+          />
+
+          <Card>
+            <Grid>
+              <h3>Accommodations</h3>
+              {accommodations.map((accommodation) => (
+                <Checkbox
+                  key={accommodation.id}
+                  label={accommodation.label}
+                  name={accommodation.id}
+                  checked={selectedAccommodations.includes(accommodation.id)}
+                  onChange={(e) =>
+                    setSelectedAccommodations(
+                      e.target.checked
+                        ? [...selectedAccommodations, accommodation.id]
+                        : selectedAccommodations.filter((id) => id !== accommodation.id),
+                    )
+                  }
+                />
+              ))}
+              <Checkbox
+                label="CPR required"
+                name="service_needs_cpr"
+                checked={details.service_needs_cpr}
+                onChange={(e) =>
+                  setDetails({ ...details, service_needs_cpr: e.target.checked })
+                }
+              />
+            </Grid>
+          </Card>
+
+          <Button disabled={saving}>{saving ? "Saving..." : "Update info"}</Button>
+          {message && <p role="status">{message}</p>}
         </Grid>
       </form>
     </Card>
@@ -110,79 +149,129 @@ export default function Dashboard({ service }: { service: service }) {
 }
 
 function ContactInfo({
-  address,
-  phone,
-  email,
+  details,
+  onChange,
 }: {
-  address: string;
-  phone: string;
-  email: string;
+  details: service;
+  onChange: (changes: Partial<service>) => void;
 }) {
   return (
     <Card>
       <Grid>
         <h3>Contact information</h3>
-        <Input label="address" value={address} name="address"></Input>
-        <Input label="phone" value={phone} name="phone"></Input>
-        <Input label="email" value={email} name="email"></Input>
+        <Input
+          label="Street"
+          name="service_street"
+          value={details.service_street}
+          maxLength={50}
+          onChange={(e) => onChange({ service_street: e.target.value })}
+        />
+        <Input
+          label="Street number"
+          name="service_street_number"
+          value={details.service_street_number}
+          maxLength={8}
+          onChange={(e) => onChange({ service_street_number: e.target.value })}
+        />
+        <Input
+          label="ZIP code"
+          name="service_zip"
+          value={details.service_zip}
+          maxLength={4}
+          onChange={(e) => onChange({ service_zip: e.target.value })}
+        />
+        <Input
+          label="City"
+          name="service_city"
+          value={details.service_city}
+          maxLength={25}
+          onChange={(e) => onChange({ service_city: e.target.value })}
+        />
+        <Input
+          label="Phone"
+          name="service_phone"
+          value={details.service_phone}
+          maxLength={15}
+          onChange={(e) => onChange({ service_phone: e.target.value })}
+        />
+        <Input
+          label="Email"
+          name="service_email"
+          value={details.service_email}
+          maxLength={25}
+          onChange={(e) => onChange({ service_email: e.target.value })}
+        />
+        <Input
+          label="Website"
+          name="service_website"
+          value={details.service_website}
+          maxLength={255}
+          onChange={(e) => onChange({ service_website: e.target.value })}
+        />
       </Grid>
     </Card>
   );
 }
 
 function OpeningHoursWeek({
-  week,
+  openingHours,
+  onChange,
 }: {
-  week: Record<Weekday, OpeningInterval[]>;
+  openingHours: OpeningHourRow[];
+  onChange: (openingHour: OpeningHourRow) => void;
 }) {
   return (
     <Card>
       <Grid>
         <h3>Opening Hours</h3>
-        {Object.entries(week).map((day) => {
-          return (
-            <OpeningHoursDay openingHours={day} key={day[0]}></OpeningHoursDay>
-          );
-        })}
+        {openingHours.map((hour) => (
+          <OpeningHoursDay
+            openingHour={hour}
+            onChange={onChange}
+            key={hour.opening_hours_pk}
+          />
+        ))}
       </Grid>
     </Card>
   );
 }
 
 function OpeningHoursDay({
-  openingHours,
+  openingHour,
+  onChange,
 }: {
-  openingHours: [string, OpeningInterval[]];
+  openingHour: OpeningHourRow;
+  onChange: (openingHour: OpeningHourRow) => void;
 }) {
-  const weekday = weekdayDictionary[Number(openingHours[0])];
+  const weekday = weekdayToString((openingHour.day_name_fk - 1) as Weekday);
 
   return (
-    <Grid>
-      {openingHours[1].map((interval) => {
-        return (
-          <Flex
-            alignment={{ horizontal: "between" }}
-            key={weekday + interval.opens}
-          >
-            <span>{weekday}</span>
-            <Flex alignment={{ horizontal: "evenly", vertical: "center" }}>
-              <Input
-                value={interval.opens}
-                maxLength={5}
-                style={{ width: "4rem" }}
-                name={weekday + "_opens"}
-              ></Input>
-              -
-              <Input
-                value={interval.closes}
-                maxLength={5}
-                style={{ width: "4rem" }}
-                name={weekday + "_closes"}
-              ></Input>
-            </Flex>
-          </Flex>
-        );
-      })}
-    </Grid>
+    <Flex alignment={{ horizontal: "between", vertical: "center" }}>
+      <span>{weekday}</span>
+      <Flex alignment={{ horizontal: "evenly", vertical: "center" }}>
+        <Checkbox
+          label="Open"
+          checked={openingHour.open === 1}
+          onChange={(e) =>
+            onChange({ ...openingHour, open: e.target.checked ? 1 : 0 })
+          }
+        />
+        <Input
+          value={openingHour.start_time}
+          maxLength={5}
+          style={{ width: "5rem" }}
+          name={weekday + "_opens"}
+          onChange={(e) => onChange({ ...openingHour, start_time: e.target.value })}
+        />
+        -
+        <Input
+          value={openingHour.end_time}
+          maxLength={5}
+          style={{ width: "5rem" }}
+          name={weekday + "_closes"}
+          onChange={(e) => onChange({ ...openingHour, end_time: e.target.value })}
+        />
+      </Flex>
+    </Flex>
   );
 }

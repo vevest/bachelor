@@ -57,7 +57,7 @@ export default function FeedWrapper({ services }: { services: service[] }) {
           return (
             <ServiceCard
               service={service}
-              key={service.service_slug}
+              key={service.service_pk}
             ></ServiceCard>
           );
         })

@@ -20,26 +20,15 @@ def index():
 #############################################
 ######## Service ########
 import apis.get_services
+import apis.services
 import apis.get_single_service
-import apis.edit_service
-import apis.delete_service
 
 
 ######### Post #########
 import apis.get_posts
-import apis.create_post
-import apis.edit_post
-import apis.delete_post
-
-
-##### Map & Settings #####
-import apis.get_map
-import apis.get_settings
 
 
 ##### Authentication #####
 import apis.signup
 import apis.login
-import apis.verify_email
-import apis.forgot_password
-import apis.logout
+import backend.apis.email_auth
