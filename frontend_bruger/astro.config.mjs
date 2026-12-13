@@ -14,6 +14,10 @@ export default defineConfig({
         "/get-services": {
           target: "http://localhost:80",
           changeOrigin: true,
+        },
+        "/get-services/<service_pk>": {
+          target: "http://localhost:80",
+          changeOrigin: true,
         }
       },
     },

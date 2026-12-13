@@ -1,17 +1,26 @@
 ---
 import Dashboard from "../components/Dashboard";
 import Layout from "../layouts/Layout.astro";
+import { getServices } from "../utils/api";
 
-//!OBS skal skiftes ud når signup virker
+//!OBS skal skiftes ud når login virker
 const user_service = "01647168-da87-442a-8131-278622efa8a3";
+
 export const prerender = false;
-const res = await fetch(
-  `${import.meta.env.PUBLIC_BACKEND_BASE_URL}/get-single-service/${user_service}`,
+
+// Get all services
+const services = await getServices("en");
+
+// Find selected service
+const service = services.find(
+  (service) => service.service_pk === user_service
 );
-const service = await res.json();
-console.log(service);
 ---
 
 <Layout>
-  <Dashboard client:load service={service.service} />
+  {service ? (
+    <Dashboard client:load service={service} />
+  ) : (
+    <p>Service not found</p>
+  )}
 </Layout>

@@ -64,9 +64,10 @@ def api_services(service_pk=None):
 
         if request.method == "POST":
             # Authentication: login must store the authenticated account ID in session
-            account_pk = session.get("account_pk")
-            if not account_pk:
-                return jsonify({"error": "Authentication required"}), 401
+            # TODO: Authentication disabled bc login api has to be made
+            # account_pk = session.get("account_pk")
+            # if not account_pk:
+            #     return jsonify({"error": "Authentication required"}), 401
 
             data = request.get_json(silent=True)
             if not isinstance(data, dict):
@@ -201,22 +202,23 @@ def api_services(service_pk=None):
 
         if request.method == "POST":
             # Check account role and whether this account may edit the service
-            q = """
-            SELECT account_pk, service_fk, account_role
-            FROM accounts
-            WHERE account_pk = %s
-            """
-            cursor.execute(q, (account_pk,))
-            account = cursor.fetchone()
+            # TODO: Authentication disabled bc login api has to be made
+            # q = """
+            # SELECT account_pk, service_fk, account_role
+            # FROM accounts
+            # WHERE account_pk = %s
+            # """
+            # cursor.execute(q, (account_pk,))
+            # account = cursor.fetchone()
 
-            if not account:
-                return jsonify({"error": "Account not found"}), 401
+            # if not account:
+            #     return jsonify({"error": "Account not found"}), 401
 
-            # Role 0: admin for one service. Role 1: owner for all services.
-            if account["account_role"] not in (0, 1) or (
-                account["account_role"] == 0 and account["service_fk"] != service_pk
-            ):
-                return jsonify({"error": "You cannot edit this service"}), 403
+            # # Role 0: admin for one service. Role 1: owner for all services.
+            # if account["account_role"] not in (0, 1) or (
+            #     account["account_role"] == 0 and account["service_fk"] != service_pk
+            # ):
+            #     return jsonify({"error": "You cannot edit this service"}), 403
 
             # Ensure the service exists and has not been deleted
             q = """
