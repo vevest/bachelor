@@ -1,5 +1,6 @@
 import { Badge, Button, Card, Flex, Grid } from "webcoreui/react";
 import type { service } from "../types/service.type";
+import IsOpen from "./IsOpen";
 
 export default function SingleServiceCard({ service }: { service: service }) {
   return (
@@ -11,12 +12,7 @@ export default function SingleServiceCard({ service }: { service: service }) {
         <button className="back-btn" onClick={() => window.history.back()}>
           Go back
         </button>
-        <Badge
-          className="open_badge"
-          theme={service.open ? "success" : "alert"}
-        >
-          {service.open ? "Open" : "Closed"}
-        </Badge>
+        <IsOpen openingHours={service.opening_hours}></IsOpen>
       </Flex>
 
       <Flex

@@ -12,24 +12,12 @@ def _map_service(row):
     weekly = {str(day): [] for day in range(7)}
     weekly.update(json.loads(row["weekly_hours"] or "{}"))
 
-    is_open, open_until = x.service_open_or_closed(
-        {
-            "day_name_fk": day,
-            "open": True,
-            "start_time": interval["opens"],
-            "end_time": interval["closes"],
-        }
-        for day in range(1, 8)
-        for interval in weekly[str(day % 7)]
-    )
 
     return {
         "service_pk": row["service_pk"],
         "organisation_fk": row["organisation_fk"],
         "service_name": row["service_name"],
         "service_logo": row["service_logo"] or "",
-        "open": is_open,
-        "service_open_until": open_until,
         "service_accommodations": json.loads(row["service_accommodations"] or "[]"),
         "service_street": row["service_street"],
         "service_street_number": row["service_street_number"],
@@ -48,9 +36,9 @@ def _map_service(row):
         "opening_hours_rows": json.loads(row["opening_hours_rows"] or "[]"),
         "opening_hours_note": row["opening_hours_note"] or "",
         "service_news": json.loads(row["service_news"] or "[]"),
-        "service_long": row["service_lon"] or "",
-        "service_lat": row["service_lat"] or "",
         "service_lon": row["service_lon"] or "",
+        "service_lat": row["service_lat"] or "",
+        "slug": row["service_slug"] or "",
     }
 
 

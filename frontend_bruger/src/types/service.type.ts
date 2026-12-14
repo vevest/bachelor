@@ -7,7 +7,6 @@ export type service = {
   service_name: string;
   service_logo: string;
   open: boolean;
-  service_open_until: string | null;
   service_accommodations: accommodation[];
   service_street: string;
   service_street_number: string;
@@ -28,6 +27,7 @@ export type service = {
     date: string;
     description: string;
   }[];
-  service_long: string;
+  service_lon: string;
   service_lat: string;
+  slug: string;
 };
