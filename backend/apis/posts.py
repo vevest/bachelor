@@ -67,10 +67,10 @@ import uuid
 import x
 
 
-@app.get("/get-service-posts/<service_pk>")
-@app.post("/create-post/<service_pk>")
-@app.post("/edit-post/<post_pk>")
-@app.delete("/delete-post/<post_pk>")
+@app.get("/posts/<service_pk>")
+@app.post("/posts/<service_pk>")
+@app.patch("/posts/<post_pk>")
+@app.delete("/posts/<post_pk>")
 def api_posts(service_pk=None, post_pk=None):
     try:
         # Validate input
@@ -114,7 +114,7 @@ def api_posts(service_pk=None, post_pk=None):
             post_title = post_title.strip()
             post_content = post_content.strip()
 
-        elif request.method == "POST" and post_pk is not None:
+        elif request.method == "PATCH":
             # EDIT POST
             data = request.get_json(silent=True)
 
@@ -216,7 +216,7 @@ def api_posts(service_pk=None, post_pk=None):
 
 
         ############### EDIT post ###############
-        elif request.method == "POST" and post_pk is not None:
+        elif request.method == "PATCH":
 
             # Set language to English when admin user
             lang_pk = 3
