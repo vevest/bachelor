@@ -5,9 +5,9 @@ import type { service } from "../types/service.type";
 export async function getServices(lang?: string): Promise<service[]> {
     const language = "en";
     //(await getSetting("language")) ?? "en";
-    console.log(import.meta.env.PUBLIC_BACKEND_BASE_URL + "/get-services");
+    console.log(import.meta.env.PUBLIC_BACKEND_BASE_URL + "/services");
     const response = await fetch(
-        import.meta.env.PUBLIC_BACKEND_BASE_URL + "/get-services?language="     + lang,
+        import.meta.env.PUBLIC_BACKEND_BASE_URL + "/services?language="     + lang,
         {
         method: "GET",
         headers: { "Content-Type": "application/json" },
@@ -26,7 +26,7 @@ export async function updateService(
     data: Record<string, unknown>,
 ) {
     const response = await fetch(
-        import.meta.env.PUBLIC_BACKEND_BASE_URL + "/get-services/" + service_pk,
+        import.meta.env.PUBLIC_BACKEND_BASE_URL + "/services/" + service_pk,
         {
         method: "POST",
         headers: { "Content-Type": "application/json" },

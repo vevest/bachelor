@@ -11,11 +11,11 @@ export default defineConfig({
   vite: {
     server: {
       proxy: {
-        "/get-services": {
+        "/services": {
           target: "http://localhost:80",
           changeOrigin: true,
         },
-        "/get-services/<service_pk>": {
+        "/services/<service_pk>": {
           target: "http://localhost:80",
           changeOrigin: true,
         }

@@ -42,8 +42,8 @@ def _map_service(row):
     }
 
 
-@app.route("/get-services", methods=["GET"])
-@app.route("/get-services/<service_pk>", methods=["POST"])
+@app.get("/services")
+@app.post("/services/<service_pk>")
 def api_services(service_pk=None):
     try:
         # Validate input
