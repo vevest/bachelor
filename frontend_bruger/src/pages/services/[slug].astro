@@ -12,12 +12,12 @@ export async function getStaticPaths() {
   const services = await getServices("en");
   return services.map((service: service) => {
     return {
-      params: { service_pk: service.service_pk },
+      params: { slug: service.slug },
       props: { service },
     };
   });
 }
-const { service_pk } = Astro.params;
+const { slug } = Astro.params;
 const { service } = Astro.props;
 ---
 

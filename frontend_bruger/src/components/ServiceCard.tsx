@@ -2,6 +2,12 @@ import { Badge, Button, Card, Flex, Grid } from "webcoreui/react";
 import Icon from "./Icon.astro";
 import OpeningHoursToday from "./OpenUntil";
 import type { service } from "../types/service.type";
+import IsOpen from "./IsOpen";
+import {
+  openingHoursToday,
+  isCurrentlyOpen,
+} from "../utils/openingHours.utils";
+import OpenUntil from "./OpenUntil";
 
 const descriptionMaxLength = 100;
 
@@ -11,23 +17,15 @@ type Props = {
 
 export default function ServiceCard({ service }: Props) {
   const description = service.service_description ?? "";
-
+  const todaysOpeningHours = openingHoursToday(service.opening_hours);
   return (
     <Card>
       <Grid>
         <Card flat={true}>
           <Flex alignment={{ horizontal: "between" }}>
-            <span>
-              {service.open
-                ? service.service_open_until
-                  ? `Open until ${service.service_open_until}`
-                  : "Open 24 hours"
-                : "Closed"}
-            </span>
+            <OpenUntil openingHours={service.opening_hours}></OpenUntil>
 
-            <Badge theme={service.open ? "success" : "alert"}>
-              {service.open ? "Open" : "Closed"}
-            </Badge>
+            <IsOpen openingHours={service.opening_hours}></IsOpen>
           </Flex>
         </Card>
 
@@ -56,10 +54,8 @@ export default function ServiceCard({ service }: Props) {
 
           <Card>
             <Grid>
-              <Button href={`/services/${service.service_pk}`}>See more</Button>
-              <Button href={`/map?service=${service.service_pk}`}>
-                Directions
-              </Button>
+              <Button href={`/services/${service.slug}`}>See more</Button>
+              <Button href={`/map?service=${service.slug}`}>Directions</Button>
             </Grid>
           </Card>
         </Flex>

@@ -16,7 +16,7 @@ function MapFocus({ selectedService }: { selectedService?: service }) {
     map.flyTo(
       [
         Number(selectedService.service_lat),
-        Number(selectedService.service_long),
+        Number(selectedService.service_lon),
       ],
       16,
     );
@@ -34,12 +34,12 @@ export default function Map({ services }: { services: service[] }) {
   console.log(services);
   // Find selected service in example data
   const selectedService = services.find(
-    (service) => service.service_pk === selectedSlug,
+    (service) => service.slug === selectedSlug,
   );
 
   // Change selected service
-  function selectService(pk: string) {
-    setSelectedSlug(pk);
+  function selectService(slug: string) {
+    setSelectedSlug(slug);
   }
 
   return (
@@ -63,11 +63,11 @@ export default function Map({ services }: { services: service[] }) {
               key={service.service_pk}
               position={[
                 Number(service.service_lat),
-                Number(service.service_long),
+                Number(service.service_lon),
               ]}
               service={service}
-              isSelected={selectedSlug === service.service_pk}
-              onSelect={() => selectService(service.service_pk)}
+              isSelected={selectedSlug === service.slug}
+              onSelect={() => selectService(service.slug)}
             />
           ))}
         </MapContainer>
@@ -78,9 +78,9 @@ export default function Map({ services }: { services: service[] }) {
 
         {services.map((service) => (
           <button
-            key={service.service_pk}
+            key={service.slug}
             type="button"
-            onClick={() => selectService(service.service_pk)}
+            onClick={() => selectService(service.slug)}
           >
             {service.service_name}
           </button>

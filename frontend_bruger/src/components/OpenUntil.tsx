@@ -1,25 +1,29 @@
-import { useEffect, useState } from "react";
-import type { OpeningHours, Weekday } from "../types/openingHours.type";
-import { Badge,Flex } from "webcoreui/react";
+import type { OpeningHours } from "../types/openingHours.type";
+import { Badge, Flex } from "webcoreui/react";
+import {
+  getCurrentClosingTime,
+  getNextOpeningTime,
+} from "../utils/openingHours.utils";
 
-export default function OpeningHoursToday({openingHours}: {openingHours:OpeningHours},) {
-  const [todaysOpeningHours, setTodaysOpeningHours] = useState([
-    { opens: "", closes: "" },
-  ]);
-  useEffect(() => {
-    const today = new Date(Date.now());
-    const weekday: Weekday = today.getDay() as Weekday;
-    setTodaysOpeningHours(openingHours.weekly[weekday]);
-  }, []);
+export default function OpenUntil({
+  openingHours,
+}: {
+  openingHours: OpeningHours;
+}) {
+  const now = new Date();
+  const closingTime = getCurrentClosingTime(openingHours, now);
+  const nextOpeningTime =
+    closingTime === undefined
+      ? getNextOpeningTime(openingHours, now)
+      : undefined;
+
   return (
-    <Flex>
-      {todaysOpeningHours.map((hours) => {
-        return (
-          <Badge>
-            {hours.opens}-{hours.closes}
-          </Badge>
-        );
-      })}
-    </Flex>
+    <Badge>
+      {closingTime !== undefined
+        ? `Closes at ${closingTime}`
+        : nextOpeningTime !== undefined
+          ? `Opens ${nextOpeningTime}`
+          : "Closed"}
+    </Badge>
   );
 }
