@@ -37,7 +37,7 @@ export default function ServiceCard({ service }: Props) {
           </p>
         </Card>
 
-        <Flex>
+        <Flex alignment={{ horizontal: "between" }}>
           <Card style={{ maxWidth: "150px" }}>
             <Flex wrap={"wrap"}>
               {service.service_accommodations.map((accommodation) => (

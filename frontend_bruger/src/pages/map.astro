@@ -4,8 +4,10 @@ import Layout from "../layouts/Layout.astro";
 import { getServices } from "../utils/api";
 const services = await getServices("en");
 console.log(services);
----
 
+---
+<!-- TODO: make icon change color depending on whether service is open or closed -->
+ <!-- TODO: make chackbox for "only show open services" -->
 <Layout>
   <Map client:only services={services} />
 </Layout>
