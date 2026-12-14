@@ -19,17 +19,8 @@ def index():
 #############################################
 ####          Apis from folder          #####
 #############################################
-######## Service ########
-import apis.get_services
 import apis.services
-import apis.get_single_service
-
-
-######### Post #########
-import apis.get_posts
-
-
-##### Authentication #####
+import apis.posts
 import apis.signup
 import apis.login
 import apis.email_auth
