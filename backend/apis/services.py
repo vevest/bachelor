@@ -6,6 +6,9 @@ from flask import request, jsonify, session
 from app import app
 from icecream import ic
 import x
+from utils.db import db
+
+
 
 
 def _map_service(row):
