@@ -1,5 +1,4 @@
-
- // @ts-check
+// @ts-check
 import { defineConfig } from "astro/config";
 import { webcore } from "webcoreui/integration";
 import react from "@astrojs/react";
@@ -10,7 +9,7 @@ export default defineConfig({
 
   vite: {
     server: {
-      proxy: {
+      /*   proxy: {
         "/services": {
           target: "http://localhost:80",
           changeOrigin: true,
@@ -19,7 +18,7 @@ export default defineConfig({
           target: "http://localhost:80",
           changeOrigin: true,
         }
-      },
+      }, */
     },
   },
 });

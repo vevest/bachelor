@@ -57,7 +57,7 @@ export default function SingleServiceCard({ service }: { service: service }) {
             <li key={item.id}>
               <img
                 className="service_icon"
-                src={"/icons/" + item.accommodation_icon}
+                src={"../src/assets/icons/" + item.accommodation_icon}
                 alt="{item.label}"
               />
               <span>{item.label}</span>

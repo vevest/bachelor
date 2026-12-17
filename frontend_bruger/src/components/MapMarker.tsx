@@ -11,20 +11,34 @@ interface Props extends MarkerProps {
 }
 
 const iconOptions: IconOptions = {
-  iconUrl: "/icons/pets.svg",
+  iconUrl: "src/assets/icons/pets.svg",
   iconSize: [35, 35],
 };
 
 const markerIcon = new Icon(iconOptions);
 
-export default function MapMarker({service, isSelected, onSelect, ...props}: Props) {
+export default function MapMarker({
+  service,
+  isSelected,
+  onSelect,
+  ...props
+}: Props) {
   const markerRef = useRef<LeafletMarker | null>(null);
 
   // Open popup when service is selected
-  useEffect(() => {if (isSelected) {markerRef.current?.openPopup();}}, [isSelected]);
+  useEffect(() => {
+    if (isSelected) {
+      markerRef.current?.openPopup();
+    }
+  }, [isSelected]);
 
   return (
-    <Marker {...props} ref={markerRef} icon={markerIcon} eventHandlers={{ click: onSelect }}>
+    <Marker
+      {...props}
+      ref={markerRef}
+      icon={markerIcon}
+      eventHandlers={{ click: onSelect }}
+    >
       <MapPopup service={service} />
     </Marker>
   );

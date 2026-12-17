@@ -1,9 +1,23 @@
 ---
 import PostDashboard from "../components/PostDashboard";
 import Layout from "../layouts/Layout.astro";
-import services from "../utils/eksempeldata.json";
+import { getServices, getPosts } from "../utils/api";
+import { PostList } from "../components/PostList";
+import type { TempPost } from "../components/PostList";
+const user_service = "01647168-da87-442a-8131-278622efa8a3";
+
+export const prerender = false;
+
+// Get all services
+const services = await getServices("en");
+
+// Find selected service
+const service = services.find((service) => service.service_pk === user_service);
+
+const posts = (await getPosts(user_service)) as { posts: TempPost[] };
 ---
 
 <Layout>
-  <PostDashboard client:load service={services[1]} />
+  <PostDashboard client:load service={service} />
+  <PostList posts={posts.posts} client:load />
 </Layout>

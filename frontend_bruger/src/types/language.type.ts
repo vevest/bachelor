@@ -1,4 +1,4 @@
-import { flags } from "../../public/icons/icons";
+import { flags } from "../assets/icons/icons";
 export type language = {
   dbIndex: number;
   languageCode: string;

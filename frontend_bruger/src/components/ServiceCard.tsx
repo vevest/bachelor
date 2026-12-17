@@ -43,7 +43,7 @@ export default function ServiceCard({ service }: Props) {
               {service.service_accommodations.map((accommodation) => (
                 <img
                   key={accommodation.id}
-                  src={"/icons/" + accommodation.accommodation_icon}
+                  src={"src/assets/icons/" + accommodation.accommodation_icon}
                   alt={accommodation.label ?? ""}
                   width={40}
                   height={40}

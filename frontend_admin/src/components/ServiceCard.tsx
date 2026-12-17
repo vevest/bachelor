@@ -38,6 +38,9 @@ export default function ServiceCard({ service }: { service: service }) {
               }
               return `${weekdayDictionary[Number(e[0])]}: ${e[1][0]["opens"]}-${e[1][0]["closes"]}`;
             })
+            .filter((e) => {
+              return e.length > 0;
+            })
             .map((e) => {
               return { name: e };
             }),
@@ -56,17 +59,24 @@ export default function ServiceCard({ service }: { service: service }) {
         <h2>{service.service_name}</h2>
         <Grid>
           <Grid>
+            <span>
+              <b>Description</b>
+            </span>
             <Card>
               <p>{service.service_description}</p>
             </Card>
-
+            <span>
+              <b>Opening hours</b>
+            </span>
             {openingHours[0].items.length > 1 ? (
               <List itemGroups={openingHours}></List>
             ) : (
               false
             )}
           </Grid>
-
+          <span>
+            <b>Contact info</b>
+          </span>
           <List itemGroups={list}></List>
         </Grid>
         <Button>See more</Button>

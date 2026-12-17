@@ -4,6 +4,7 @@ from icecream import ic
 import uuid
 import x
 
+# TODO: lav en funktion under hver method? der er ingen grund til at have 4 linjer med urls hvis de alle alligevel køre samme funktion
 @app.get("/posts/<service_pk>")
 @app.post("/posts/<service_pk>")
 @app.patch("/posts/<post_pk>")
@@ -72,7 +73,7 @@ def api_posts(service_pk=None, post_pk=None):
             post_content = post_content.strip()
 
         # TODO: Verify account permissions for CREATE, EDIT and DELETE
-
+        # MALTE: hvorfor er der 2 sæt med if statements????
         # Connect to db
         db, cursor = x.db()
 
@@ -186,7 +187,7 @@ def api_posts(service_pk=None, post_pk=None):
             }
             status = 200
 
-
+        #!OBS! INGEN AUTH PÅ DELETE. ALLE MED URL KAN SLETTE POSTS
         ############### DELETE post ###############
         elif request.method == "DELETE":
 
@@ -224,3 +225,5 @@ def api_posts(service_pk=None, post_pk=None):
     finally:
         if "cursor" in locals(): cursor.close()
         if "db" in locals(): db.close()
+
+
