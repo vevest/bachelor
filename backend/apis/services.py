@@ -488,3 +488,5 @@ def post_services():
         return jsonify({"error": "An unexpected error occurred"}), 500
 
     finally:
+        if "cursor" in locals(): cursor.close()
+        if "db" in locals(): db.close()

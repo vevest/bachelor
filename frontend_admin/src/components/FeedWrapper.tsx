@@ -1,10 +1,10 @@
-import { Card } from "webcoreui/react";
-import { Grid } from "webcoreui/react";
-import SearchBar from "./Searchbar.sub";
+
 import ServiceCard from "./ServiceCard.sub";
-import ServiceFilter from "./ServiceFilter.sub";
 import type { service } from "../types/service.type";
+import { Checkbox, Collapsible, Button, Grid,Card,Icon, Input } from "webcoreui/react";
+import { accommodations } from "../types/accommodation.type";
 import { useEffect, useState } from "react";
+
 export default function FeedWrapper({ services }: { services: service[] }) {
   const [searchResult, setSearchResult] = useState(services);
   const [searchTerm, setSearchTerm] = useState("");
@@ -67,5 +67,46 @@ export default function FeedWrapper({ services }: { services: service[] }) {
         </Card>
       )}
     </Grid>
+  );
+}
+
+ function ServiceFilter({
+  onChange,
+}: {
+  onChange: (e: any) => void;
+}) {
+  return (
+    <Collapsible
+      on={<Button>Show filters</Button>}
+      off={<Button>Close</Button>}
+      maxHeight="1000px"
+    >
+      <form onChange={onChange} onLoad={onChange}>
+        <Grid>
+          {accommodations.map((accommodation) => {
+            return (
+              <Checkbox
+                label={accommodation.label}
+                name={accommodation.id}
+                checked={true}
+                key={accommodation.id}
+              ></Checkbox>
+            );
+          })}
+        </Grid>
+      </form>
+    </Collapsible>
+  );
+}
+
+function SearchBar({
+  onSearch,
+}: {
+  onSearch: (e: any) => void;
+}) {
+  return (
+    <Input onChange={onSearch}>
+      <Icon type="search"></Icon>
+    </Input>
   );
 }
