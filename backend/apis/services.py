@@ -442,3 +442,46 @@ def api_services(service_pk=None):
     finally:
         if "cursor" in locals(): cursor.close()
         if "db" in locals(): db.close()
+
+
+@app.get("/services")
+def get_services():
+    try:
+        #------------------- validation -------------------
+        
+
+        #------------------- Handle data -------------------
+        return
+        
+    except Exception as ex:
+        ic(ex)
+        if "db" in locals():
+            db.rollback()
+        if len(ex.args) > 1 and ex.args[1] == 400:
+            return jsonify({"error": ex.args[0]}), 400
+        return jsonify({"error": "An unexpected error occurred"}), 500
+
+    finally:
+        if "cursor" in locals(): cursor.close()
+        if "db" in locals(): db.close()
+
+@app.post("/services/<service_pk>")
+def post_services():
+    try:
+        #------------------- validation -------------------
+        #? check authentication
+        #? run validation
+
+        #------------------- Handle data -------------------
+        #? send data to db etc.
+        return
+        
+    except Exception as ex:
+        ic(ex)
+        if "db" in locals():
+            db.rollback()
+        if len(ex.args) > 1 and ex.args[1] == 400:
+            return jsonify({"error": ex.args[0]}), 400
+        return jsonify({"error": "An unexpected error occurred"}), 500
+
+    finally:
