@@ -1,6 +1,6 @@
 import { Button, Card, Flex, Grid, List } from "webcoreui/react";
 import type { service } from "../types/service.type";
-import OpeningHoursToday from "./OpenUntil";
+import OpeningHoursToday from "./OpenUntil.sub";
 import { useEffect, useState } from "react";
 
 export default function ServiceCard({ service }: { service: service }) {

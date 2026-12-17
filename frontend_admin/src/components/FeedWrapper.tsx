@@ -1,10 +1,10 @@
-import SearchBar from "../components/Searchbar";
 import { Card } from "webcoreui/react";
 import { Grid } from "webcoreui/react";
-import ServiceCard from "../components/ServiceCard";
+import SearchBar from "./Searchbar.sub";
+import ServiceCard from "./ServiceCard.sub";
+import ServiceFilter from "./ServiceFilter.sub";
 import type { service } from "../types/service.type";
 import { useEffect, useState } from "react";
-import ServiceFilter from "./ServiceFilter";
 export default function FeedWrapper({ services }: { services: service[] }) {
   const [searchResult, setSearchResult] = useState(services);
   const [searchTerm, setSearchTerm] = useState("");

@@ -1,9 +1,9 @@
 ---
-import PostDashboard from "../components/PostDashboard";
 import Layout from "../layouts/Layout.astro";
-import { getServices, getPosts } from "../utils/api";
+import PostDashboard from "../components/PostDashboard";
 import { PostList } from "../components/PostList";
 import type { TempPost } from "../components/PostList";
+import { getServices, getPosts } from "../utils/api";
 const user_service = "01647168-da87-442a-8131-278622efa8a3";
 
 export const prerender = false;
