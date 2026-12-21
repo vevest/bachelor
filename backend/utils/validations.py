@@ -1,12 +1,11 @@
 from flask import request
+from datetime import datetime
 
 #################### JSON ####################
 def validate_json():
     filters = request.get_json(silent=True)
-
     if not isinstance(filters, dict):
         raise Exception("Invalid JSON filters", 400)
-
     return filters
 
 
@@ -14,62 +13,139 @@ def validate_json():
 ALLOWED_LANGUAGES = {"bg", "da", "en", "es", "pl", "ro"}
 def validate_language(filters):
     language = filters.get("language", "en")
-
     if not isinstance(language, str):
         raise Exception("Invalid language", 400)
-
     if language not in ALLOWED_LANGUAGES:
         raise Exception("Invalid language", 400)
-
     return language
 
 
-#################### Accommodations ####################
-ALLOWED_ACCOMMODATIONS = set(range(1, 9))
-def validate_accommodations(filters):
-    accommodations = filters.get("accommodations", [])
-    
-    if not isinstance(accommodations, list):
+###################### Service accommodations #########################
+def validate_service_accommodations(service_accommodations):
+    if not isinstance(service_accommodations, list):
         raise Exception("Invalid accommodations", 400)
+    accommodation_pks = []
+    for accommodation in service_accommodations:
+        if isinstance(accommodation, dict):
+            accommodation = accommodation.get("accommodation_pk", accommodation.get("id"))
+        try:
+            accommodation_pk = int(accommodation)
+        except (TypeError, ValueError):
+            raise Exception("Invalid accommodation ID", 400)
+        if accommodation_pk < 1:
+            raise Exception("Invalid accommodation ID", 400)
+        accommodation_pks.append(accommodation_pk)
+    return accommodation_pks
 
-    if not all(isinstance(accommodation, str) and accommodation.isascii() and accommodation.isdecimal() for accommodation in accommodations):
-        raise Exception("Invalid accommodation ID", 400)
 
-    accommodation_ids = sorted(set( int(accommodation) for accommodation in accommodations))
+###################### Service slug #########################
+SERVICE_SLUG_MIN = 1
+SERVICE_SLUG_MAX = 100
+def validate_service_slug(service_slug):
+    if not isinstance(service_slug, str) or len(service_slug.strip()) < SERVICE_SLUG_MIN or len(service_slug) > SERVICE_SLUG_MAX:
+        raise Exception("Invalid service_slug", 400)
+    return service_slug
+
+
+###################### Service name #########################
+SERVICE_NAME_MIN = 2
+SERVICE_NAME_MAX = 100
+def validate_service_name(service_name):
+    if not isinstance(service_name, str) or len(service_name.strip()) < SERVICE_NAME_MIN or len(service_name) > SERVICE_NAME_MAX:
+        raise Exception("Invalid service_name", 400)
+    return service_name
+
+
+###################### Service description #########################
+SERVICE_DESCRIPTION_MAX = 1024
+def validate_service_description(service_description):
+    if not isinstance(service_description, str) or len(service_description) > SERVICE_DESCRIPTION_MAX:
+        raise Exception("Invalid service description", 400)
+    return service_description
+
+
+###################### Service email #########################
+SERVICE_EMAIL_MAX = 25
+def validate_service_email(service_email):
+    if not isinstance(service_email, str) or len(service_email) > SERVICE_EMAIL_MAX:
+        raise Exception("Invalid service_email", 400)
+    return service_email
+
+
+###################### Service phone #########################
+SERVICE_PHONE_MAX = 15
+def validate_service_phone(service_phone):
+    if not isinstance(service_phone, str) or len(service_phone) > SERVICE_PHONE_MAX:
+        raise Exception("Invalid service_phone", 400)
+    return service_phone
+
+
+###################### Service street #########################
+SERVICE_STREET_MIN = 2
+SERVICE_STREET_MAX = 50
+def validate_service_street(service_street):
+    if not isinstance(service_street, str) or len(service_street.strip()) < SERVICE_STREET_MIN or len(service_street) > SERVICE_STREET_MAX:
+        raise Exception("Invalid service_street", 400)
+    return service_street
+
+
+###################### Service street number #########################
+SERVICE_STREET_NUMBER_MIN = 1
+SERVICE_STREET_NUMBER_MAX = 8
+def validate_service_street_number(service_street_number):
+    if not isinstance(service_street_number, str) or len(service_street_number.strip()) < SERVICE_STREET_NUMBER_MIN or len(service_street_number) > SERVICE_STREET_NUMBER_MAX:
+        raise Exception("Invalid service_street_number", 400)
+    return service_street_number
+
+
+###################### Service zip #########################
+SERVICE_ZIP = 4
+def validate_service_zip(service_zip):
+    if not isinstance(service_zip, str) or len(service_zip) != SERVICE_ZIP:
+        raise Exception("Invalid service_zip", 400)
+    return service_zip
+
+
+###################### Service city #########################
+SERVICE_CITY_MIN = 2
+SERVICE_CITY_MAX = 25
+def validate_service_city(service_city):
+    if not isinstance(service_city, str) or len(service_city.strip()) < SERVICE_CITY_MIN or len(service_city) > SERVICE_CITY_MAX:
+        raise Exception("Invalid service_city", 400)
+    return service_city
+
+
+###################### Service website #########################
+SERVICE_WEBSITE_MAX = 255
+def validate_service_website(service_website):
+    if not isinstance(service_website, str) or len(service_website) > SERVICE_WEBSITE_MAX:
+        raise Exception("Invalid service_website", 400)
+    return service_website
+
+
+###################### Opening hours note #########################
+OPENING_HOURS_NOTE_MAX = 1024
+def validate_opening_hours_note(opening_hours_note):
+    if not isinstance(opening_hours_note, str) or len(opening_hours_note) > OPENING_HOURS_NOTE_MAX:
+        raise Exception("Invalid opening hours note", 400)
+    return opening_hours_note
+
+
+###################### Opening hours #########################
+def validate_opening_hours(opening_hours):
+    if not isinstance(opening_hours, list):
+        raise Exception("Invalid opening hours", 400)
     
-    if not set(accommodation_ids).issubset(ALLOWED_ACCOMMODATIONS):
-        raise Exception("Invalid accommodation ID", 400)
-    return accommodation_ids
+    for opening_hour in opening_hours:
+        if not isinstance(opening_hour, dict):
+            raise Exception("Invalid opening hours", 400)
 
-
-# validate account username
-
-
-# validate account password
-
-
-# validate account password confirm?
-
-
-# validate service post
-
-
-# validate service description
-
-
-# validate service name (input)
-
-
-# validate service email (input)
-
-
-# validate service phone (input)
-
-
-# validate service adress (input)
-
-
-# validate opening hours (input)
-
-
-# validate search
+        if opening_hour.get("open") not in (0, 1, True, False):
+            raise Exception("Invalid opening hours", 400)
+        
+        try:
+            datetime.strptime(opening_hour.get("start_time"), "%H:%M")
+            datetime.strptime(opening_hour.get("end_time"), "%H:%M")
+        except (TypeError, ValueError):
+            raise Exception("Invalid opening hours time", 400)
+    return opening_hours
