@@ -82,15 +82,19 @@ export default function Map({ services }: { services: service[] }) {
       <section className="service_list">
         <h2>Services</h2>
 
-        {services.map((service) => (
-          <button
-            key={service.slug}
-            type="button"
-            onClick={() => selectService(service.slug)}
-          >
-            {service.service_name}
-          </button>
-        ))}
+        {services.map((service) =>
+          service.service_lat && service.service_lon ? (
+            <button
+              key={service.slug}
+              type="button"
+              onClick={() => selectService(service.slug)}
+            >
+              {service.service_name}
+            </button>
+          ) : (
+            false
+          ),
+        )}
       </section>
     </Card>
   );
