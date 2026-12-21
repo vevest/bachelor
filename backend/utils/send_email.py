@@ -1,13 +1,14 @@
 import smtplib
+import os
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from icecream import ic
 
 ###################### Send email #########################
-def send_email(to_email, subject, template,lan="en"): 
+def send_email(to_email, subject, template): 
     try:
-        sender_email = "Vvevest@gmail.com"
-        password = "sayq hyqz sppy mhiv" 
+        sender_email = os.environ["SMTP_EMAIL"]
+        password = os.environ["SMTP_APP_PASSWORD"]
         
         # Create the email message
         message = MIMEMultipart()

@@ -1,5 +1,6 @@
 from flask import request
 from datetime import datetime
+import re
 
 #################### JSON ####################
 def validate_json():
@@ -11,6 +12,7 @@ def validate_json():
 
 #################### Language ####################
 ALLOWED_LANGUAGES = {"bg", "da", "en", "es", "pl", "ro"}
+ADMIN_LANGUAGE = "en"
 def validate_language(filters):
     language = filters.get("language", "en")
     if not isinstance(language, str):
@@ -66,11 +68,14 @@ def validate_service_description(service_description):
 
 ###################### Service email #########################
 SERVICE_EMAIL_MAX = 25
+REGEX_SERVICE_EMAIL = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 def validate_service_email(service_email):
-    if not isinstance(service_email, str) or len(service_email) > SERVICE_EMAIL_MAX:
+    if not isinstance(service_email, str):
+        raise Exception("Invalid service_email", 400)
+    service_email = service_email.strip().lower()
+    if len(service_email) > SERVICE_EMAIL_MAX or not re.match(REGEX_SERVICE_EMAIL, service_email):
         raise Exception("Invalid service_email", 400)
     return service_email
-
 
 ###################### Service phone #########################
 SERVICE_PHONE_MAX = 15
@@ -149,3 +154,63 @@ def validate_opening_hours(opening_hours):
         except (TypeError, ValueError):
             raise Exception("Invalid opening hours time", 400)
     return opening_hours
+
+
+###################### Signup token #########################
+SIGNUP_TOKEN_LENGTH = 43
+def validate_signup_token(token):
+    if not isinstance(token, str) or len(token) != SIGNUP_TOKEN_LENGTH:
+        raise Exception("Invalid signup token", 400)
+    return token
+
+
+###################### Account email #########################
+ACCOUNT_EMAIL_MAX = 255
+REGEX_ACCOUNT_EMAIL = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+def validate_account_email(account_email):
+    if not isinstance(account_email, str):
+        raise Exception("Invalid account_email", 400)
+    account_email = account_email.strip().lower()
+    if len(account_email) > ACCOUNT_EMAIL_MAX or not re.match(REGEX_ACCOUNT_EMAIL, account_email):
+        raise Exception("Invalid account_email", 400)
+    return account_email
+
+
+###################### Account username #########################
+ACCOUNT_USERNAME_MIN = 2
+ACCOUNT_USERNAME_MAX = 20
+REGEX_ACCOUNT_USERNAME = f"^.{{{ACCOUNT_USERNAME_MIN},{ACCOUNT_USERNAME_MAX}}}$"
+def validate_account_username(account_username):
+    if not isinstance(account_username, str):
+        raise Exception("Invalid account_username", 400)
+    account_username = account_username.strip()
+    if not re.match(REGEX_ACCOUNT_USERNAME, account_username):
+        raise Exception("Invalid account_username", 400)
+    return account_username
+
+
+###################### Account password #########################
+ACCOUNT_PASSWORD_MIN = 8
+ACCOUNT_PASSWORD_MAX = 50
+REGEX_ACCOUNT_PASSWORD = f"^.{{{ACCOUNT_PASSWORD_MIN},{ACCOUNT_PASSWORD_MAX}}}$"
+def validate_account_password(account_password):
+    if not isinstance(account_password, str):
+        raise Exception("Invalid account_password", 400)
+    if not re.match(REGEX_ACCOUNT_PASSWORD, account_password):
+        raise Exception("Invalid account_password", 400)
+    return account_password
+
+
+###################### Account password confirm #########################
+def validate_account_password_confirm(account_password_confirm, account_password):
+    if account_password_confirm != account_password:
+        raise Exception("Passwords do not match", 400)
+    return account_password_confirm
+
+
+###################### Account verification token #########################
+ACCOUNT_VERIFICATION_TOKEN_LENGTH = 43
+def validate_account_verification_token(token):
+    if not isinstance(token, str) or len(token) != ACCOUNT_VERIFICATION_TOKEN_LENGTH:
+        raise Exception("Invalid verification token", 400)
+    return token

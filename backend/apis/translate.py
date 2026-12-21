@@ -3,18 +3,18 @@ import json
 from flask import request, jsonify
 from app import app
 from icecream import ic
-import x
+from utils import validations, db
 
 
 def get_language(lang):
-    language = x.validate_language({"language": lang})
+    language = validations.validate_language({"language": lang})
     if language:
         return language
     else:
         return "en"
 def get_all_languages():
     try:
-        db, cursor = x.db()
+        db, cursor = db.db()
         q = """
             SELECT langs.*
             FROM langs
@@ -41,7 +41,7 @@ def get_all_languages():
 def api_translate():
     try:
         content_type = request.form["type"]
-        db, cursor = x.db()
+        db, cursor = db.db()
         language = get_language(request.form["language"])
         if content_type == "post":
                 post_title=request.form["title"]

@@ -2,17 +2,24 @@ from flask import request, jsonify
 from app import app
 from icecream import ic
 import uuid
-import x
+from utils import validations, db
 
-# TODO: lav en funktion under hver method? der er ingen grund til at have 4 linjer med urls hvis de alle alligevel køre samme funktion
+
 @app.get("/posts/<service_pk>")
+
+
+
 @app.post("/posts/<service_pk>")
+
+
 @app.patch("/posts/<post_pk>")
+
+
 @app.delete("/posts/<post_pk>")
 def api_posts(service_pk=None, post_pk=None):
     try:
         # Validate input
-        # TODO: Validation should be moved to x.py
+        # TODO: Validation should be moved to validations.py
         if service_pk is not None:
             try:
                 uuid.UUID(service_pk)

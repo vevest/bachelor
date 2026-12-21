@@ -4,6 +4,8 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: webapp_flask
+    env_file:
+      - .env.dev
     depends_on:
       - mariadb
     ports:
