@@ -19,6 +19,7 @@ pnpm-debug.log*
 /backend/.env
 /backend/.env.dev
 .env.dev
+
 .env.*
 
 # macOS-specific files
