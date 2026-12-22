@@ -27,7 +27,7 @@ def generate_signup_token(service_pk):
         """
         cursor.execute(q, (signup_token_pk, service_pk, token_hash, expires_at))
 
-        # ! HUSK AT ERSTATTE MED ENV VARIABLE I PRODUCTION
+        # TODO ! HUSK AT ERSTATTE MED ENV VARIABLE I PRODUCTION
         # Create signup URL
         signup_url = f"http://localhost:4321/signup?token={token}"
 
@@ -114,7 +114,7 @@ def signup():
         verification_token_hash = hashlib.sha256(verification_token.encode()).hexdigest()
         verification_expires_at = datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=24)
 
-        #! OBS ERSTAT URL MED ENV VARIABEL
+        # TODO ! OBS ERSTAT URL MED ENV VARIABEL
         # Create email verification link
         verify_link = f"http://localhost:4321/verify-email?token={verification_token}"
 

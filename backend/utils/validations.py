@@ -224,3 +224,11 @@ def validate_account_login_input(value):
     if "@" in value:
         return validate_account_email(value)
     return validate_account_username(value)
+
+
+###################### Password reset token #########################
+ACCOUNT_RESET_TOKEN_LENGTH = 43
+def validate_account_reset_token(token):
+    if not isinstance(token, str) or len(token) != ACCOUNT_RESET_TOKEN_LENGTH:
+        raise Exception("Invalid reset token", 400)
+    return token

@@ -7,6 +7,7 @@ ic.configureOutput(prefix=f'----- | ', includeContext=True)
 
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 CORS(app, origins=["http://localhost:4321"], supports_credentials=True)
 
 app.config["SESSION_TYPE"] = "filesystem"
@@ -27,3 +28,4 @@ import apis.posts
 import apis.signup
 import apis.login
 import apis.logout
+import apis.forgot_password
