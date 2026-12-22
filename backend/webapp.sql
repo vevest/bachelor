@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Vært: mariadb
--- Genereringstid: 22. 12 2026 kl. 12:40:00
+-- Genereringstid: 22. 12 2026 kl. 17:03:52
 -- Serverversion: 10.6.20-MariaDB-ubu2004
 -- PHP-version: 8.3.26
 
@@ -1479,6 +1479,7 @@ ALTER TABLE `accounts`
   ADD PRIMARY KEY (`account_pk`,`service_fk`),
   ADD UNIQUE KEY `unique_service_account` (`service_fk`),
   ADD UNIQUE KEY `unique_account_username` (`account_username`),
+  ADD UNIQUE KEY `unique_account_email` (`account_email`),
   ADD KEY `fk_account_service` (`service_fk`);
 
 --
