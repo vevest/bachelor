@@ -10,7 +10,7 @@ from utils import db, validations
 from utils.send_email import send_email
 from scripts.generate_signup_qr import generate_signup_qr
 
-
+#? hvad er pointen ved at hashe vores token?
 ############## Generate signup token #################
 def generate_signup_token(service_pk):
     try:
@@ -26,7 +26,8 @@ def generate_signup_token(service_pk):
             VALUES (%s, %s, %s, %s)
         """
         cursor.execute(q, (signup_token_pk, service_pk, token_hash, expires_at))
-        
+
+        # ! HUSK AT ERSTATTE MED ENV VARIABLE I PRODUCTION
         # Create signup URL
         signup_url = f"http://localhost:4321/signup?token={token}"
 
@@ -113,6 +114,7 @@ def signup():
         verification_token_hash = hashlib.sha256(verification_token.encode()).hexdigest()
         verification_expires_at = datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=24)
 
+        #! OBS ERSTAT URL MED ENV VARIABEL
         # Create email verification link
         verify_link = f"http://localhost:4321/verify-email?token={verification_token}"
 
@@ -124,7 +126,7 @@ def signup():
 
         # Connect to db
         connection, cursor = db.db()
-
+#? hvorfor er token hash med i account? skulle det ikke være account_token_fk?
         q = """
             INSERT INTO accounts (account_pk, service_fk, account_username, account_email, account_password_hash, account_verification_token_hash, account_verification_expires_at)
             VALUES (%s, %s, %s, %s, %s, %s, %s)
@@ -168,6 +170,7 @@ def signup():
             connection.rollback()
 
         # Account created but email could not be sent
+        #? man skal vel også rollback hvis verificationsemail ikke kan sendes?
         if account_created:
             return jsonify({
                 "message": "Account created, but verification email could not be sent"
