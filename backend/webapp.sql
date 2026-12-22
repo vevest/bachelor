@@ -2,10 +2,10 @@
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: mariadb
--- Generation Time: Dec 10, 2026 at 08:10 AM
--- Server version: 10.6.20-MariaDB-ubu2004
--- PHP Version: 8.3.36
+-- Vært: mariadb
+-- Genereringstid: 22. 12 2026 kl. 12:40:00
+-- Serverversion: 10.6.20-MariaDB-ubu2004
+-- PHP-version: 8.3.26
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,7 +24,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accommodations`
+-- Struktur-dump for tabellen `accommodations`
 --
 
 CREATE TABLE `accommodations` (
@@ -33,7 +33,7 @@ CREATE TABLE `accommodations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `accommodations`
+-- Data dump for tabellen `accommodations`
 --
 
 INSERT INTO `accommodations` (`accommodation_fk`, `service_fk`) VALUES
@@ -142,7 +142,7 @@ INSERT INTO `accommodations` (`accommodation_fk`, `service_fk`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accommodation_trans`
+-- Struktur-dump for tabellen `accommodation_trans`
 --
 
 CREATE TABLE `accommodation_trans` (
@@ -152,7 +152,7 @@ CREATE TABLE `accommodation_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `accommodation_trans`
+-- Data dump for tabellen `accommodation_trans`
 --
 
 INSERT INTO `accommodation_trans` (`accommodation_fk`, `lang_fk`, `accommodation_text`) VALUES
@@ -208,7 +208,7 @@ INSERT INTO `accommodation_trans` (`accommodation_fk`, `lang_fk`, `accommodation
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accommodation_types`
+-- Struktur-dump for tabellen `accommodation_types`
 --
 
 CREATE TABLE `accommodation_types` (
@@ -217,7 +217,7 @@ CREATE TABLE `accommodation_types` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `accommodation_types`
+-- Data dump for tabellen `accommodation_types`
 --
 
 INSERT INTO `accommodation_types` (`accommodation_pk`, `accommodation_icon`) VALUES
@@ -233,80 +233,33 @@ INSERT INTO `accommodation_types` (`accommodation_pk`, `accommodation_icon`) VAL
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accounts`
+-- Struktur-dump for tabellen `accounts`
 --
 
 CREATE TABLE `accounts` (
   `account_pk` char(255) NOT NULL,
   `service_fk` char(255) NOT NULL,
   `account_username` varchar(255) NOT NULL,
+  `account_email` varchar(255) DEFAULT NULL,
+  `account_email_verified_at` timestamp NULL DEFAULT NULL,
   `account_password_hash` varchar(255) NOT NULL,
-  `account_role` tinyint(1) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `account_verification_token_hash` char(64) DEFAULT NULL,
+  `account_verification_expires_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `accounts`
+-- Data dump for tabellen `accounts`
 --
 
-INSERT INTO `accounts` (`account_pk`, `service_fk`, `account_username`, `account_password_hash`, `account_role`, `created_at`) VALUES
-('010f63ed-01bc-4f7e-88aa-34de4bf5d56b', 'b05cb14f-b19a-4a6d-bb07-9099adfe23b3', 'aa09', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('01bc1683-5042-41a6-a1ce-59694049a258', '6dcb1957-33da-493b-b5de-01f494a16e1c', 'aa51', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('02e68dbe-cd21-40ae-97b9-501e51b7bf1a', '455557c1-fdf6-4f02-aaa3-b3fc660ced52', 'aa32', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('08de9ccd-6ed9-4148-a927-c94b52ae2e11', 'd8491672-35e3-49e3-98a4-3a9452bf30dc', 'aa11', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('091a9a10-f6d7-4c34-8b0d-0ed8ad425df9', '6f75f60c-b9dc-4324-85c4-0848e2f24bac', 'aa37', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('1909bae4-8f71-4fae-a3f9-b2e89f73a4c9', 'bb45932f-c741-4d0c-b8f7-8c7652c83b17', 'aa53', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('1c249491-d50a-4fd9-8a93-15618b1766b0', 'a385ea18-6829-4638-99cd-794fe22effe9', 'aa20', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('1d88a77c-f605-468f-b963-ecfc745d5748', '685a5808-156d-4665-a934-3f68b96cdc55', 'aa10', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('1e5b4947-b3b1-4339-aae1-88ffbcd13851', '3ee653f2-ac55-4089-969e-1a810f5a5513', 'aa06', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('1e5fbb8b-f91d-4211-ae1a-c85cafb3d304', 'c3a7a18d-c584-4ff7-97d5-97d37efbf2af', 'aa52', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('202cc3fb-9118-48e0-8ef9-fc00fec6c448', '01647168-da87-442a-8131-278622efa8a3', 'aa40', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('22d30059-6d3d-4cd1-80c4-df46b513f330', '86ad8d0f-0f57-4b42-9985-0e56b3bc2111', 'aa56', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('2b2f360a-a414-4e3c-b142-cf59e8d5b465', '9377c94e-5071-4293-919d-b810e1fefa03', 'aa49', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('3085e4c2-9460-45ad-8287-b18befa90ed4', 'b3f9628f-092d-4355-9caa-4c9d8cac055f', 'aa28', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('34f0fa95-55da-4834-a964-5bc212effc96', '484094e8-2ee8-4ef4-80d5-5d57d4927410', 'aa24', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('382b3776-b9a6-40d8-a36d-a7fbeb6ecde3', 'b1c40dbb-6788-4bd0-a537-925025923e76', 'aa54', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('4af36f3e-40c9-4d04-a251-95829977f2e8', 'd33ec61e-d581-4e07-acc6-1e0c11c80955', 'aa57', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('51f4e03a-9ee8-455d-92aa-9dd826f66b91', '566faf05-cdc9-4e31-98e0-da6d1650dc32', 'aa05', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('5495ce41-8ff7-4808-8462-19bfae530887', '0dfa4f6f-df41-40cd-8897-9a4bcafeb375', 'aa02', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('5d437af4-537e-4a86-8bc7-29a7e0296d86', '372913eb-5893-4722-bfbf-6a24b3e28933', 'aa26', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('65c445d7-48d3-4a77-bd47-eb610738b53f', 'e305e66c-cab6-489a-bf06-09c3e6d55036', 'aa30', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('672536c8-82c2-4722-a1cc-542787e92d68', 'e03eef24-c7e6-4df6-9602-c6a5dbad160a', 'aa46', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('675a354a-5ab4-45f2-abc7-619135403f0f', 'b6651071-18b9-4e78-9f39-095039e5788c', 'aa47', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('6ce6740c-91de-496b-b449-77abcba7f9cf', '24c53fc7-ec2d-424b-b088-fa856818014d', 'aa15', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('753c959a-b80f-469f-9b41-e09a2b17068b', '91ff8f9d-a42b-43ce-adb7-f704e8d203d4', 'aa42', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('7d427c0d-1c67-44aa-be17-a86b1aa78149', 'b3121c36-fef7-4125-b729-2d3540f489e3', 'aa19', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('8a4ece61-3912-495f-a227-1de4928b0975', '9856020a-2d9a-4291-9b45-67a453ae63cf', 'aa29', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('8b4331e9-d617-4f8f-9850-088e68a45ad5', '62342d3a-4779-4ef9-984f-88ca0cdb2baf', 'aa45', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('8f798c12-ba7a-4f78-ac5a-c334a8ca89ad', 'c7ddafa8-7f76-4f29-8203-4a8b78c5cb90', 'aa03', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('943e12c6-cae9-4b43-977f-90b33ee9d516', 'c46c9975-e3d5-4bd1-8217-29b52ea723b5', 'aa58', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('9587591e-c20f-49a1-af0c-41d6358bd08f', '2f57df31-88e5-4bd7-bf1f-70427aee25ef', 'aa48', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('96520b08-db6a-4c98-8d7c-4200f73a9b54', 'ef54c5a9-5c87-4d9e-bed5-7f33c1d227d1', 'aa12', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('986a28fa-6eaa-4582-99a6-ba5aabbdc481', '16bceda0-d91a-4b6a-b37c-bb9454b9cfb5', 'aa18', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('98c24dfb-a678-472d-bbbc-d0eb1f778fc8', '71b7729b-1bec-492e-a22a-157d85c3b500', 'aa22', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('99703247-5cc0-48da-9b27-9610264d1290', '78015679-60f0-4932-b214-d9f68efaf78b', 'aa13', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('9c3c0cad-bae2-4117-8dac-5ddb60f12fd3', '93e15360-b7cb-4f48-958e-bb105f954dce', 'aa07', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('a5bdc5de-bd6b-4350-8887-2ebc5c63978a', '245c8f4d-0619-4dda-9aab-d2972ae467eb', 'aa21', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('ab5173fd-3244-4e63-aab6-d5a53b5fee87', '1f60fed2-d94e-4e8c-94f7-9f279dc43d01', 'aa23', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('ad7f6624-0dda-4b49-930c-7ea3298da455', '73a8ade7-c6cb-4602-bcfb-460522190e87', 'aa38', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('ae524d51-51d6-4c6a-bc8c-aa64509a5813', '10ae6739-b6f5-4505-9cf4-879de327f452', 'aa36', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('b6be720b-0d41-46dd-8359-8a49766571f7', '31f9cd32-9e86-434f-a362-dfb191d3d78a', 'aa25', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('bbda5fc8-c847-47b2-b50d-08d09a8ba054', 'e351910e-0d58-46a6-a0ae-82c5a6bf537c', 'aa16', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('d1a80626-b7f3-4039-a514-e9f76f50354d', 'cf27ffc3-42af-41dd-8abf-b3892a625398', 'aa43', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('d5da61b9-6611-4be0-bbb4-5ef4f1e9652e', 'b8782774-7814-4b9a-b4e8-383588bbb5d1', 'aa31', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('ecc57290-978d-4f98-99f7-9bcc17dd71f6', '1ba7b535-4270-4be3-847d-93dd3ac8b04f', 'aa33', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('eec95515-6240-4007-9c48-7725248d7f55', '4100ae82-87e8-46c0-8d57-74d48d170a5e', 'aa17', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('f1ebbff4-b80a-480a-966c-2429c6005dbe', '9c25bf82-2d4e-4c48-afd2-7747ed3de21a', 'aa27', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('f715d7da-98a4-4c4a-84eb-c1de358b43c1', '045f5d9f-d288-407f-a29a-935870224d04', 'aa01', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('fa2336e4-ef17-4193-9635-305478e80510', '86d693b1-e437-4829-8908-ecbc1a2bd900', 'aa35', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('fa771c67-6523-4b72-8d70-1114bfd3b5b4', '9ec85825-77ab-4f7c-9f88-9a720c4d1b13', 'aa50', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('fa97abae-1697-4fac-b27a-010cb882cfa4', 'ac39b2b7-fc64-411d-ab1e-8bee461e624e', 'aa14', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12'),
-('fca7d845-5a7b-41b8-82eb-db95d3625582', '95f58cfe-0c06-4acc-b358-ec585c6af5ef', 'aa08', 'pbkdf2:sha256:600000$6483b880c1782f4c$394eda0643a13aae64652ca66091348ea62207cf7b12d7db875bff58ccf41630', 0, '2026-11-30 13:25:12');
+INSERT INTO `accounts` (`account_pk`, `service_fk`, `account_username`, `account_email`, `account_email_verified_at`, `account_password_hash`, `created_at`, `account_verification_token_hash`, `account_verification_expires_at`) VALUES
+('09fbcb08-a50f-4855-9595-720e792c19c2', '73a8ade7-c6cb-4602-bcfb-460522190e87', 'testadmin 1', 'test@example.com', NULL, 'scrypt:32768:8:1$AT3JMeJLjUGQx0T5$e42af95551cef6365566c43d312f5b4f34f2dde9d60da4866f67136076c8050ad18160e4308f96d19f62023bfc854207cdabac7aa1ec3df49aa5084f1a840426', '2026-12-22 12:22:06', NULL, NULL),
+('35c3c740-27bd-41ee-bcb1-ab2d4d78b3df', '01647168-da87-442a-8131-278622efa8a3', 'testadmin 2', 'vvevest@gmail.com', '2026-12-21 19:31:59', 'scrypt:32768:8:1$IISyNZiRhAyNkp3J$52d7cd96f38cda643e4adcccf1ab2402ef3ae48c38609cf433a75b466db413566565eed8808365294e010bfd65bcd2295ac129779fac7cfcaa04bd3a0f0d2324', '2026-12-22 12:22:00', NULL, NULL);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `day_names`
+-- Struktur-dump for tabellen `day_names`
 --
 
 CREATE TABLE `day_names` (
@@ -315,7 +268,7 @@ CREATE TABLE `day_names` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `day_names`
+-- Data dump for tabellen `day_names`
 --
 
 INSERT INTO `day_names` (`day_name_pk`, `day_name`) VALUES
@@ -330,7 +283,7 @@ INSERT INTO `day_names` (`day_name_pk`, `day_name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `day_name_trans`
+-- Struktur-dump for tabellen `day_name_trans`
 --
 
 CREATE TABLE `day_name_trans` (
@@ -340,7 +293,7 @@ CREATE TABLE `day_name_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `day_name_trans`
+-- Data dump for tabellen `day_name_trans`
 --
 
 INSERT INTO `day_name_trans` (`day_name_fk`, `lang_fk`, `day_name_text`) VALUES
@@ -390,7 +343,7 @@ INSERT INTO `day_name_trans` (`day_name_fk`, `lang_fk`, `day_name_text`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `langs`
+-- Struktur-dump for tabellen `langs`
 --
 
 CREATE TABLE `langs` (
@@ -400,7 +353,7 @@ CREATE TABLE `langs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `langs`
+-- Data dump for tabellen `langs`
 --
 
 INSERT INTO `langs` (`lang_pk`, `lang`, `lang_icon`) VALUES
@@ -414,7 +367,7 @@ INSERT INTO `langs` (`lang_pk`, `lang`, `lang_icon`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `opening_hours`
+-- Struktur-dump for tabellen `opening_hours`
 --
 
 CREATE TABLE `opening_hours` (
@@ -428,7 +381,7 @@ CREATE TABLE `opening_hours` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `opening_hours`
+-- Data dump for tabellen `opening_hours`
 --
 
 INSERT INTO `opening_hours` (`opening_hours_pk`, `service_fk`, `day_name_fk`, `open`, `start_time`, `end_time`, `updated_at`) VALUES
@@ -816,7 +769,7 @@ INSERT INTO `opening_hours` (`opening_hours_pk`, `service_fk`, `day_name_fk`, `o
 -- --------------------------------------------------------
 
 --
--- Table structure for table `opening_hours_notes`
+-- Struktur-dump for tabellen `opening_hours_notes`
 --
 
 CREATE TABLE `opening_hours_notes` (
@@ -825,7 +778,7 @@ CREATE TABLE `opening_hours_notes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `opening_hours_notes`
+-- Data dump for tabellen `opening_hours_notes`
 --
 
 INSERT INTO `opening_hours_notes` (`opening_hours_note_pk`, `service_fk`) VALUES
@@ -870,7 +823,7 @@ INSERT INTO `opening_hours_notes` (`opening_hours_note_pk`, `service_fk`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `opening_hours_notes_trans`
+-- Struktur-dump for tabellen `opening_hours_notes_trans`
 --
 
 CREATE TABLE `opening_hours_notes_trans` (
@@ -880,7 +833,7 @@ CREATE TABLE `opening_hours_notes_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `opening_hours_notes_trans`
+-- Data dump for tabellen `opening_hours_notes_trans`
 --
 
 INSERT INTO `opening_hours_notes_trans` (`opening_hours_note_fk`, `lang_fk`, `opening_hours_note`) VALUES
@@ -918,7 +871,7 @@ INSERT INTO `opening_hours_notes_trans` (`opening_hours_note_fk`, `lang_fk`, `op
 -- --------------------------------------------------------
 
 --
--- Table structure for table `organisations`
+-- Struktur-dump for tabellen `organisations`
 --
 
 CREATE TABLE `organisations` (
@@ -930,7 +883,7 @@ CREATE TABLE `organisations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `organisations`
+-- Data dump for tabellen `organisations`
 --
 
 INSERT INTO `organisations` (`organisation_pk`, `organisation_logo_path`, `organisation_phone`, `organisation_email`, `organisation_cvr`) VALUES
@@ -939,7 +892,7 @@ INSERT INTO `organisations` (`organisation_pk`, `organisation_logo_path`, `organ
 -- --------------------------------------------------------
 
 --
--- Table structure for table `posts`
+-- Struktur-dump for tabellen `posts`
 --
 
 CREATE TABLE `posts` (
@@ -952,19 +905,20 @@ CREATE TABLE `posts` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `post_trans`
+-- Struktur-dump for tabellen `post_trans`
 --
 
 CREATE TABLE `post_trans` (
   `post_fk` char(255) NOT NULL,
   `lang_fk` tinyint(3) UNSIGNED NOT NULL,
-  `post_message` varchar(500) NOT NULL
+  `post_title` varchar(100) NOT NULL,
+  `post_content` varchar(500) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `services`
+-- Struktur-dump for tabellen `services`
 --
 
 CREATE TABLE `services` (
@@ -977,7 +931,6 @@ CREATE TABLE `services` (
   `service_city` varchar(25) NOT NULL,
   `service_phone` varchar(15) NOT NULL,
   `service_email` varchar(25) NOT NULL,
-  `service_needs_cpr` tinyint(1) UNSIGNED NOT NULL,
   `service_website` varchar(255) NOT NULL,
   `service_cvr` char(8) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
@@ -985,69 +938,70 @@ CREATE TABLE `services` (
   `deleted_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
   `service_logo` varchar(100) NOT NULL,
   `service_coords_lon` decimal(9,7) DEFAULT NULL,
-  `service_coords_lat` decimal(9,7) DEFAULT NULL
+  `service_coords_lat` decimal(9,7) DEFAULT NULL,
+  `service_slug` varchar(100) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `services`
+-- Data dump for tabellen `services`
 --
 
-INSERT INTO `services` (`service_pk`, `organisation_fk`, `service_name`, `service_street`, `service_street_number`, `service_zip`, `service_city`, `service_phone`, `service_email`, `service_needs_cpr`, `service_website`, `service_cvr`, `created_at`, `updated_at`, `deleted_at`, `service_logo`, `service_coords_lon`, `service_coords_lat`) VALUES
-('01647168-da87-442a-8131-278622efa8a3', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Reden International Health Clinic', 'Colbjørnsensgade', '12', '1652', 'København V', '21597130', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:20', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5618431, 55.6723447),
-('045f5d9f-d288-407f-a29a-935870224d04', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Grace Nightshelter', 'Åboulevard', '50', '2200', 'København N', 'test', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:20', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5525521, 55.6851389),
-('0dfa4f6f-df41-40cd-8897-9a4bcafeb375', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Kirkens Korshær Nightshelter', 'Kapelvej', '38', '2200', 'København N', '20411163', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:20', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5517879, 55.6874478),
-('10ae6739-b6f5-4505-9cf4-879de327f452', '7597512e-1f88-40f7-a406-90788ef87c6f', 'SundhedsTeam – Street Nurses', 'test', 'test', '0000', 'test', '27648400', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('16bceda0-d91a-4b6a-b37c-bb9454b9cfb5', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Hotel Jens', 'Drejervej', '6', '2400', 'København NV', '50522880', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:20', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5353053, 55.7027094),
-('1ba7b535-4270-4be3-847d-93dd3ac8b04f', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Red Cross Health Clinic', 'Reventlowsgade', '10', '1651', 'København V', '31716164', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:21', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5629951, 55.6729223),
-('1f60fed2-d94e-4e8c-94f7-9f279dc43d01', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Bespisning Blågårds Sogn', 'Stengade', '40', '2200', 'København N', '61612753', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:21', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5554662, 55.6877044),
-('245c8f4d-0619-4dda-9aab-d2972ae467eb', '7597512e-1f88-40f7-a406-90788ef87c6f', 'YouPeople Morning Cafe', 'Stengade', '40', '2200', 'København N', '23268691', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:21', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5554662, 55.6877044),
-('24c53fc7-ec2d-424b-b088-fa856818014d', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Grace Morning Cafe', 'Åboulevard', '50', '2200', 'København N', 'test', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:21', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5525521, 55.6851389),
-('2f57df31-88e5-4bd7-bf1f-70427aee25ef', '7597512e-1f88-40f7-a406-90788ef87c6f', 'ForeningenMenneskebiblioteket', 'Nørre Allé', '7', '2200', 'København NV', '40104230', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('31f9cd32-9e86-434f-a362-dfb191d3d78a', '7597512e-1f88-40f7-a406-90788ef87c6f', 'The Mobile Café', 'Various stops', 'test', '0000', 'test', '33427600', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('372913eb-5893-4722-bfbf-6a24b3e28933', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Hugs and Food', 'Turesensgade', '21', '1366', 'København K', '51170517', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('3ee653f2-ac55-4089-969e-1a810f5a5513', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Step by Step - Salvation Army', 'Hørhusvej', '5', '2300', 'København S', '31199319', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:22', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5994343, 55.6569270),
-('4100ae82-87e8-46c0-8d57-74d48d170a5e', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Grace Social Shower', 'Sjællandsgade', '12A', '2200', 'København N', 'test', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:22', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5534226, 55.6934790),
-('455557c1-fdf6-4f02-aaa3-b3fc660ced52', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Eirs Clinic', 'Siljiangade', '12', '2300', 'København S', '71998801', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('484094e8-2ee8-4ef4-80d5-5d57d4927410', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Missionaries of Charity', 'Sigursgade', '29', '2200', 'København N', '50108645', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('566faf05-cdc9-4e31-98e0-da6d1650dc32', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Night Life Café - Exist', 'Vesterbrogade', '49', '1620', 'København V', '40143435', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:23', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5553089, 55.6718966),
-('62342d3a-4779-4ef9-984f-88ca0cdb2baf', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Caritas Legal Aid', 'Reventlowsgade', '10', '1651', 'København V', '31345603', 'legal-aid@caritas.dk', 0, 'https://www.caritas.dk/booking', '00000000', '2026-12-09 13:45:23', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5629951, 55.6729223),
-('685a5808-156d-4665-a934-3f68b96cdc55', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Lærkehøj (§110)', 'Lindevangs Alle', '9', '2000', 'Frederiksberg', '38323200', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:23', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5175499, 55.6806142),
-('6dcb1957-33da-493b-b5de-01f494a16e1c', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Gaderummet', 'Stengade', '50', '2200', 'København N', '24879126', 'kallebm@mail.dk', 0, 'test', '00000000', '2026-12-09 13:45:24', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5542276, 55.6873003),
-('6f75f60c-b9dc-4324-85c4-0848e2f24bac', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Sundhedsrummet', 'Halmtorvet', '9D', '1700', 'København V', '88770860', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:24', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5620883, 55.6702637),
-('71b7729b-1bec-492e-a22a-157d85c3b500', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Mariatjenesten', 'Istedgade', '20', '1650', 'København V', '51834710', 'sk@kirkenskorshaer.dk', 0, 'test', '00000000', '2026-12-09 13:45:24', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5603669, 55.6715993),
-('73a8ade7-c6cb-4602-bcfb-460522190e87', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Sundholm Nurse Clinic', 'Sundholmsvej', '16', '2300', 'København S', '26126603', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:25', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5965555, 55.6603562),
-('78015679-60f0-4932-b214-d9f68efaf78b', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Café den Varme Stue', 'Rigensgade', '21', '1316', 'København K', '28294462', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:25', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5839764, 55.6891248),
-('86ad8d0f-0f57-4b42-9985-0e56b3bc2111', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Reden International Counselling centre', 'Colbjørnsensgade', '12', '1652', 'København V', '21597130', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:25', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5618431, 55.6723447),
-('86d693b1-e437-4829-8908-ecbc1a2bd900', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Street Psychiatrists team', 'Gammel Kongevej', '33', '1610', 'København V', '29310326', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:25', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5540145, 55.6734412),
-('91ff8f9d-a42b-43ce-adb7-f704e8d203d4', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Blisko Mændenes Hjem H17', 'Halmtorvet', '17', '1700', 'København V', '81882377', 'blisko@maendeneshjem.dk', 0, 'test', '00000000', '2026-12-09 13:45:25', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5594880, 55.6695195),
-('9377c94e-5071-4293-919d-b810e1fefa03', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Gadearbejde Vendepunktet', 'test', 'test', '0000', 'test', '51295421', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('93e15360-b7cb-4f48-958e-bb105f954dce', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Vendepunktet in ApostolKirke', 'Saxogade', '13', '1662', 'København V', '51295421', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:26', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5509843, 55.6716206),
-('95f58cfe-0c06-4acc-b358-ec585c6af5ef', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Café Klare (§110)', 'Lyrskovgade', '2,2', '1758', 'København V', '36464601', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('9856020a-2d9a-4291-9b45-67a453ae63cf', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Caritas Health Clinic', 'Amerikavej', '15C', '1756', 'København V', '31754706', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:26', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5424180, 55.6690561),
-('9c25bf82-2d4e-4c48-afd2-7747ed3de21a', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Muhabet', 'Bragesgade', '8C', '2200', 'København N', '36726583', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:26', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5439853, 55.6993156),
-('9ec85825-77ab-4f7c-9f88-9a720c4d1b13', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Gadejuristen - The Street Lawyer', 'Skindergade', '44A', '1159', 'København K', '33310075', 'kontakt@gadejuristen.dk', 0, 'https://www.gadejuristen.dk', '00000000', '2026-12-09 13:45:27', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5725017, 55.6787402),
-('a385ea18-6829-4638-99cd-794fe22effe9', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Pakhuset - Salvation Army', 'Wildersgade', '66', '1408', 'København K', '32544410', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:27', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5926479, 55.6746428),
-('ac39b2b7-fc64-411d-ab1e-8bee461e624e', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Fedtekælderen', 'Overgaden oven Vandet', '6A', '1415', 'København K', '32545608', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:27', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5881147, 55.6704879),
-('b05cb14f-b19a-4a6d-bb07-9099adfe23b3', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Hillerødgade Nightcafe (§110)', 'Hillerødgade', '64', '2200', 'København N', '38348125', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:27', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5318362, 55.6969413),
-('b1c40dbb-6788-4bd0-a537-925025923e76', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Nørrebro Salvation Army', 'Thorsgade', '48A', '2200', 'København N', '35850087', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:28', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5489134, 55.6969429),
-('b3121c36-fef7-4125-b729-2d3540f489e3', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Varmestuen Istedgade 100', 'Istedgade', '100', '1650', 'København V', '20365912', 'sk@kirkenskorshaer.dk', 0, 'test', '00000000', '2026-12-09 13:45:28', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5521307, 55.6689617),
-('b3f9628f-092d-4355-9caa-4c9d8cac055f', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Bispebjerg FlexClinic', 'Esther Ammundsensvej', '35', '2400', 'København NV', '20164841', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('b6651071-18b9-4e78-9f39-095039e5788c', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Danish Center Against Human Trafficking', 'test', 'test', '0000', 'test', '70202550', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('b8782774-7814-4b9a-b4e8-383588bbb5d1', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Caritas Dialogue', 'Reventlowsgade', '10', '1651', 'København V', 'test', 'a@a', 0, 'https://www.caritas.dk/booking', '00000000', '2026-12-09 13:45:29', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5629951, 55.6729223),
-('bb45932f-c741-4d0c-b8f7-8c7652c83b17', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Kompasset', 'Drejervej', '6', '2400', 'København NV', '24792520', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:29', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5353053, 55.7027094),
-('c3a7a18d-c584-4ff7-97d5-97d37efbf2af', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Homeless Unit – Migrant team', 'Valdemarsgade', '6', '1665', 'København V', '33173337', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:29', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5482029, 55.6716265),
-('c46c9975-e3d5-4bd1-8217-29b52ea723b5', '7597512e-1f88-40f7-a406-90788ef87c6f', 'St. Egidio Group', 'test', 'test', '0000', 'test', 'test', 'a@a', 0, 'test', '00000000', '2026-11-30 13:25:12', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL),
-('c7ddafa8-7f76-4f29-8203-4a8b78c5cb90', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Maria Kirke Nightshelter', 'Istedgade', '20', '1650', 'København V', '26465687', 'a@a', 0, 'test', '00000000', '2026-12-09 13:45:29', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5603669, 55.6715993),
-('cf27ffc3-42af-41dd-8abf-b3892a625398', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Folk på vej – New street magazine\nCommunity House at Kompasset', 'Drejervej', '6', '2400', 'København NV', 'test', 'a@a', 0, 'test', '00000000', '2026-12-09 13:46:03', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5353053, 55.7027094),
-('d33ec61e-d581-4e07-acc6-1e0c11c80955', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Stenbro Jurister', 'Abel Cathrines Gade', '21', '1654', 'København V', '33330505', 'a@a', 0, 'test', '00000000', '2026-12-09 13:46:03', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5593931, 55.6715287),
-('d8491672-35e3-49e3-98a4-3a9452bf30dc', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Sundholm Nightcafe (§79)', 'Sundholmsvej', '36', '2300', 'København S', '21483560', 'a@a', 0, 'test', '00000000', '2026-12-09 13:46:04', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5952576, 55.6606786),
-('e03eef24-c7e6-4df6-9602-c6a5dbad160a', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Community House', 'Studiestræde', '24', '1455', 'København K', '70202550', 'a@a', 0, 'test', '00000000', '2026-12-09 13:46:04', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5687633, 55.6784210),
-('e305e66c-cab6-489a-bf06-09c3e6d55036', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Caritas Mobile Clinic', 'Istedgade', '20', '1650', 'København V', 'test', 'a@a', 0, 'test', '00000000', '2026-12-09 13:46:04', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5603669, 55.6715993),
-('e351910e-0d58-46a6-a0ae-82c5a6bf537c', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Grace Afternoon Cafe', 'Åboulevard', '50', '2200', 'København N', 'test', 'a@a', 0, 'test', '00000000', '2026-12-09 13:46:04', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5525521, 55.6851389),
-('ef54c5a9-5c87-4d9e-bed5-7f33c1d227d1', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Stengade Nightcafe\nKirkens Korshær', 'Stengade', '40', '2200', 'København N', '23268691', 'a@a', 0, 'test', '00000000', '2026-12-09 13:46:04', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5554662, 55.6877044);
+INSERT INTO `services` (`service_pk`, `organisation_fk`, `service_name`, `service_street`, `service_street_number`, `service_zip`, `service_city`, `service_phone`, `service_email`, `service_website`, `service_cvr`, `created_at`, `updated_at`, `deleted_at`, `service_logo`, `service_coords_lon`, `service_coords_lat`, `service_slug`) VALUES
+('01647168-da87-442a-8131-278622efa8a3', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Reden International Health Clinic', 'Colbjørnsensgade', '12', '1652', 'København V', '21597130', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5618431, 55.6723447, 'reden-international-health-clinic'),
+('045f5d9f-d288-407f-a29a-935870224d04', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Grace Nightshelter', 'Åboulevard', '50', '2200', 'København N', 'test', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5525521, 55.6851389, 'grace-nightshelter'),
+('0dfa4f6f-df41-40cd-8897-9a4bcafeb375', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Kirkens Korshær Nightshelter', 'Kapelvej', '38', '2200', 'København N', '20411163', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5517879, 55.6874478, 'kirkens-korshær-nightshelter'),
+('10ae6739-b6f5-4505-9cf4-879de327f452', '7597512e-1f88-40f7-a406-90788ef87c6f', 'SundhedsTeam – Street Nurses', 'test', 'test', '0000', 'test', '27648400', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'sundhedsteam-–-street-nurses'),
+('16bceda0-d91a-4b6a-b37c-bb9454b9cfb5', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Hotel Jens', 'Drejervej', '6', '2400', 'København NV', '50522880', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5353053, 55.7027094, 'hotel-jens'),
+('1ba7b535-4270-4be3-847d-93dd3ac8b04f', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Red Cross Health Clinic', 'Reventlowsgade', '10', '1651', 'København V', '31716164', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5629951, 55.6729223, 'red-cross-health-clinic'),
+('1f60fed2-d94e-4e8c-94f7-9f279dc43d01', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Bespisning Blågårds Sogn', 'Stengade', '40', '2200', 'København N', '61612753', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5554662, 55.6877044, 'bespisning-blågårds-sogn'),
+('245c8f4d-0619-4dda-9aab-d2972ae467eb', '7597512e-1f88-40f7-a406-90788ef87c6f', 'YouPeople Morning Cafe', 'Stengade', '40', '2200', 'København N', '23268691', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5554662, 55.6877044, 'youpeople-morning-cafe'),
+('24c53fc7-ec2d-424b-b088-fa856818014d', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Grace Morning Cafe', 'Åboulevard', '50', '2200', 'København N', 'test', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5525521, 55.6851389, 'grace-morning-cafe'),
+('2f57df31-88e5-4bd7-bf1f-70427aee25ef', '7597512e-1f88-40f7-a406-90788ef87c6f', 'ForeningenMenneskebiblioteket', 'Nørre Allé', '7', '2200', 'København NV', '40104230', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'foreningenmenneskebiblioteket'),
+('31f9cd32-9e86-434f-a362-dfb191d3d78a', '7597512e-1f88-40f7-a406-90788ef87c6f', 'The Mobile Café', 'Various stops', 'test', '0000', 'test', '33427600', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'the-mobile-café'),
+('372913eb-5893-4722-bfbf-6a24b3e28933', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Hugs and Food', 'Turesensgade', '21', '1366', 'København K', '51170517', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'hugs-and-food'),
+('3ee653f2-ac55-4089-969e-1a810f5a5513', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Step by Step - Salvation Army', 'Hørhusvej', '5', '2300', 'København S', '31199319', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5994343, 55.6569270, 'step-by-step---salvation-army'),
+('4100ae82-87e8-46c0-8d57-74d48d170a5e', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Grace Social Shower', 'Sjællandsgade', '12A', '2200', 'København N', 'test', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5534226, 55.6934790, 'grace-social-shower'),
+('455557c1-fdf6-4f02-aaa3-b3fc660ced52', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Eirs Clinic', 'Siljiangade', '12', '2300', 'København S', '71998801', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'eirs-clinic'),
+('484094e8-2ee8-4ef4-80d5-5d57d4927410', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Missionaries of Charity', 'Sigursgade', '29', '2200', 'København N', '50108645', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'missionaries-of-charity'),
+('566faf05-cdc9-4e31-98e0-da6d1650dc32', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Night Life Café - Exist', 'Vesterbrogade', '49', '1620', 'København V', '40143435', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5553089, 55.6718966, 'night-life-café---exist'),
+('62342d3a-4779-4ef9-984f-88ca0cdb2baf', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Caritas Legal Aid', 'Reventlowsgade', '10', '1651', 'København V', '31345603', 'legal-aid@caritas.dk', 'https://www.caritas.dk/booking', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5629951, 55.6729223, 'caritas-legal-aid'),
+('685a5808-156d-4665-a934-3f68b96cdc55', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Lærkehøj (§110)', 'Lindevangs Alle', '9', '2000', 'Frederiksberg', '38323200', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5175499, 55.6806142, 'lærkehøj-(§110)'),
+('6dcb1957-33da-493b-b5de-01f494a16e1c', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Gaderummet', 'Stengade', '50', '2200', 'København N', '24879126', 'kallebm@mail.dk', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5542276, 55.6873003, 'gaderummet'),
+('6f75f60c-b9dc-4324-85c4-0848e2f24bac', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Sundhedsrummet', 'Halmtorvet', '9D', '1700', 'København V', '88770860', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5620883, 55.6702637, 'sundhedsrummet'),
+('71b7729b-1bec-492e-a22a-157d85c3b500', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Mariatjenesten', 'Istedgade', '20', '1650', 'København V', '51834710', 'sk@kirkenskorshaer.dk', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5603669, 55.6715993, 'mariatjenesten'),
+('73a8ade7-c6cb-4602-bcfb-460522190e87', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Sundholm Nurse Clinic', 'Sundholmsvej', '16', '2300', 'København S', '26126603', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5965555, 55.6603562, 'sundholm-nurse-clinic'),
+('78015679-60f0-4932-b214-d9f68efaf78b', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Café den Varme Stue', 'Rigensgade', '21', '1316', 'København K', '28294462', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5839764, 55.6891248, 'café-den-varme-stue'),
+('86ad8d0f-0f57-4b42-9985-0e56b3bc2111', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Reden International Counselling centre', 'Colbjørnsensgade', '12', '1652', 'København V', '21597130', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5618431, 55.6723447, 'reden-international-counselling-centre'),
+('86d693b1-e437-4829-8908-ecbc1a2bd900', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Street Psychiatrists team', 'Gammel Kongevej', '33', '1610', 'København V', '29310326', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5540145, 55.6734412, 'street-psychiatrists-team'),
+('91ff8f9d-a42b-43ce-adb7-f704e8d203d4', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Blisko Mændenes Hjem H17', 'Halmtorvet', '17', '1700', 'København V', '81882377', 'blisko@maendeneshjem.dk', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5594880, 55.6695195, 'blisko-mændenes-hjem-h17'),
+('9377c94e-5071-4293-919d-b810e1fefa03', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Gadearbejde Vendepunktet', 'test', 'test', '0000', 'test', '51295421', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'gadearbejde-vendepunktet'),
+('93e15360-b7cb-4f48-958e-bb105f954dce', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Vendepunktet in ApostolKirke', 'Saxogade', '13', '1662', 'København V', '51295421', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5509843, 55.6716206, 'vendepunktet-in-apostolkirke'),
+('95f58cfe-0c06-4acc-b358-ec585c6af5ef', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Café Klare (§110)', 'Lyrskovgade', '2,2', '1758', 'København V', '36464601', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'café-klare-(§110)'),
+('9856020a-2d9a-4291-9b45-67a453ae63cf', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Caritas Health Clinic', 'Amerikavej', '15C', '1756', 'København V', '31754706', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5424180, 55.6690561, 'caritas-health-clinic'),
+('9c25bf82-2d4e-4c48-afd2-7747ed3de21a', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Muhabet', 'Bragesgade', '8C', '2200', 'København N', '36726583', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5439853, 55.6993156, 'muhabet'),
+('9ec85825-77ab-4f7c-9f88-9a720c4d1b13', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Gadejuristen - The Street Lawyer', 'Skindergade', '44A', '1159', 'København K', '33310075', 'kontakt@gadejuristen.dk', 'https://www.gadejuristen.dk', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5725017, 55.6787402, 'gadejuristen---the-street-lawyer'),
+('a385ea18-6829-4638-99cd-794fe22effe9', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Pakhuset - Salvation Army', 'Wildersgade', '66', '1408', 'København K', '32544410', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5926479, 55.6746428, 'pakhuset---salvation-army'),
+('ac39b2b7-fc64-411d-ab1e-8bee461e624e', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Fedtekælderen', 'Overgaden oven Vandet', '6A', '1415', 'København K', '32545608', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5881147, 55.6704879, 'fedtekælderen'),
+('b05cb14f-b19a-4a6d-bb07-9099adfe23b3', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Hillerødgade Nightcafe (§110)', 'Hillerødgade', '64', '2200', 'København N', '38348125', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5318362, 55.6969413, 'hillerødgade-nightcafe-(§110)'),
+('b1c40dbb-6788-4bd0-a537-925025923e76', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Nørrebro Salvation Army', 'Thorsgade', '48A', '2200', 'København N', '35850087', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5489134, 55.6969429, 'nørrebro-salvation-army'),
+('b3121c36-fef7-4125-b729-2d3540f489e3', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Varmestuen Istedgade 100', 'Istedgade', '100', '1650', 'København V', '20365912', 'sk@kirkenskorshaer.dk', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5521307, 55.6689617, 'varmestuen-istedgade-100'),
+('b3f9628f-092d-4355-9caa-4c9d8cac055f', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Bispebjerg FlexClinic', 'Esther Ammundsensvej', '35', '2400', 'København NV', '20164841', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'bispebjerg-flexclinic'),
+('b6651071-18b9-4e78-9f39-095039e5788c', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Danish Center Against Human Trafficking', 'test', 'test', '0000', 'test', '70202550', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'danish-center-against-human-trafficking'),
+('b8782774-7814-4b9a-b4e8-383588bbb5d1', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Caritas Dialogue', 'Reventlowsgade', '10', '1651', 'København V', 'test', 'a@a', 'https://www.caritas.dk/booking', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5629951, 55.6729223, 'caritas-dialogue'),
+('bb45932f-c741-4d0c-b8f7-8c7652c83b17', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Kompasset', 'Drejervej', '6', '2400', 'København NV', '24792520', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5353053, 55.7027094, 'kompasset'),
+('c3a7a18d-c584-4ff7-97d5-97d37efbf2af', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Homeless Unit – Migrant team', 'Valdemarsgade', '6', '1665', 'København V', '33173337', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5482029, 55.6716265, 'homeless-unit-–-migrant-team'),
+('c46c9975-e3d5-4bd1-8217-29b52ea723b5', '7597512e-1f88-40f7-a406-90788ef87c6f', 'St. Egidio Group', 'test', 'test', '0000', 'test', 'test', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', NULL, NULL, 'st.-egidio-group'),
+('c7ddafa8-7f76-4f29-8203-4a8b78c5cb90', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Maria Kirke Nightshelter', 'Istedgade', '20', '1650', 'København V', '26465687', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5603669, 55.6715993, 'maria-kirke-nightshelter'),
+('cf27ffc3-42af-41dd-8abf-b3892a625398', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Folk på vej – New street magazine\nCommunity House at Kompasset', 'Drejervej', '6', '2400', 'København NV', 'test', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5353053, 55.7027094, 'folk-på-vej-–-new-street-magazine\ncommunity-house-at-kompasset'),
+('d33ec61e-d581-4e07-acc6-1e0c11c80955', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Stenbro Jurister', 'Abel Cathrines Gade', '21', '1654', 'København V', '33330505', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5593931, 55.6715287, 'stenbro-jurister'),
+('d8491672-35e3-49e3-98a4-3a9452bf30dc', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Sundholm Nightcafe (§79)', 'Sundholmsvej', '36', '2300', 'København S', '21483560', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5952576, 55.6606786, 'sundholm-nightcafe-(§79)'),
+('e03eef24-c7e6-4df6-9602-c6a5dbad160a', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Community House', 'Studiestræde', '24', '1455', 'København K', '70202550', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5687633, 55.6784210, 'community-house'),
+('e305e66c-cab6-489a-bf06-09c3e6d55036', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Caritas Mobile Clinic', 'Istedgade', '20', '1650', 'København V', 'test', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5603669, 55.6715993, 'caritas-mobile-clinic'),
+('e351910e-0d58-46a6-a0ae-82c5a6bf537c', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Grace Afternoon Cafe', 'Åboulevard', '50', '2200', 'København N', 'test', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5525521, 55.6851389, 'grace-afternoon-cafe'),
+('ef54c5a9-5c87-4d9e-bed5-7f33c1d227d1', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Stengade Nightcafe\nKirkens Korshær', 'Stengade', '40', '2200', 'København N', '23268691', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5554662, 55.6877044, 'stengade-nightcafe\nkirkens-korshær');
 
 --
--- Triggers `services`
+-- Triggers/udløsere `services`
 --
 DELIMITER $$
 CREATE TRIGGER `services_clear_coords_on_address_change` BEFORE UPDATE ON `services` FOR EACH ROW BEGIN
@@ -1063,11 +1017,19 @@ CREATE TRIGGER `services_clear_coords_on_address_change` BEFORE UPDATE ON `servi
 END
 $$
 DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `services_slug_before_insert` BEFORE INSERT ON `services` FOR EACH ROW SET NEW.service_slug = REPLACE(LOWER(NEW.service_name), ' ', '-')
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `services_slug_before_update` BEFORE UPDATE ON `services` FOR EACH ROW SET NEW.service_slug = REPLACE(LOWER(NEW.service_name), ' ', '-')
+$$
+DELIMITER ;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `service_descriptions`
+-- Struktur-dump for tabellen `service_descriptions`
 --
 
 CREATE TABLE `service_descriptions` (
@@ -1076,7 +1038,7 @@ CREATE TABLE `service_descriptions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `service_descriptions`
+-- Data dump for tabellen `service_descriptions`
 --
 
 INSERT INTO `service_descriptions` (`service_description_pk`, `service_fk`) VALUES
@@ -1136,7 +1098,7 @@ INSERT INTO `service_descriptions` (`service_description_pk`, `service_fk`) VALU
 -- --------------------------------------------------------
 
 --
--- Table structure for table `service_description_trans`
+-- Struktur-dump for tabellen `service_description_trans`
 --
 
 CREATE TABLE `service_description_trans` (
@@ -1146,7 +1108,7 @@ CREATE TABLE `service_description_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `service_description_trans`
+-- Data dump for tabellen `service_description_trans`
 --
 
 INSERT INTO `service_description_trans` (`service_description_fk`, `lang_fk`, `service_description`) VALUES
@@ -1463,58 +1425,83 @@ INSERT INTO `service_description_trans` (`service_description_fk`, `lang_fk`, `s
 ('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 5, 'test'),
 ('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 6, 'test');
 
+-- --------------------------------------------------------
+
 --
--- Indexes for dumped tables
+-- Struktur-dump for tabellen `signup_tokens`
+--
+
+CREATE TABLE `signup_tokens` (
+  `signup_token_pk` char(255) NOT NULL,
+  `service_fk` char(255) NOT NULL,
+  `token_hash` char(64) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `expires_at` timestamp NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `used_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Data dump for tabellen `signup_tokens`
+--
+
+INSERT INTO `signup_tokens` (`signup_token_pk`, `service_fk`, `token_hash`, `created_at`, `expires_at`, `used_at`) VALUES
+('20bec501-82ca-4148-a5aa-52f9ba0ed47f', '01647168-da87-442a-8131-278622efa8a3', 'd58b0e5eb3003277e93b005df24ad6c6a9d2be040cf83b303ec374eb32bbefda', '2026-12-21 19:27:41', '2026-12-28 19:27:41', '2026-12-21 19:30:13'),
+('c174e273-0af8-4b44-99d0-6b39f85a7ad0', '73a8ade7-c6cb-4602-bcfb-460522190e87', 'b004db61283673c525c1d3d6596611aca38cfb742d4f0b987c71effbc19f1ddb', '2026-12-21 15:34:43', '2026-12-28 15:34:43', '2026-12-21 18:38:58');
+
+--
+-- Begrænsninger for dumpede tabeller
 --
 
 --
--- Indexes for table `accommodations`
+-- Indeks for tabel `accommodations`
 --
 ALTER TABLE `accommodations`
   ADD PRIMARY KEY (`accommodation_fk`,`service_fk`),
   ADD KEY `fk_accommodation_service` (`service_fk`);
 
 --
--- Indexes for table `accommodation_trans`
+-- Indeks for tabel `accommodation_trans`
 --
 ALTER TABLE `accommodation_trans`
   ADD PRIMARY KEY (`accommodation_fk`,`lang_fk`),
   ADD KEY `fk_accommodation_trans_lang` (`lang_fk`);
 
 --
--- Indexes for table `accommodation_types`
+-- Indeks for tabel `accommodation_types`
 --
 ALTER TABLE `accommodation_types`
   ADD PRIMARY KEY (`accommodation_pk`);
 
 --
--- Indexes for table `accounts`
+-- Indeks for tabel `accounts`
 --
 ALTER TABLE `accounts`
   ADD PRIMARY KEY (`account_pk`,`service_fk`),
+  ADD UNIQUE KEY `unique_service_account` (`service_fk`),
+  ADD UNIQUE KEY `unique_account_username` (`account_username`),
   ADD KEY `fk_account_service` (`service_fk`);
 
 --
--- Indexes for table `day_names`
+-- Indeks for tabel `day_names`
 --
 ALTER TABLE `day_names`
   ADD PRIMARY KEY (`day_name_pk`);
 
 --
--- Indexes for table `day_name_trans`
+-- Indeks for tabel `day_name_trans`
 --
 ALTER TABLE `day_name_trans`
   ADD PRIMARY KEY (`day_name_fk`,`lang_fk`),
   ADD KEY `fk_name_trans_lang` (`lang_fk`);
 
 --
--- Indexes for table `langs`
+-- Indeks for tabel `langs`
 --
 ALTER TABLE `langs`
   ADD PRIMARY KEY (`lang_pk`);
 
 --
--- Indexes for table `opening_hours`
+-- Indeks for tabel `opening_hours`
 --
 ALTER TABLE `opening_hours`
   ADD PRIMARY KEY (`opening_hours_pk`),
@@ -1522,142 +1509,156 @@ ALTER TABLE `opening_hours`
   ADD KEY `fk_opening_hours_service` (`service_fk`);
 
 --
--- Indexes for table `opening_hours_notes`
+-- Indeks for tabel `opening_hours_notes`
 --
 ALTER TABLE `opening_hours_notes`
   ADD PRIMARY KEY (`opening_hours_note_pk`),
   ADD UNIQUE KEY `service_fk` (`service_fk`);
 
 --
--- Indexes for table `opening_hours_notes_trans`
+-- Indeks for tabel `opening_hours_notes_trans`
 --
 ALTER TABLE `opening_hours_notes_trans`
   ADD PRIMARY KEY (`opening_hours_note_fk`,`lang_fk`),
   ADD KEY `lang_fk` (`lang_fk`);
 
 --
--- Indexes for table `organisations`
+-- Indeks for tabel `organisations`
 --
 ALTER TABLE `organisations`
   ADD PRIMARY KEY (`organisation_pk`);
 
 --
--- Indexes for table `posts`
+-- Indeks for tabel `posts`
 --
 ALTER TABLE `posts`
   ADD PRIMARY KEY (`post_pk`),
   ADD KEY `fk_post_service` (`service_fk`);
 
 --
--- Indexes for table `post_trans`
+-- Indeks for tabel `post_trans`
 --
 ALTER TABLE `post_trans`
   ADD PRIMARY KEY (`post_fk`,`lang_fk`),
   ADD KEY `fk_post_trans_lang` (`lang_fk`);
 
 --
--- Indexes for table `services`
+-- Indeks for tabel `services`
 --
 ALTER TABLE `services`
   ADD PRIMARY KEY (`service_pk`),
   ADD KEY `fk_services_organisation` (`organisation_fk`);
 
 --
--- Indexes for table `service_descriptions`
+-- Indeks for tabel `service_descriptions`
 --
 ALTER TABLE `service_descriptions`
   ADD PRIMARY KEY (`service_description_pk`,`service_fk`),
   ADD KEY `fk_service_description_service` (`service_fk`);
 
 --
--- Indexes for table `service_description_trans`
+-- Indeks for tabel `service_description_trans`
 --
 ALTER TABLE `service_description_trans`
   ADD PRIMARY KEY (`service_description_fk`,`lang_fk`),
   ADD KEY `fk_description_trans_lang` (`lang_fk`);
 
 --
--- Constraints for dumped tables
+-- Indeks for tabel `signup_tokens`
+--
+ALTER TABLE `signup_tokens`
+  ADD PRIMARY KEY (`signup_token_pk`),
+  ADD UNIQUE KEY `token_hash` (`token_hash`),
+  ADD KEY `service_fk` (`service_fk`);
+
+--
+-- Begrænsninger for dumpede tabeller
 --
 
 --
--- Constraints for table `accommodations`
+-- Begrænsninger for tabel `accommodations`
 --
 ALTER TABLE `accommodations`
   ADD CONSTRAINT `fk_accommodation_accommondation_type` FOREIGN KEY (`accommodation_fk`) REFERENCES `accommodation_types` (`accommodation_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_accommodation_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `accommodation_trans`
+-- Begrænsninger for tabel `accommodation_trans`
 --
 ALTER TABLE `accommodation_trans`
   ADD CONSTRAINT `fk_accommodation_trans_accommodation_type` FOREIGN KEY (`accommodation_fk`) REFERENCES `accommodation_types` (`accommodation_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_accommodation_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `accounts`
+-- Begrænsninger for tabel `accounts`
 --
 ALTER TABLE `accounts`
   ADD CONSTRAINT `fk_account_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `day_name_trans`
+-- Begrænsninger for tabel `day_name_trans`
 --
 ALTER TABLE `day_name_trans`
   ADD CONSTRAINT `fk_name_trans_day_name` FOREIGN KEY (`day_name_fk`) REFERENCES `day_names` (`day_name_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_name_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `opening_hours`
+-- Begrænsninger for tabel `opening_hours`
 --
 ALTER TABLE `opening_hours`
   ADD CONSTRAINT `fk_opening_hours_day` FOREIGN KEY (`day_name_fk`) REFERENCES `day_names` (`day_name_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_opening_hours_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `opening_hours_notes`
+-- Begrænsninger for tabel `opening_hours_notes`
 --
 ALTER TABLE `opening_hours_notes`
   ADD CONSTRAINT `opening_hours_notes_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `opening_hours_notes_trans`
+-- Begrænsninger for tabel `opening_hours_notes_trans`
 --
 ALTER TABLE `opening_hours_notes_trans`
   ADD CONSTRAINT `opening_hours_notes_trans_ibfk_1` FOREIGN KEY (`opening_hours_note_fk`) REFERENCES `opening_hours_notes` (`opening_hours_note_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `opening_hours_notes_trans_ibfk_2` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `posts`
+-- Begrænsninger for tabel `posts`
 --
 ALTER TABLE `posts`
   ADD CONSTRAINT `fk_post_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `post_trans`
+-- Begrænsninger for tabel `post_trans`
 --
 ALTER TABLE `post_trans`
   ADD CONSTRAINT `fk_post_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_post_trans_post` FOREIGN KEY (`post_fk`) REFERENCES `posts` (`post_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `services`
+-- Begrænsninger for tabel `services`
 --
 ALTER TABLE `services`
   ADD CONSTRAINT `fk_services_organisation` FOREIGN KEY (`organisation_fk`) REFERENCES `organisations` (`organisation_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `service_descriptions`
+-- Begrænsninger for tabel `service_descriptions`
 --
 ALTER TABLE `service_descriptions`
   ADD CONSTRAINT `fk_service_description_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `service_description_trans`
+-- Begrænsninger for tabel `service_description_trans`
 --
 ALTER TABLE `service_description_trans`
   ADD CONSTRAINT `fk_description_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_description_trans_service` FOREIGN KEY (`service_description_fk`) REFERENCES `service_descriptions` (`service_description_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
+
+--
+-- Begrænsninger for tabel `signup_tokens`
+--
+ALTER TABLE `signup_tokens`
+  ADD CONSTRAINT `signup_tokens_ibfk_1` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
