@@ -9,6 +9,9 @@ ic.configureOutput(prefix=f'----- | ', includeContext=True)
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:4321"], supports_credentials=True)
 
+app.config["SESSION_TYPE"] = "filesystem"
+Session(app)
+
 @app.get("/")
 def index():
     return render_template("index.astro")
@@ -23,3 +26,4 @@ import apis.services
 import apis.posts
 import apis.signup
 import apis.login
+import apis.logout

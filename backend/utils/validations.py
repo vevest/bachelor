@@ -214,3 +214,13 @@ def validate_account_verification_token(token):
     if not isinstance(token, str) or len(token) != ACCOUNT_VERIFICATION_TOKEN_LENGTH:
         raise Exception("Invalid verification token", 400)
     return token
+
+
+###################### Account login #########################
+def validate_account_login_input(value):
+    if not isinstance(value, str):
+        raise Exception("Invalid login credentials", 400)
+    value = value.strip()
+    if "@" in value:
+        return validate_account_email(value)
+    return validate_account_username(value)
