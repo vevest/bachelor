@@ -1,0 +1,42 @@
+---
+import { Button } from "webcoreui/astro";
+import Layout from "../layouts/Layout.astro";
+import { Card } from "webcoreui/astro";
+
+/* return Astro.redirect("/login"); */
+---
+
+<Layout>
+  <Card>
+    <Button href="/login">go back to login</Button>
+  </Card>
+</Layout>
+
+<script>
+  async function verifyEmail() {
+    const url = new URL(window.location.href);
+    const token = url.searchParams.get("token");
+    if (!token) {
+      alert("an error has occured. Token could not be verified");
+    }
+    const body = { token: token };
+    const req = await fetch(
+      import.meta.env.PUBLIC_BACKEND_BASE_URL + "/verify-email",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(body),
+      },
+    );
+    const res = await req.json();
+    if (req.status == 200) {
+      Astro.redirect("/login?emailVerified=1");
+    }
+    if (req.status == 400) {
+      alert(JSON.stringify(res));
+    }
+    console.log(res);
+  }
+  verifyEmail();
+</script>

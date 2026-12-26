@@ -1,10 +1,24 @@
 ---
-import LoginForm from "../components/LoginForm.tsx"
+import { Toast } from "webcoreui/astro";
+import LoginForm from "../components/LoginForm.tsx";
 import Layout from "../layouts/Layout.astro";
-
-
 ---
 
 <Layout>
-  <LoginForm></LoginForm>
+  <LoginForm />
+  <Toast className="toast">Email has been verified</Toast>
 </Layout>
+<script>
+  import { toast } from "webcoreui";
+  function showVerificationToast() {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("emailVerified") !== "1") return;
+
+    url.searchParams.delete("emailVerified");
+    window.history.replaceState(window.history.state, "", url);
+
+    toast(".toast");
+  }
+
+  showVerificationToast();
+</script>

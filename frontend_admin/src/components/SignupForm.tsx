@@ -38,14 +38,29 @@ export default function SignupForm() {
         }}
       >
         <Grid>
-          <Input type="text" placeholder="" label="Username" name="username" />
-          <Input type="text" placeholder="" label="Email" name="email" />
-          <Input type="text" placeholder="" label="Password" name="password" />
+          <Input
+            type="text"
+            placeholder=""
+            label="Username"
+            name="account_username"
+          />
+          <Input
+            type="text"
+            placeholder=""
+            label="Email"
+            name="account_email"
+          />
+          <Input
+            type="text"
+            placeholder=""
+            label="Password"
+            name="account_password"
+          />
           <Input
             type="text"
             placeholder=""
             label="Repeat password"
-            name="repeat_password"
+            name="account_password_confirm"
           />
           <Button>Sign Up</Button>
         </Grid>
