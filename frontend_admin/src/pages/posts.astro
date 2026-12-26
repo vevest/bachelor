@@ -3,18 +3,21 @@ import Layout from "../layouts/Layout.astro";
 import PostDashboard from "../components/PostDashboard";
 import { PostList } from "../components/PostList";
 import type { TempPost } from "../components/PostList";
-import { getServices, getPosts } from "../utils/api";
-const user_service = "01647168-da87-442a-8131-278622efa8a3";
+import { getService, getPosts } from "../utils/api";
+const user_service = "mariatjenesten";
 
 export const prerender = false;
 
 // Get all services
-const services = await getServices("en");
 
 // Find selected service
-const service = services.find((service) => service.service_pk === user_service);
+const service = await getService({ service_slug: user_service, lang: "en" });
 
-const posts = (await getPosts(user_service)) as { posts: TempPost[] };
+const posts = (await getPosts(service.service_slug)) as Record<
+  string,
+  TempPost[]
+>;
+console.table(posts.posts);
 ---
 
 <Layout>

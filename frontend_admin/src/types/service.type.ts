@@ -1,6 +1,5 @@
-
-import type { accommodation } from './accommodation.type'
-import type { OpeningHours } from './openingHours.type'
+import type { accommodation } from "./accommodation.type";
+import type { OpeningHours } from "./openingHours.type";
 
 // Extra row details for updating opening hours in the admin app.
 export type OpeningHourRow = {
@@ -44,4 +43,5 @@ export type service = {
   service_long: string;
   service_lat: string;
   service_lon: string;
+  service_slug: string;
 };

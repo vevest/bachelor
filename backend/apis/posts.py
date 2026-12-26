@@ -76,6 +76,7 @@ def get_posts(service_slug):
 ###################### Create post #########################
 @app.post("/posts/<service_slug>")
 def create_post(service_slug):
+    # ! lige nu tjekker account bare at man har en account variable i sin session. der er ikke noget authentication endnu
     try:
         # Check if account is logged in
         account = session.get("account")

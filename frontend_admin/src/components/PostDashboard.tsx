@@ -20,7 +20,7 @@ export default function PostDashboard({ service }: { service?: service }) {
           //DONE: tilføj post funktion
           const data = Object.fromEntries(new FormData(e.target));
 
-          const req = createPost(service.service_pk, data)
+          const req = createPost(service.service_slug, data)
             .then((res) => res)
             .then((d) => {
               if (d.status == 201) {

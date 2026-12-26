@@ -1,6 +1,6 @@
 /* import { getSetting } from "./localDB"; */
 import type { service } from "../types/service.type";
-
+import type { TempPost } from "../components/PostList";
 // ------------ Get all services ---------------------
 export async function getServices(lang?: string): Promise<service[]> {
   const language = "en";
@@ -19,7 +19,34 @@ export async function getServices(lang?: string): Promise<service[]> {
 
   return await response.json();
 }
+// ------------ Get all services ---------------------
+export async function getService({
+  service_slug,
+  lang,
+}: {
+  service_slug: string;
+  lang: string;
+}): Promise<service> {
+  console.log(
+    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/services/" + service_slug,
+  );
+  const response = await fetch(
+    import.meta.env.PUBLIC_BACKEND_BASE_URL +
+      "/services/" +
+      service_slug +
+      "?language=" +
+      lang,
+    {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    },
+  );
+  if (!response.ok) {
+    throw new Error(`Failed to fetch services: ${response.status}`);
+  }
 
+  return await response.json();
+}
 // ------------ Update service ---------------------
 export async function updateService(
   service_pk: string,
@@ -40,9 +67,11 @@ export async function updateService(
   return await response.json();
 }
 // ------------ Get post ---------------------
-export async function getPosts(service_pk: string) {
+export async function getPosts(
+  service_slug: string,
+): Promise<Record<string, TempPost[]>> {
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/posts/" + service_pk,
+    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/posts/" + service_slug,
     {
       method: "GET",
       headers: { "Content-Type": "application/json" },
@@ -56,11 +85,11 @@ export async function getPosts(service_pk: string) {
 }
 // ------------ create post ---------------------
 export async function createPost(
-  service_pk: string,
+  service_slug: string,
   data: Record<string, unknown>,
 ) {
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/posts/" + service_pk,
+    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/posts/" + service_slug,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

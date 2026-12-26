@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, session, redirect, url_for, jsonify, send_from_directory
 from flask_session import Session
 from flask_cors import CORS
+import os
 
 from icecream import ic
 ic.configureOutput(prefix=f'----- | ', includeContext=True)

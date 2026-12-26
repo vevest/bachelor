@@ -134,7 +134,7 @@ def _map_service(row):
         "service_news": json.loads(row["service_news"] or "[]"),
         "service_lon": row["service_lon"] or "",
         "service_lat": row["service_lat"] or "",
-        "slug": row["service_slug"] or "",
+        "service_slug": row["service_slug"] or "",
     }
 
 
