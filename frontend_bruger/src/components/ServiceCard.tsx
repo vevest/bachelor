@@ -1,5 +1,4 @@
 import { Badge, Button, Card, Flex, Grid } from "webcoreui/react";
-import Icon from "./Icon.astro";
 import OpeningHoursToday from "./OpenUntil";
 import type { service } from "../types/service.type";
 import IsOpen from "./IsOpen";

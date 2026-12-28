@@ -1,26 +1,19 @@
 ---
 import Dashboard from "../components/Dashboard";
 import Layout from "../layouts/Layout.astro";
-import { getServices } from "../utils/api";
-
-//!OBS skal skiftes ud når login virker
-const user_service = "01647168-da87-442a-8131-278622efa8a3";
+import { getAccountService } from "../utils/api";
 
 export const prerender = false;
 
-// Get all services
-const services = await getServices("en");
-
-// Find selected service
-const service = services.find(
-  (service) => service.service_pk === user_service
-);
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const service = await getAccountService(Astro.cookies.get("session")?.value);
+if (service === "unauthorized") return Astro.redirect("/login");
 ---
 
 <Layout>
   {service ? (
     <Dashboard client:load service={service} />
   ) : (
-    <p>Service not found</p>
+    <p>No service is assigned to your account.</p>
   )}
 </Layout>

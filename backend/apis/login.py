@@ -7,6 +7,13 @@ from utils import db, validations
 
 
 ###################### Login #########################
+@app.get("/session")
+def login_status():
+    response = jsonify({"logged_in": bool(session.get("account"))})
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 @app.post("/login")
 def login():
     try:

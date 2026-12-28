@@ -3,6 +3,10 @@ import type {
   Weekday,
   OpeningInterval,
 } from "../types/openingHours.type";
+export function isFullDay({ opens, closes }: OpeningInterval) {
+  return opens === "00:00" && closes === "00:00";
+}
+
 export function isCurrentlyOpen(
   hours: OpeningHours,
   now = new Date(),
@@ -36,7 +40,8 @@ export function getCurrentClosingTime(
 
   return (
     openingHoursToday(hours, now).find(
-      ({ opens, closes }) => opens <= time && (time < closes || closes < opens),
+      (hour) => isFullDay(hour) ||
+        (hour.opens <= time && (time < hour.closes || hour.closes < hour.opens)),
     )?.closes ??
     openingHoursToday(hours, yesterday).find(
       ({ opens, closes }) => closes < opens && time < closes,
@@ -53,7 +58,7 @@ export function getNextOpeningTime(
 
   for (let offset = 0; offset <= 7; offset++) {
     const next = openingHoursToday(hours, date)
-      .filter(({ opens, closes }) => opens !== closes)
+      .filter((hour) => isFullDay(hour) || hour.opens !== hour.closes)
       .map(({ opens }) => opens)
       .sort()
       .find((opens) => offset > 0 || opens > time);

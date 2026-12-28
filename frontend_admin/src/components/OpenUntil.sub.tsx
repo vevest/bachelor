@@ -12,15 +12,16 @@ export default function OpeningHoursToday({
   ]);
   useEffect(() => {
     const today = new Date(Date.now());
-    const weekday: Weekday = today.getDay() as Weekday;
+    const weekday: Weekday = ((today.getDay() + 6) % 7) as Weekday;
     setTodaysOpeningHours(openingHours.weekly[weekday]);
-  }, []);
+  }, [openingHours]);
   return (
     <Flex>
       {todaysOpeningHours.map((hours) => {
         return (
-          <Badge key={`openingHours${Number(Math.random().toFixed(2)) * 10}`}>
-            today: {hours.opens}-{hours.closes}
+          <Badge key={hours.opens}>
+            Today: {hours.opens === "00:00" && hours.closes === "00:00"
+              ? "Open 24 hours" : `${hours.opens}–${hours.closes}`}
           </Badge>
         );
       })}

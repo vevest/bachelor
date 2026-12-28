@@ -14,7 +14,7 @@ def get_language(lang):
         return "en"
 def get_all_languages():
     try:
-        db, cursor = db.db()
+        connection, cursor = db.db()
         q = """
             SELECT langs.*
             FROM langs
@@ -34,14 +34,14 @@ def get_all_languages():
         if "cursor" in locals():
             cursor.close()
         if "db" in locals():
-            db.close()    
+            connection.close()    
     
          
 @app.post("/translate")
 def api_translate():
     try:
         content_type = request.form["type"]
-        db, cursor = db.db()
+        connection, cursor = db.db()
         language = get_language(request.form["language"])
         if content_type == "post":
                 post_title=request.form["title"]
@@ -105,4 +105,4 @@ def api_translate():
         if "cursor" in locals():
             cursor.close()
         if "db" in locals():
-            db.close()
+            connection.close()

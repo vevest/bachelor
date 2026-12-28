@@ -1,72 +1,66 @@
-import { Button, Card, Grid, Input } from "webcoreui/react";
+import { useState, type SubmitEvent } from "react";
+import { Button, Card, Grid } from "webcoreui/react";
+import { validToken } from "../utils/validations";
+import { Field, ValidatedForm } from "./ValidatedForm";
+import PasswordFields from "./PasswordFields";
 
 export default function SignupForm() {
-  const urlSearchParams = new URLSearchParams(window.location.search);
-  const token = urlSearchParams.get("token");
-  console.log(token);
+  const token = new URLSearchParams(window.location.search).get("token");
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
-  return token ? (
+  async function onSubmit(e: SubmitEvent<HTMLFormElement>) {
+    if (pending || !validToken(token)) return;
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch(import.meta.env.PUBLIC_BACKEND_BASE_URL + "/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ ...data, token }),
+      });
+      if (response.ok) {
+        const result = await response.json();
+        setSuccess(result.message);
+      } else if (response.status === 409) {
+        setError("This username, email or service is already registered.");
+      } else if (response.status === 400) {
+        setError("Check your details and make sure your invitation is still valid.");
+      } else {
+        setError("Could not create your account. Please try again.");
+      }
+    } catch {
+      setError("Could not reach the server. Please try again.");
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
     <Card>
-      <h1>Sign Up</h1>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          //DONE: tilføj post funktion
-          const formdata = new FormData(e.target);
-          formdata.set("token", token);
-          const data = Object.fromEntries(formdata);
-          console.log(data);
-          const req = fetch(
-            import.meta.env.PUBLIC_BACKEND_BASE_URL + "/signup",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              credentials: "include",
-              body: JSON.stringify(data),
-            },
-          )
-            .then((res) => res)
-            .then((d) => {
-              console.log(d);
-              if (d.status == 201) {
-                e.target.reset();
-              }
-            });
-
-          console.log(req);
-        }}
-      >
-        <Grid>
-          <Input
-            type="text"
-            placeholder=""
-            label="Username"
-            name="account_username"
-          />
-          <Input
-            type="text"
-            placeholder=""
-            label="Email"
-            name="account_email"
-          />
-          <Input
-            type="text"
-            placeholder=""
-            label="Password"
-            name="account_password"
-          />
-          <Input
-            type="text"
-            placeholder=""
-            label="Repeat password"
-            name="account_password_confirm"
-          />
-          <Button>Sign Up</Button>
-        </Grid>
-      </form>
+      <h1>Sign up</h1>
+      {!validToken(token) ? (
+        <p role="alert">This invitation is invalid. Please request a new link.</p>
+      ) : success ? (
+        <p role="status">{success}</p>
+      ) : (
+        <ValidatedForm onSubmit={onSubmit}>
+          <Grid>
+            <Field label="Username" name="account_username" autoComplete="username"
+              minLength={2} maxLength={20} required />
+            <Field label="Email" name="account_email" type="email"
+              autoComplete="email" maxLength={255} required />
+            <PasswordFields />
+            {error && <p role="alert">{error}</p>}
+            <Button type="submit" disabled={pending}>
+              {pending ? "Creating account..." : "Sign up"}
+            </Button>
+          </Grid>
+        </ValidatedForm>
+      )}
     </Card>
-  ) : (
-    "error: couldn't find signup token"
   );
 }

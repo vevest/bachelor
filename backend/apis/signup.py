@@ -179,6 +179,9 @@ def signup():
         if len(ex.args) > 1 and ex.args[1] == 400:
             return jsonify({"error": ex.args[0]}), 400
 
+        if getattr(ex, "errno", None) == 1062:
+            return jsonify({"error": "Username, email or service already registered"}), 409
+
         if len(ex.args) > 1 and ex.args[1] == 409:
             return jsonify({"error": ex.args[0]}), 409
 

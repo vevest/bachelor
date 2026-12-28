@@ -170,7 +170,7 @@ def create_post(service_slug):
 
 
 ###################### Edit post #########################
-@app.patch("/posts/<post_pk>")
+@app.put("/posts/<post_pk>")
 def edit_post(post_pk):
     try:
         # Check if account is logged in

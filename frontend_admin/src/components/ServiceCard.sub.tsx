@@ -1,11 +1,11 @@
 import { Button, Card, Flex, Grid, List } from "webcoreui/react";
 import type { service } from "../types/service.type";
 import OpeningHoursToday from "./OpenUntil.sub";
-import { useEffect, useState } from "react";
+
 
 export default function ServiceCard({ service }: { service: service }) {
   const address = `${service.service_street} ${service.service_street_number}, ${service.service_zip} ${service.service_city}`;
-  const [openingHours, setOpeningHours] = useState([{ items: [{ name: "" }] }]);
+
   const list = [
     {
       items: [
@@ -25,29 +25,14 @@ export default function ServiceCard({ service }: { service: service }) {
     "saturday",
     "sunday",
   ];
-  //! Temporary
-  useEffect(() => {
-    console.log(service);
-    if (service) {
-      setOpeningHours([
-        {
-          items: Object.entries(service.opening_hours.weekly)
-            .map((e) => {
-              if (e[1].length == 0) {
-                return "";
-              }
-              return `${weekdayDictionary[Number(e[0])]}: ${e[1][0]["opens"]}-${e[1][0]["closes"]}`;
-            })
-            .filter((e) => {
-              return e.length > 0;
-            })
-            .map((e) => {
-              return { name: e };
-            }),
-        },
-      ]);
-    }
-  }, [service]);
+  const items = Object.entries(service.opening_hours.weekly)
+    .filter(([, hours]) => hours.length > 0)
+    .map(([day, hours]) => {
+      const times = hours.map(({ opens, closes }) =>
+        opens === "00:00" && closes === "00:00" ? "Open 24 hours" : `${opens}–${closes}`,
+      );
+      return { name: `${weekdayDictionary[Number(day)]}: ${times.join(", ")}` };
+    });
   return (
     <Card>
       <Grid>
@@ -68,8 +53,8 @@ export default function ServiceCard({ service }: { service: service }) {
             <span>
               <b>Opening hours</b>
             </span>
-            {openingHours[0].items.length > 1 ? (
-              <List itemGroups={openingHours}></List>
+            {items.length > 0 ? (
+              <List itemGroups={[{ items }]}></List>
             ) : (
               false
             )}

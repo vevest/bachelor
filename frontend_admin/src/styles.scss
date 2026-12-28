@@ -21,3 +21,58 @@ h5,
 h6 {
   font-family: "Malik";
 }
+
+.field-error {
+  display: block;
+  margin-top: 0.25rem;
+  color: #a32020;
+}
+
+[aria-invalid="true"] {
+  outline: 2px solid #a32020;
+}
+
+.opening-hours {
+  container-type: inline-size;
+
+  .hours-day {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1rem;
+    border-top: 1px solid #ddd;
+  }
+
+  .hours-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .hours-times {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .hours-times > div,
+  input[type="time"] {
+    min-width: 0;
+  }
+
+  input[type="time"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  @container (min-width: 34rem) {
+    .hours-day {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      align-items: center;
+      gap: 1.5rem;
+    }
+  }
+}

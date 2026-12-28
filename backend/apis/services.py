@@ -8,10 +8,10 @@ from utils import db, geocode, validations
 from icecream import ic
 
 # First makring the big SQL statement that has to be used in both get requests
-# Shared SELECT used by both GET endpoints; filtering depends on service_slug.
+# Shared SELECT used by both GET endpoints; filter by slug or account service ID.
 SERVICES_QUERY = """
             WITH daily_hours AS (
-                SELECT h.service_fk, MOD(h.day_name_fk, 7) AS weekday,
+                SELECT h.service_fk, (h.day_name_fk - 1) AS weekday,
                        JSON_ARRAYAGG(
                            JSON_OBJECT(
                                'opens', TIME_FORMAT(h.start_time, '%H:%i'),
@@ -21,7 +21,7 @@ SERVICES_QUERY = """
                        ) AS intervals
                 FROM opening_hours AS h
                 WHERE h.open = 1
-                GROUP BY h.service_fk, MOD(h.day_name_fk, 7)
+                GROUP BY h.service_fk, (h.day_name_fk - 1)
             ),
             weekly_hours AS (
                 SELECT service_fk,
@@ -102,6 +102,7 @@ SERVICES_QUERY = """
             LEFT JOIN services AS s ON s.deleted_at = '0000-00-00 00:00:00'
             LEFT JOIN weekly_hours AS hours ON hours.service_fk = s.service_pk
             WHERE (%s IS NULL OR s.service_slug = %s)
+              AND (%s IS NULL OR s.service_pk = %s)
             ORDER BY s.service_name, s.service_pk
             """
 
@@ -150,7 +151,7 @@ def get_services():
         connection, cursor = db.db()
 
         # Get all services
-        cursor.execute(SERVICES_QUERY, (language, None, None))
+        cursor.execute(SERVICES_QUERY, (language, None, None, None, None))
         rows = cursor.fetchall()
 
         if not rows:
@@ -175,11 +176,19 @@ def get_services():
 
 
 # get single service
+@app.get("/account/service")
 @app.get("/services/<service_slug>")
-def get_single_service(service_slug):
+def get_single_service(service_slug=None):
     try:
-        # Validate input
-        if not service_slug or len(service_slug) > 100:
+        service_pk = None
+        if service_slug is None:
+            account = session.get("account")
+            if not account:
+                return jsonify({"error": "Authentication required"}), 401
+            service_pk = account.get("service_fk")
+            if not service_pk:
+                return jsonify({"error": "No service assigned"}), 404
+        elif not service_slug or len(service_slug) > 100:
             raise Exception("Invalid service_slug", 400)
         language = validations.validate_language({"language": request.args.get("language", "en")})
 
@@ -187,7 +196,9 @@ def get_single_service(service_slug):
         connection, cursor = db.db()
 
         # Get selected service
-        cursor.execute(SERVICES_QUERY, (language, service_slug, service_slug))
+        cursor.execute(SERVICES_QUERY, (
+            language, service_slug, service_slug, service_pk, service_pk
+        ))
         services = cursor.fetchall()
 
         if not services:
@@ -195,7 +206,10 @@ def get_single_service(service_slug):
         if len(services) > 1:
             return jsonify({"error": "Service slug is not unique"}), 409
 
-        return jsonify(_map_service(services[0])), 200
+        response = jsonify(_map_service(services[0]))
+        if service_pk:
+            response.headers["Cache-Control"] = "private, no-store"
+        return response, 200
 
     except Exception as ex:
         ic(ex)
@@ -214,14 +228,11 @@ def get_single_service(service_slug):
 @app.post("/services/<service_slug>")
 def post_services(service_slug):
     try:
-        # Validate input
+        account = session.get("account")
+        if not account:
+            return jsonify({"error": "Authentication required"}), 401
+
         service_slug = validations.validate_service_slug(service_slug)
-
-        # TODO: Authentication disabled until login API is ready
-        # account_pk = session.get("account_pk")
-        # if not account_pk:
-        #     return jsonify({"error": "Authentication required"}), 401
-
         data = validations.validate_json()
         language = validations.validate_language(data)
 
@@ -300,20 +311,14 @@ def post_services(service_slug):
 
         service_pk = services[0]["service_pk"]
 
-        # TODO: account authorization when login and signup is ready
-        # q = """
-        # SELECT account_pk, service_fk, account_role
-        # FROM accounts
-        # WHERE account_pk = %s
-        # """
-        # cursor.execute(q, (account_pk,))
-        # account = cursor.fetchone()
-        # if not account:
-        #     return jsonify({"error": "Account not found"}), 401
-        # if account["account_role"] not in (0, 1) or (
-        #     account["account_role"] == 0 and account["service_fk"] != service_pk
-        # ):
-        #     return jsonify({"error": "You cannot edit this service"}), 403
+        if account.get("service_fk") != service_pk:
+            return jsonify({"error": "You cannot edit this service"}), 403
+
+        if "service_accommodations" in data and accommodation_pks:
+            cursor.execute("SELECT accommodation_pk FROM accommodation_types")
+            valid_ids = {row["accommodation_pk"] for row in cursor.fetchall()}
+            if not set(accommodation_pks).issubset(valid_ids):
+                raise Exception("Unknown accommodation ID", 400)
 
         # Get language for translatable fields
         q = """
@@ -412,18 +417,18 @@ def post_services(service_slug):
         # update opening-hours
         if "opening_hours" in data:
             q = """
-            SELECT opening_hours_pk
+            SELECT opening_hours_pk, day_name_fk, open,
+                   TIME_FORMAT(start_time, '%H:%i') AS start_time,
+                   TIME_FORMAT(end_time, '%H:%i') AS end_time
             FROM opening_hours
             WHERE service_fk = %s
+            FOR UPDATE
             """
             cursor.execute(q, (service_pk,))
-            valid_hours = {row["opening_hours_pk"] for row in cursor.fetchall()}
+            validations.validate_week(cursor.fetchall(), opening_hours)
 
             for opening_hour in opening_hours:
-                opening_hours_pk = opening_hour.get("opening_hours_pk")
-                if opening_hours_pk not in valid_hours:
-                    raise Exception("Invalid opening hours", 400)
-
+                opening_hours_pk = opening_hour["opening_hours_pk"]
                 q = """
                 UPDATE opening_hours
                 SET open = %s,

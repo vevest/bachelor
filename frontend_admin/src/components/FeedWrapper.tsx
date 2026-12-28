@@ -5,10 +5,12 @@ import { Checkbox, Collapsible, Button, Grid,Card,Icon, Input } from "webcoreui/
 import { accommodations } from "../types/accommodation.type";
 import { useEffect, useState } from "react";
 
+const knownIds = new Set(accommodations.map((item) => item.id));
+
 export default function FeedWrapper({ services }: { services: service[] }) {
   const [searchResult, setSearchResult] = useState(services);
   const [searchTerm, setSearchTerm] = useState("");
-  const [filters, setFilters] = useState(["1"]);
+  const [filters, setFilters] = useState(accommodations.map((item) => item.id));
 
   const onSearch = (e: any) => {
     setSearchTerm(e.target.value.trim().toLowerCase().replaceAll(" ", ""));
@@ -17,7 +19,7 @@ export default function FeedWrapper({ services }: { services: service[] }) {
     const accommodations = Object.keys(
       Object.fromEntries(new FormData(e.currentTarget)),
     );
-    setFilters(accommodations);
+    setFilters(accommodations.filter((id) => knownIds.has(id)));
   };
   useEffect(() => {
     const searchResponse = services.filter((service) => {
@@ -28,7 +30,7 @@ export default function FeedWrapper({ services }: { services: service[] }) {
         .includes(searchTerm);
     });
     const filterResponse = searchResponse.filter((service) => {
-      let hasMatch = false;
+      if (!filters.length) return true;
       const serviceAccommodations = service.service_accommodations.map(
         (accommodation) => {
           return accommodation.id;
@@ -81,7 +83,7 @@ export default function FeedWrapper({ services }: { services: service[] }) {
       off={<Button>Close</Button>}
       maxHeight="1000px"
     >
-      <form onChange={onChange} onLoad={onChange}>
+      <form onChange={onChange}>
         <Grid>
           {accommodations.map((accommodation) => {
             return (
@@ -105,7 +107,7 @@ function SearchBar({
   onSearch: (e: any) => void;
 }) {
   return (
-    <Input onChange={onSearch}>
+    <Input aria-label="Search services" maxLength={100} onChange={onSearch}>
       <Icon type="search"></Icon>
     </Input>
   );

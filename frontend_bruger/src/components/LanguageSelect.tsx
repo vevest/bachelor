@@ -21,6 +21,7 @@ export default function LanguageSelect(props: languageSelectProps) {
 
   return (
     <Select key={language} name="selectLanguage" label="Select your Language" value={language} itemGroups={[{ items: list }]} required={true} showSearchBar={false} showSearchBarIcon={false} onChange={(e) => {
+      if (!list.some((item) => item.value === e.value)) return;
       setLanguage(e.value);
       void props.onChange("language", e.value);
       }}

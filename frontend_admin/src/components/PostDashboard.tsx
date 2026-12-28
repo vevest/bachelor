@@ -1,57 +1,33 @@
-import { Button, Card, Grid, Input, Textarea } from "webcoreui/react";
-import type { service } from "../types/service.type";
+import { Card } from "webcoreui/react";
 import { useState } from "react";
+import PostForm from "./PostForm";
+import type { service } from "../types/service.type";
+import type { Post } from "./PostList";
 import { createPost } from "../utils/api";
 
-export default function PostDashboard({ service }: { service?: service }) {
-  const [postLength, setPostLength] = useState(0);
-  const postMaxLength = 500;
-  const updatePostLength = (e: any) => {
-    setPostLength(e.target.value.length);
-  };
-  if (service == undefined) {
-    return "error could not find service";
-  }
+export default function PostDashboard({
+  service,
+  onPostCreated,
+}: {
+  service: service;
+  onPostCreated: (post: Post) => void;
+}) {
+  const [pending, setPending] = useState(false);
+
   return (
     <Card>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          //DONE: tilføj post funktion
-          const data = Object.fromEntries(new FormData(e.target));
-
-          const req = createPost(service.service_slug, data)
-            .then((res) => res)
-            .then((d) => {
-              if (d.status == 201) {
-                e.target.reset();
-              }
-            });
-
-          console.log(Object.fromEntries(new FormData(e.target)));
-          console.log(req);
+      <PostForm
+        pending={pending}
+        onSave={async (draft) => {
+          setPending(true);
+          try {
+            const { post_pk } = await createPost(service.service_slug, draft);
+            onPostCreated({ post_pk, ...draft });
+          } finally {
+            setPending(false);
+          }
         }}
-      >
-        <Grid>
-          <Card>
-            <h2>New Post</h2>
-            <Grid>
-              <h3>Title</h3>
-              <Input value="" name="post_title"></Input>
-              <h3>Content</h3>
-              <Textarea
-                value=""
-                subText={`${postLength}/${postMaxLength}`}
-                onChange={updatePostLength}
-                maxLength={postMaxLength}
-                rows={10}
-                name="post_content"
-              ></Textarea>
-              <Button>Post</Button>
-            </Grid>
-          </Card>
-        </Grid>
-      </form>
+      />
     </Card>
   );
 }

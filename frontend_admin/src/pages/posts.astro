@@ -1,26 +1,21 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PostDashboard from "../components/PostDashboard";
-import { PostList } from "../components/PostList";
-import type { TempPost } from "../components/PostList";
-import { getService, getPosts } from "../utils/api";
-const user_service = "mariatjenesten";
+import Posts from "../components/Posts";
+import { getAccountService, getPosts } from "../utils/api";
 
 export const prerender = false;
 
-// Get all services
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const service = await getAccountService(Astro.cookies.get("session")?.value);
+if (service === "unauthorized") return Astro.redirect("/login");
 
-// Find selected service
-const service = await getService({ service_slug: user_service, lang: "en" });
-
-const posts = (await getPosts(service.service_slug)) as Record<
-  string,
-  TempPost[]
->;
-console.table(posts.posts);
+const posts = service ? (await getPosts(service.service_slug)).posts : [];
 ---
 
 <Layout>
-  <PostDashboard client:load service={service} />
-  <PostList posts={posts.posts} client:load />
+  {service ? (
+    <Posts client:load service={service} initialPosts={posts} />
+  ) : (
+    <p>No service is assigned to your account.</p>
+  )}
 </Layout>

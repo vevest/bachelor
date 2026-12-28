@@ -1,3 +1,5 @@
+import { isFullDay, weekdayToString } from "../utils/openingHours.utils";
+import type { Weekday } from "../types/openingHours.type";
 import { Badge, Button, Card, Flex, Grid } from "webcoreui/react";
 import type { service } from "../types/service.type";
 import IsOpen from "./IsOpen";
@@ -34,21 +36,15 @@ export default function SingleServiceCard({ service }: { service: service }) {
       <Grid className="service_info_grid">
         <ul className="opening_hours">
           <h3>Opening hours</h3>
-          {Object.entries(service.opening_hours.weekly).map(([day, hours]) => {
-            return hours.length > 0 ? (
-              <li
-                key={`${service.service_pk}_${day}_${hours[0].opens}_${hours[0].closes}`}
-              >
-                <p className="opening_day">{day}</p>
-
-                <p className="opening_hours">
-                  {hours[0].opens + "-" + hours[0].closes}
-                </p>
-              </li>
-            ) : (
-              <p>closed</p>
-            );
-          })}
+          {Object.entries(service.opening_hours.weekly).map(([day, hours]) => (
+            <li key={day}>
+              <p className="opening_day">{weekdayToString(Number(day) as Weekday)}</p>
+              <p className="opening_hours">
+                {hours.map((hour) => isFullDay(hour)
+                  ? "Open 24 hours" : `${hour.opens}–${hour.closes}`).join(", ") || "Closed"}
+              </p>
+            </li>
+          ))}
         </ul>
 
         <ul className="accommodations">

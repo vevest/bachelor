@@ -1,3 +1,5 @@
+import { languages } from "../types/language.type";
+import { accommodations } from "../types/accommodation.type";
 import type { localSettings } from "../types/localSettings.type";
 
 export function openSettingsDb(): Promise<IDBDatabase> {
@@ -39,19 +41,31 @@ async function withSettings<T>(
   }
 }
 
-export function getSetting<K extends keyof localSettings>(
+function normalizeSetting(key: keyof localSettings, value: unknown) {
+  if (key === "language") {
+    return languages.find((item) => item.languageCode === value)?.languageCode ?? "en";
+  }
+  if (key === "accommodations") {
+    if (!Array.isArray(value)) return [];
+    return accommodations.map((item) => item.id).filter((id) => value.includes(id));
+  }
+  return value === true;
+}
+
+export async function getSetting<K extends keyof localSettings>(
   key: K,
 ): Promise<localSettings[K] | undefined> {
-  return withSettings("readonly", (store) => store.get(key));
+  const value = await withSettings("readonly", (store) => store.get(key));
+  if (value === undefined) return undefined;
+  return normalizeSetting(key, value) as localSettings[K];
 }
 
 export async function setSetting<K extends keyof localSettings>(
   key: K,
   value: localSettings[K],
 ): Promise<void> {
-  await withSettings("readwrite", (store) => store.put(value, key));
+  await withSettings("readwrite", (store) => store.put(normalizeSetting(key, value), key));
 }
-
 
 export async function settingsValid(): Promise<boolean> {
   const language = await getSetting("language");

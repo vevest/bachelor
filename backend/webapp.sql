@@ -2,10 +2,10 @@
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Vært: mariadb
--- Genereringstid: 22. 12 2026 kl. 17:03:52
--- Serverversion: 10.6.20-MariaDB-ubu2004
--- PHP-version: 8.3.26
+-- Host: mariadb
+-- Generation Time: Dec 28, 2026 at 06:28 PM
+-- Server version: 10.6.20-MariaDB-ubu2004
+-- PHP Version: 8.3.36
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,7 +24,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `accommodations`
+-- Table structure for table `accommodations`
 --
 
 CREATE TABLE `accommodations` (
@@ -33,7 +33,7 @@ CREATE TABLE `accommodations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `accommodations`
+-- Dumping data for table `accommodations`
 --
 
 INSERT INTO `accommodations` (`accommodation_fk`, `service_fk`) VALUES
@@ -142,7 +142,7 @@ INSERT INTO `accommodations` (`accommodation_fk`, `service_fk`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `accommodation_trans`
+-- Table structure for table `accommodation_trans`
 --
 
 CREATE TABLE `accommodation_trans` (
@@ -152,7 +152,7 @@ CREATE TABLE `accommodation_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `accommodation_trans`
+-- Dumping data for table `accommodation_trans`
 --
 
 INSERT INTO `accommodation_trans` (`accommodation_fk`, `lang_fk`, `accommodation_text`) VALUES
@@ -208,7 +208,7 @@ INSERT INTO `accommodation_trans` (`accommodation_fk`, `lang_fk`, `accommodation
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `accommodation_types`
+-- Table structure for table `accommodation_types`
 --
 
 CREATE TABLE `accommodation_types` (
@@ -217,7 +217,7 @@ CREATE TABLE `accommodation_types` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `accommodation_types`
+-- Dumping data for table `accommodation_types`
 --
 
 INSERT INTO `accommodation_types` (`accommodation_pk`, `accommodation_icon`) VALUES
@@ -233,7 +233,7 @@ INSERT INTO `accommodation_types` (`accommodation_pk`, `accommodation_icon`) VAL
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `accounts`
+-- Table structure for table `accounts`
 --
 
 CREATE TABLE `accounts` (
@@ -245,21 +245,24 @@ CREATE TABLE `accounts` (
   `account_password_hash` varchar(255) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `account_verification_token_hash` char(64) DEFAULT NULL,
-  `account_verification_expires_at` timestamp NULL DEFAULT NULL
+  `account_verification_expires_at` timestamp NULL DEFAULT NULL,
+  `account_reset_token_hash` char(64) DEFAULT NULL,
+  `account_reset_expires_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `accounts`
+-- Dumping data for table `accounts`
 --
 
-INSERT INTO `accounts` (`account_pk`, `service_fk`, `account_username`, `account_email`, `account_email_verified_at`, `account_password_hash`, `created_at`, `account_verification_token_hash`, `account_verification_expires_at`) VALUES
-('09fbcb08-a50f-4855-9595-720e792c19c2', '73a8ade7-c6cb-4602-bcfb-460522190e87', 'testadmin 1', 'test@example.com', NULL, 'scrypt:32768:8:1$AT3JMeJLjUGQx0T5$e42af95551cef6365566c43d312f5b4f34f2dde9d60da4866f67136076c8050ad18160e4308f96d19f62023bfc854207cdabac7aa1ec3df49aa5084f1a840426', '2026-12-22 12:22:06', NULL, NULL),
-('35c3c740-27bd-41ee-bcb1-ab2d4d78b3df', '01647168-da87-442a-8131-278622efa8a3', 'testadmin 2', 'vvevest@gmail.com', '2026-12-21 19:31:59', 'scrypt:32768:8:1$IISyNZiRhAyNkp3J$52d7cd96f38cda643e4adcccf1ab2402ef3ae48c38609cf433a75b466db413566565eed8808365294e010bfd65bcd2295ac129779fac7cfcaa04bd3a0f0d2324', '2026-12-22 12:22:00', NULL, NULL);
+INSERT INTO `accounts` (`account_pk`, `service_fk`, `account_username`, `account_email`, `account_email_verified_at`, `account_password_hash`, `created_at`, `account_verification_token_hash`, `account_verification_expires_at`, `account_reset_token_hash`, `account_reset_expires_at`) VALUES
+('09fbcb08-a50f-4855-9595-720e792c19c2', '73a8ade7-c6cb-4602-bcfb-460522190e87', 'testadmin 1', 'test@example.com', NULL, 'scrypt:32768:8:1$AT3JMeJLjUGQx0T5$e42af95551cef6365566c43d312f5b4f34f2dde9d60da4866f67136076c8050ad18160e4308f96d19f62023bfc854207cdabac7aa1ec3df49aa5084f1a840426', '2026-12-22 12:22:06', NULL, NULL, NULL, NULL),
+('3172123a-df6e-4dfb-bff6-91d5fb3b7042', '71b7729b-1bec-492e-a22a-157d85c3b500', 'Malte_jensen', 'rfmaltejensen@gmail.com', '2026-12-23 09:31:36', 'scrypt:32768:8:1$8fslL9EmWBJb5mNM$49693df142d6ebda8e1660a1fb104f821c3598f10a6408efa2891ca457d7d05541ee67c895bde2843d54d85b766a0de85143c37b4410d1e1965e9b004c632f4a', '2026-12-28 18:06:25', NULL, NULL, NULL, NULL),
+('35c3c740-27bd-41ee-bcb1-ab2d4d78b3df', '01647168-da87-442a-8131-278622efa8a3', 'testadmin 2', 'vvevest@gmail.com', '2026-12-21 19:31:59', 'scrypt:32768:8:1$IISyNZiRhAyNkp3J$52d7cd96f38cda643e4adcccf1ab2402ef3ae48c38609cf433a75b466db413566565eed8808365294e010bfd65bcd2295ac129779fac7cfcaa04bd3a0f0d2324', '2026-12-22 12:22:00', NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `day_names`
+-- Table structure for table `day_names`
 --
 
 CREATE TABLE `day_names` (
@@ -268,7 +271,7 @@ CREATE TABLE `day_names` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `day_names`
+-- Dumping data for table `day_names`
 --
 
 INSERT INTO `day_names` (`day_name_pk`, `day_name`) VALUES
@@ -283,7 +286,7 @@ INSERT INTO `day_names` (`day_name_pk`, `day_name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `day_name_trans`
+-- Table structure for table `day_name_trans`
 --
 
 CREATE TABLE `day_name_trans` (
@@ -293,7 +296,7 @@ CREATE TABLE `day_name_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `day_name_trans`
+-- Dumping data for table `day_name_trans`
 --
 
 INSERT INTO `day_name_trans` (`day_name_fk`, `lang_fk`, `day_name_text`) VALUES
@@ -343,7 +346,7 @@ INSERT INTO `day_name_trans` (`day_name_fk`, `lang_fk`, `day_name_text`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `langs`
+-- Table structure for table `langs`
 --
 
 CREATE TABLE `langs` (
@@ -353,7 +356,7 @@ CREATE TABLE `langs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `langs`
+-- Dumping data for table `langs`
 --
 
 INSERT INTO `langs` (`lang_pk`, `lang`, `lang_icon`) VALUES
@@ -367,7 +370,7 @@ INSERT INTO `langs` (`lang_pk`, `lang`, `lang_icon`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `opening_hours`
+-- Table structure for table `opening_hours`
 --
 
 CREATE TABLE `opening_hours` (
@@ -381,7 +384,7 @@ CREATE TABLE `opening_hours` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `opening_hours`
+-- Dumping data for table `opening_hours`
 --
 
 INSERT INTO `opening_hours` (`opening_hours_pk`, `service_fk`, `day_name_fk`, `open`, `start_time`, `end_time`, `updated_at`) VALUES
@@ -769,7 +772,7 @@ INSERT INTO `opening_hours` (`opening_hours_pk`, `service_fk`, `day_name_fk`, `o
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `opening_hours_notes`
+-- Table structure for table `opening_hours_notes`
 --
 
 CREATE TABLE `opening_hours_notes` (
@@ -778,7 +781,7 @@ CREATE TABLE `opening_hours_notes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `opening_hours_notes`
+-- Dumping data for table `opening_hours_notes`
 --
 
 INSERT INTO `opening_hours_notes` (`opening_hours_note_pk`, `service_fk`) VALUES
@@ -823,7 +826,7 @@ INSERT INTO `opening_hours_notes` (`opening_hours_note_pk`, `service_fk`) VALUES
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `opening_hours_notes_trans`
+-- Table structure for table `opening_hours_notes_trans`
 --
 
 CREATE TABLE `opening_hours_notes_trans` (
@@ -833,7 +836,7 @@ CREATE TABLE `opening_hours_notes_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `opening_hours_notes_trans`
+-- Dumping data for table `opening_hours_notes_trans`
 --
 
 INSERT INTO `opening_hours_notes_trans` (`opening_hours_note_fk`, `lang_fk`, `opening_hours_note`) VALUES
@@ -871,7 +874,7 @@ INSERT INTO `opening_hours_notes_trans` (`opening_hours_note_fk`, `lang_fk`, `op
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `organisations`
+-- Table structure for table `organisations`
 --
 
 CREATE TABLE `organisations` (
@@ -883,7 +886,7 @@ CREATE TABLE `organisations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `organisations`
+-- Dumping data for table `organisations`
 --
 
 INSERT INTO `organisations` (`organisation_pk`, `organisation_logo_path`, `organisation_phone`, `organisation_email`, `organisation_cvr`) VALUES
@@ -892,7 +895,7 @@ INSERT INTO `organisations` (`organisation_pk`, `organisation_logo_path`, `organ
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `posts`
+-- Table structure for table `posts`
 --
 
 CREATE TABLE `posts` (
@@ -905,7 +908,7 @@ CREATE TABLE `posts` (
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `post_trans`
+-- Table structure for table `post_trans`
 --
 
 CREATE TABLE `post_trans` (
@@ -918,7 +921,7 @@ CREATE TABLE `post_trans` (
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `services`
+-- Table structure for table `services`
 --
 
 CREATE TABLE `services` (
@@ -930,7 +933,7 @@ CREATE TABLE `services` (
   `service_zip` char(4) NOT NULL,
   `service_city` varchar(25) NOT NULL,
   `service_phone` varchar(15) NOT NULL,
-  `service_email` varchar(25) NOT NULL,
+  `service_email` varchar(50) NOT NULL,
   `service_website` varchar(255) NOT NULL,
   `service_cvr` char(8) NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
@@ -943,7 +946,7 @@ CREATE TABLE `services` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `services`
+-- Dumping data for table `services`
 --
 
 INSERT INTO `services` (`service_pk`, `organisation_fk`, `service_name`, `service_street`, `service_street_number`, `service_zip`, `service_city`, `service_phone`, `service_email`, `service_website`, `service_cvr`, `created_at`, `updated_at`, `deleted_at`, `service_logo`, `service_coords_lon`, `service_coords_lat`, `service_slug`) VALUES
@@ -968,7 +971,7 @@ INSERT INTO `services` (`service_pk`, `organisation_fk`, `service_name`, `servic
 ('685a5808-156d-4665-a934-3f68b96cdc55', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Lærkehøj (§110)', 'Lindevangs Alle', '9', '2000', 'Frederiksberg', '38323200', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5175499, 55.6806142, 'lærkehøj-(§110)'),
 ('6dcb1957-33da-493b-b5de-01f494a16e1c', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Gaderummet', 'Stengade', '50', '2200', 'København N', '24879126', 'kallebm@mail.dk', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5542276, 55.6873003, 'gaderummet'),
 ('6f75f60c-b9dc-4324-85c4-0848e2f24bac', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Sundhedsrummet', 'Halmtorvet', '9D', '1700', 'København V', '88770860', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5620883, 55.6702637, 'sundhedsrummet'),
-('71b7729b-1bec-492e-a22a-157d85c3b500', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Mariatjenesten', 'Istedgade', '20', '1650', 'København V', '51834710', 'sk@kirkenskorshaer.dk', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5603669, 55.6715993, 'mariatjenesten'),
+('71b7729b-1bec-492e-a22a-157d85c3b500', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Mariatjenesten', 'Istedgade', '20', '1650', 'København V', '51834710', 'sk@kirkenskorshaer.dk', 'test', '00000000', '2026-12-28 17:50:16', '2026-12-28 17:50:16', '0000-00-00 00:00:00', '', 12.5603669, 55.6715993, 'mariatjenesten'),
 ('73a8ade7-c6cb-4602-bcfb-460522190e87', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Sundholm Nurse Clinic', 'Sundholmsvej', '16', '2300', 'København S', '26126603', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5965555, 55.6603562, 'sundholm-nurse-clinic'),
 ('78015679-60f0-4932-b214-d9f68efaf78b', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Café den Varme Stue', 'Rigensgade', '21', '1316', 'København K', '28294462', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5839764, 55.6891248, 'café-den-varme-stue'),
 ('86ad8d0f-0f57-4b42-9985-0e56b3bc2111', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Reden International Counselling centre', 'Colbjørnsensgade', '12', '1652', 'København V', '21597130', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5618431, 55.6723447, 'reden-international-counselling-centre'),
@@ -1001,7 +1004,7 @@ INSERT INTO `services` (`service_pk`, `organisation_fk`, `service_name`, `servic
 ('ef54c5a9-5c87-4d9e-bed5-7f33c1d227d1', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Stengade Nightcafe\nKirkens Korshær', 'Stengade', '40', '2200', 'København N', '23268691', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5554662, 55.6877044, 'stengade-nightcafe\nkirkens-korshær');
 
 --
--- Triggers/udløsere `services`
+-- Triggers `services`
 --
 DELIMITER $$
 CREATE TRIGGER `services_clear_coords_on_address_change` BEFORE UPDATE ON `services` FOR EACH ROW BEGIN
@@ -1029,7 +1032,7 @@ DELIMITER ;
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `service_descriptions`
+-- Table structure for table `service_descriptions`
 --
 
 CREATE TABLE `service_descriptions` (
@@ -1038,7 +1041,7 @@ CREATE TABLE `service_descriptions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `service_descriptions`
+-- Dumping data for table `service_descriptions`
 --
 
 INSERT INTO `service_descriptions` (`service_description_pk`, `service_fk`) VALUES
@@ -1098,7 +1101,7 @@ INSERT INTO `service_descriptions` (`service_description_pk`, `service_fk`) VALU
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `service_description_trans`
+-- Table structure for table `service_description_trans`
 --
 
 CREATE TABLE `service_description_trans` (
@@ -1108,7 +1111,7 @@ CREATE TABLE `service_description_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `service_description_trans`
+-- Dumping data for table `service_description_trans`
 --
 
 INSERT INTO `service_description_trans` (`service_description_fk`, `lang_fk`, `service_description`) VALUES
@@ -1414,7 +1417,7 @@ INSERT INTO `service_description_trans` (`service_description_fk`, `lang_fk`, `s
 ('eec8fb55-d134-4b04-a609-cf28de827963', 6, 'test'),
 ('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 1, 'test'),
 ('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 2, 'test'),
-('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 3, 'test'),
+('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 3, 'Mariatjenestens description'),
 ('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 4, 'test'),
 ('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 5, 'test'),
 ('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 6, 'test'),
@@ -1428,7 +1431,7 @@ INSERT INTO `service_description_trans` (`service_description_fk`, `lang_fk`, `s
 -- --------------------------------------------------------
 
 --
--- Struktur-dump for tabellen `signup_tokens`
+-- Table structure for table `signup_tokens`
 --
 
 CREATE TABLE `signup_tokens` (
@@ -1441,68 +1444,69 @@ CREATE TABLE `signup_tokens` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Data dump for tabellen `signup_tokens`
+-- Dumping data for table `signup_tokens`
 --
 
 INSERT INTO `signup_tokens` (`signup_token_pk`, `service_fk`, `token_hash`, `created_at`, `expires_at`, `used_at`) VALUES
 ('20bec501-82ca-4148-a5aa-52f9ba0ed47f', '01647168-da87-442a-8131-278622efa8a3', 'd58b0e5eb3003277e93b005df24ad6c6a9d2be040cf83b303ec374eb32bbefda', '2026-12-21 19:27:41', '2026-12-28 19:27:41', '2026-12-21 19:30:13'),
+('6fd971be-649a-4db2-92f4-fd67e2e669f7', '71b7729b-1bec-492e-a22a-157d85c3b500', 'eefd08179964f2800c9adaa1124203c7586c1b204d2a7ca0b09ccd18f6956f8e', '2026-12-22 14:08:30', '2026-12-29 14:08:30', '2026-12-22 14:17:39'),
+('79e562bf-478a-49b5-9477-cc64b73a8bf9', '71b7729b-1bec-492e-a22a-157d85c3b500', '38c670db50b95f3d810c3409c5bea4e311146d3889c299a3ee09c83171b12993', '2026-12-23 08:40:21', '2026-12-30 08:40:21', '2026-12-23 08:41:54'),
 ('c174e273-0af8-4b44-99d0-6b39f85a7ad0', '73a8ade7-c6cb-4602-bcfb-460522190e87', 'b004db61283673c525c1d3d6596611aca38cfb742d4f0b987c71effbc19f1ddb', '2026-12-21 15:34:43', '2026-12-28 15:34:43', '2026-12-21 18:38:58');
 
 --
--- Begrænsninger for dumpede tabeller
+-- Indexes for dumped tables
 --
 
 --
--- Indeks for tabel `accommodations`
+-- Indexes for table `accommodations`
 --
 ALTER TABLE `accommodations`
   ADD PRIMARY KEY (`accommodation_fk`,`service_fk`),
   ADD KEY `fk_accommodation_service` (`service_fk`);
 
 --
--- Indeks for tabel `accommodation_trans`
+-- Indexes for table `accommodation_trans`
 --
 ALTER TABLE `accommodation_trans`
   ADD PRIMARY KEY (`accommodation_fk`,`lang_fk`),
   ADD KEY `fk_accommodation_trans_lang` (`lang_fk`);
 
 --
--- Indeks for tabel `accommodation_types`
+-- Indexes for table `accommodation_types`
 --
 ALTER TABLE `accommodation_types`
   ADD PRIMARY KEY (`accommodation_pk`);
 
 --
--- Indeks for tabel `accounts`
+-- Indexes for table `accounts`
 --
 ALTER TABLE `accounts`
   ADD PRIMARY KEY (`account_pk`,`service_fk`),
   ADD UNIQUE KEY `unique_service_account` (`service_fk`),
   ADD UNIQUE KEY `unique_account_username` (`account_username`),
-  ADD UNIQUE KEY `unique_account_email` (`account_email`),
   ADD KEY `fk_account_service` (`service_fk`);
 
 --
--- Indeks for tabel `day_names`
+-- Indexes for table `day_names`
 --
 ALTER TABLE `day_names`
   ADD PRIMARY KEY (`day_name_pk`);
 
 --
--- Indeks for tabel `day_name_trans`
+-- Indexes for table `day_name_trans`
 --
 ALTER TABLE `day_name_trans`
   ADD PRIMARY KEY (`day_name_fk`,`lang_fk`),
   ADD KEY `fk_name_trans_lang` (`lang_fk`);
 
 --
--- Indeks for tabel `langs`
+-- Indexes for table `langs`
 --
 ALTER TABLE `langs`
   ADD PRIMARY KEY (`lang_pk`);
 
 --
--- Indeks for tabel `opening_hours`
+-- Indexes for table `opening_hours`
 --
 ALTER TABLE `opening_hours`
   ADD PRIMARY KEY (`opening_hours_pk`),
@@ -1510,62 +1514,62 @@ ALTER TABLE `opening_hours`
   ADD KEY `fk_opening_hours_service` (`service_fk`);
 
 --
--- Indeks for tabel `opening_hours_notes`
+-- Indexes for table `opening_hours_notes`
 --
 ALTER TABLE `opening_hours_notes`
   ADD PRIMARY KEY (`opening_hours_note_pk`),
   ADD UNIQUE KEY `service_fk` (`service_fk`);
 
 --
--- Indeks for tabel `opening_hours_notes_trans`
+-- Indexes for table `opening_hours_notes_trans`
 --
 ALTER TABLE `opening_hours_notes_trans`
   ADD PRIMARY KEY (`opening_hours_note_fk`,`lang_fk`),
   ADD KEY `lang_fk` (`lang_fk`);
 
 --
--- Indeks for tabel `organisations`
+-- Indexes for table `organisations`
 --
 ALTER TABLE `organisations`
   ADD PRIMARY KEY (`organisation_pk`);
 
 --
--- Indeks for tabel `posts`
+-- Indexes for table `posts`
 --
 ALTER TABLE `posts`
   ADD PRIMARY KEY (`post_pk`),
   ADD KEY `fk_post_service` (`service_fk`);
 
 --
--- Indeks for tabel `post_trans`
+-- Indexes for table `post_trans`
 --
 ALTER TABLE `post_trans`
   ADD PRIMARY KEY (`post_fk`,`lang_fk`),
   ADD KEY `fk_post_trans_lang` (`lang_fk`);
 
 --
--- Indeks for tabel `services`
+-- Indexes for table `services`
 --
 ALTER TABLE `services`
   ADD PRIMARY KEY (`service_pk`),
   ADD KEY `fk_services_organisation` (`organisation_fk`);
 
 --
--- Indeks for tabel `service_descriptions`
+-- Indexes for table `service_descriptions`
 --
 ALTER TABLE `service_descriptions`
   ADD PRIMARY KEY (`service_description_pk`,`service_fk`),
   ADD KEY `fk_service_description_service` (`service_fk`);
 
 --
--- Indeks for tabel `service_description_trans`
+-- Indexes for table `service_description_trans`
 --
 ALTER TABLE `service_description_trans`
   ADD PRIMARY KEY (`service_description_fk`,`lang_fk`),
   ADD KEY `fk_description_trans_lang` (`lang_fk`);
 
 --
--- Indeks for tabel `signup_tokens`
+-- Indexes for table `signup_tokens`
 --
 ALTER TABLE `signup_tokens`
   ADD PRIMARY KEY (`signup_token_pk`),
@@ -1573,90 +1577,90 @@ ALTER TABLE `signup_tokens`
   ADD KEY `service_fk` (`service_fk`);
 
 --
--- Begrænsninger for dumpede tabeller
+-- Constraints for dumped tables
 --
 
 --
--- Begrænsninger for tabel `accommodations`
+-- Constraints for table `accommodations`
 --
 ALTER TABLE `accommodations`
   ADD CONSTRAINT `fk_accommodation_accommondation_type` FOREIGN KEY (`accommodation_fk`) REFERENCES `accommodation_types` (`accommodation_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_accommodation_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `accommodation_trans`
+-- Constraints for table `accommodation_trans`
 --
 ALTER TABLE `accommodation_trans`
   ADD CONSTRAINT `fk_accommodation_trans_accommodation_type` FOREIGN KEY (`accommodation_fk`) REFERENCES `accommodation_types` (`accommodation_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_accommodation_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `accounts`
+-- Constraints for table `accounts`
 --
 ALTER TABLE `accounts`
   ADD CONSTRAINT `fk_account_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `day_name_trans`
+-- Constraints for table `day_name_trans`
 --
 ALTER TABLE `day_name_trans`
   ADD CONSTRAINT `fk_name_trans_day_name` FOREIGN KEY (`day_name_fk`) REFERENCES `day_names` (`day_name_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_name_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `opening_hours`
+-- Constraints for table `opening_hours`
 --
 ALTER TABLE `opening_hours`
   ADD CONSTRAINT `fk_opening_hours_day` FOREIGN KEY (`day_name_fk`) REFERENCES `day_names` (`day_name_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_opening_hours_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `opening_hours_notes`
+-- Constraints for table `opening_hours_notes`
 --
 ALTER TABLE `opening_hours_notes`
   ADD CONSTRAINT `opening_hours_notes_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `opening_hours_notes_trans`
+-- Constraints for table `opening_hours_notes_trans`
 --
 ALTER TABLE `opening_hours_notes_trans`
   ADD CONSTRAINT `opening_hours_notes_trans_ibfk_1` FOREIGN KEY (`opening_hours_note_fk`) REFERENCES `opening_hours_notes` (`opening_hours_note_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `opening_hours_notes_trans_ibfk_2` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `posts`
+-- Constraints for table `posts`
 --
 ALTER TABLE `posts`
   ADD CONSTRAINT `fk_post_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `post_trans`
+-- Constraints for table `post_trans`
 --
 ALTER TABLE `post_trans`
   ADD CONSTRAINT `fk_post_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_post_trans_post` FOREIGN KEY (`post_fk`) REFERENCES `posts` (`post_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `services`
+-- Constraints for table `services`
 --
 ALTER TABLE `services`
   ADD CONSTRAINT `fk_services_organisation` FOREIGN KEY (`organisation_fk`) REFERENCES `organisations` (`organisation_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `service_descriptions`
+-- Constraints for table `service_descriptions`
 --
 ALTER TABLE `service_descriptions`
   ADD CONSTRAINT `fk_service_description_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `service_description_trans`
+-- Constraints for table `service_description_trans`
 --
 ALTER TABLE `service_description_trans`
   ADD CONSTRAINT `fk_description_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_description_trans_service` FOREIGN KEY (`service_description_fk`) REFERENCES `service_descriptions` (`service_description_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Begrænsninger for tabel `signup_tokens`
+-- Constraints for table `signup_tokens`
 --
 ALTER TABLE `signup_tokens`
   ADD CONSTRAINT `signup_tokens_ibfk_1` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;

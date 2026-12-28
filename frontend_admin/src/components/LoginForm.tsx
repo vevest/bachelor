@@ -1,53 +1,103 @@
-import { Button, Card, Grid, Input } from "webcoreui/react";
-import type { SubmitEvent } from "react";
-export default function LoginForm() {
-  async function submitFunction(e: SubmitEvent<HTMLFormElement>) {
-    e.preventDefault();
-    //DONE: tilføj post funktion
-    const formdata = new FormData(e.target);
-    const data = Object.fromEntries(formdata);
-    console.log(data);
-    const req = fetch(import.meta.env.PUBLIC_BACKEND_BASE_URL + "/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify(data),
-    })
-      .then((res) => res)
-      .then((d) => {
-        console.log(d);
-        if (d.status == 201) {
-          e.target.reset();
-          Astro.redirect("/dashboard");
-        }
-      });
+import { Field, ValidatedForm } from "./ValidatedForm";
+import { Button, Card, Grid } from "webcoreui/react";
+import { useEffect, useState, type SubmitEvent } from "react";
+import { checkLogin } from "../utils/checkLogin.utils";
 
-    console.log(req);
+export default function LoginForm() {
+  const [checking, setChecking] = useState(true);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function checkSession() {
+      try {
+        if (await checkLogin({ signal: controller.signal })) {
+          window.location.replace("/");
+          return;
+        }
+      } catch {
+        if (controller.signal.aborted) return;
+        setError("Could not check your session. You can still try logging in.");
+      }
+      setChecking(false);
+    }
+
+    checkSession();
+    return () => controller.abort();
+  }, []);
+
+  async function onSubmit(e: SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (pending) return;
+
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    setPending(true);
+    setError("");
+
+    try {
+      const response = await fetch(
+        import.meta.env.PUBLIC_BACKEND_BASE_URL + "/login",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(data),
+        },
+      );
+
+      if (response.ok) {
+        window.location.replace("/");
+        return;
+      }
+
+      if (response.status === 403) {
+        setError("Please verify your email before logging in.");
+      } else if (response.status === 400) {
+        setError("Check your username or email and password.");
+      } else {
+        setError("Could not log in. Please try again.");
+      }
+    } catch {
+      setError("Could not reach the server. Please try again.");
+    }
+    setPending(false);
   }
-  
+
+  if (checking) return <p role="status">Checking your session...</p>;
+
   return (
     <Card>
       <h1>Login</h1>
       <Grid>
-        <form onSubmit={submitFunction}>
+        <ValidatedForm onSubmit={onSubmit}>
           <Grid>
-            <Input
+            <Field
               type="text"
-              placeholder=""
-              label="Email"
+              label="Username or email"
               name="account_login"
+              maxLength={255}
+              autoComplete="username"
+              required
             />
-            <Input
-              type="text"
-              placeholder=""
+            <Field
+              type="password"
               label="Password"
               name="account_password"
+              minLength={8}
+              maxLength={50}
+              autoComplete="current-password"
+              required
             />
-            <Button>login</Button>
+            {error && <p role="alert">{error}</p>}
+            <Button type="submit" disabled={pending}>
+              {pending ? "Logging in..." : "Log in"}
+            </Button>
           </Grid>
-        </form>
+        </ValidatedForm>
         <Button theme="flat" href="/forgot-password">
-          forgot Password
+          Forgot password?
         </Button>
       </Grid>
     </Card>

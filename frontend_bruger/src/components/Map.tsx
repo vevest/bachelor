@@ -135,11 +135,11 @@ function MapMarker({ service, isSelected, onSelect, ...props }: Props) {
   );
 }
 
-interface Props extends PopupOptions {
+interface PopupProps extends PopupOptions {
   service: service;
 }
 
-function MapPopup({ service }: Props) {
+function MapPopup({ service }: PopupProps) {
   return (
     <Popup>
       <Card>

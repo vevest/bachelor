@@ -1,42 +1,42 @@
 ---
-import { Button } from "webcoreui/astro";
 import Layout from "../layouts/Layout.astro";
-import { Card } from "webcoreui/astro";
-
-/* return Astro.redirect("/login"); */
+import { Button, Card } from "webcoreui/astro";
 ---
 
 <Layout>
   <Card>
-    <Button href="/login">go back to login</Button>
+    <p id="verification" role="status">Verifying your email...</p>
+    <Button href="/login">Back to login</Button>
   </Card>
 </Layout>
 
 <script>
+  import { validToken } from "../utils/validations";
+
   async function verifyEmail() {
-    const url = new URL(window.location.href);
-    const token = url.searchParams.get("token");
-    if (!token) {
-      alert("an error has occured. Token could not be verified");
+    const status = document.getElementById("verification")!;
+    const token = new URLSearchParams(window.location.search).get("token");
+    if (!validToken(token)) {
+      status.textContent = "This verification link is incomplete or invalid.";
+      return;
     }
-    const body = { token: token };
-    const req = await fetch(
-      import.meta.env.PUBLIC_BACKEND_BASE_URL + "/verify-email",
-      {
+    try {
+      const response = await fetch(import.meta.env.PUBLIC_BACKEND_BASE_URL + "/verify-email", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify(body),
-      },
-    );
-    const res = await req.json();
-    if (req.status == 200) {
-      Astro.redirect("/login?emailVerified=1");
+        body: JSON.stringify({ token }),
+      });
+      if (response.ok) {
+        window.location.replace("/login?emailVerified=1");
+        return;
+      }
+      status.textContent = response.status === 400
+        ? "This verification link is invalid or has expired."
+        : "Verification failed. Please try again.";
+    } catch {
+      status.textContent = "Could not reach the server. Please try again.";
     }
-    if (req.status == 400) {
-      alert(JSON.stringify(res));
-    }
-    console.log(res);
   }
+
   verifyEmail();
 </script>
