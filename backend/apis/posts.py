@@ -76,7 +76,6 @@ def get_posts(service_slug):
 ###################### Create post #########################
 @app.post("/posts/<service_slug>")
 def create_post(service_slug):
-    # ! lige nu tjekker account bare at man har en account variable i sin session. der er ikke noget authentication endnu
     try:
         # Check if account is logged in
         account = session.get("account")
@@ -114,8 +113,19 @@ def create_post(service_slug):
         if not service:
             raise Exception("Service not found", 404)
 
-        # Check if account has access to service
-        if account["service_fk"] != service["service_pk"]:
+        # Check if account still exists and has access to service
+        q = """
+            SELECT service_fk
+            FROM accounts
+            WHERE account_pk = %s
+        """
+        cursor.execute(q, (account["account_pk"],))
+        db_account = cursor.fetchone()
+
+        if not db_account:
+            raise Exception("Unauthorized", 401)
+
+        if db_account["service_fk"] != service["service_pk"]:
             raise Exception("Forbidden", 403)
 
         # Set language to English
@@ -215,8 +225,19 @@ def edit_post(post_pk):
         if not post:
             raise Exception("Post not found", 404)
 
-        # Check if account has access to post's service
-        if account["service_fk"] != post["service_fk"]:
+        # Check if account still exists and has access to post's service
+        q = """
+            SELECT service_fk
+            FROM accounts
+            WHERE account_pk = %s
+        """
+        cursor.execute(q, (account["account_pk"],))
+        db_account = cursor.fetchone()
+
+        if not db_account:
+            raise Exception("Unauthorized", 401)
+
+        if db_account["service_fk"] != post["service_fk"]:
             raise Exception("Forbidden", 403)
 
         # Set language to English
@@ -305,8 +326,19 @@ def delete_post(post_pk):
         if not post:
             raise Exception("Post not found", 404)
 
-        # Check if account has access to post's service
-        if account["service_fk"] != post["service_fk"]:
+        # Check if account still exists and has access to post's service
+        q = """
+            SELECT service_fk
+            FROM accounts
+            WHERE account_pk = %s
+        """
+        cursor.execute(q, (account["account_pk"],))
+        db_account = cursor.fetchone()
+
+        if not db_account:
+            raise Exception("Unauthorized", 401)
+
+        if db_account["service_fk"] != post["service_fk"]:
             raise Exception("Forbidden", 403)
 
         # Delete post
