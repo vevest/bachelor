@@ -1,3 +1,4 @@
+
 services:
   web:
     build:
@@ -34,5 +35,28 @@ services:
       MYSQL_ROOT_PASSWORD: password
     ports:
       - 8080:80
+
+  frontend_bruger:
+    image: node:24-alpine
+    container_name: webapp_frontend_bruger
+    working_dir: /app
+    volumes:
+      - ../frontend_bruger:/app
+      - /app/node_modules
+    ports:
+      - "4321:4321"
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0 --port 4321"
+
+  frontend_admin:
+    image: node:24-alpine
+    container_name: webapp_frontend_admin
+    working_dir: /app
+    volumes:
+      - ../frontend_admin:/app
+      - /app/node_modules
+    ports:
+      - "4322:4321"
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0 --port 4321"
+
 volumes:
   mariadb_data:
