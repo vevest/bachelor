@@ -78,11 +78,6 @@ export default function FeedWrapper({ services }: { services: service[] }) {
   onChange: (e: any) => void;
 }) {
   return (
-    <Collapsible
-      on={<Button>Show filters</Button>}
-      off={<Button>Close</Button>}
-      maxHeight="1000px"
-    >
       <form onChange={onChange}>
         <Grid>
           {accommodations.map((accommodation) => {
@@ -97,7 +92,7 @@ export default function FeedWrapper({ services }: { services: service[] }) {
           })}
         </Grid>
       </form>
-    </Collapsible>
+   
   );
 }
 
