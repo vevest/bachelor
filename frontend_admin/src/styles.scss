@@ -39,15 +39,7 @@ h6 {
     display: grid;
     gap: 0.75rem;
     padding-block: 1rem;
-    border-top: 1px solid #ddd;
-  }
-
-  .hours-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    border-top: 1px solid var(--w-color-primary-50);
   }
 
   .hours-times {
@@ -68,11 +60,137 @@ h6 {
     font-size: 1rem;
   }
 
-  @container (min-width: 34rem) {
+  @container (min-width: 30rem) {
     .hours-day {
-      grid-template-columns: 13rem minmax(0, 1fr);
+      grid-template-columns: 11rem minmax(0, 1fr);
       align-items: center;
-      gap: 1.5rem;
+      gap: 1rem;
+    }
+  }
+}
+
+.admin-dashboard, .admin-feed, .admin-posts {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  overflow-wrap: anywhere;
+
+  h1, h2, h3, p {
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 4vw, 2.25rem);
+  }
+
+  h2 {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .admin-service {
+    width: 100%;
+    max-width: 28rem;
+    min-width: 0;
+    justify-self: center;
+
+    p {
+      white-space: pre-line;
+    }
+  }
+
+  .admin-service-content {
+    height: 100%;
+  }
+
+  .service-preview {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .service-toggle {
+    margin-top: auto;
+  }
+}
+
+.admin-dashboard {
+  h1 {
+    margin-bottom: 1.25rem;
+  }
+
+  .dashboard-columns {
+    align-items: start;
+  }
+
+  .contact-fields > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-options label {
+    padding: 0.625rem;
+    border: 1px solid var(--w-color-primary-50);
+    border-radius: 0.5rem;
+
+    &:has(input:checked) {
+      border-color: var(--w-color-info);
+      background: var(--w-color-primary-60);
+    }
+  }
+
+  @media (max-width: 25rem) {
+    .dashboard-options {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.admin-posts {
+  max-width: 76rem;
+
+  header {
+    margin-bottom: 1.25rem;
+
+    p {
+      color: var(--w-color-primary-20);
+    }
+  }
+
+  .posts-columns {
+    align-items: start;
+  }
+
+  .posts-columns > * {
+    min-width: 0;
+  }
+
+  .post-content {
+    white-space: pre-wrap;
+  }
+
+  .post-delete {
+    color: var(--w-color-alert);
+  }
+
+  .post-dialog {
+    width: min(34rem, 94vw);
+    max-height: 90dvh;
+    margin: auto;
+    border: 0;
+    border-radius: 0.75rem;
+    padding: 0;
+
+    &::backdrop {
+      background: var(--w-color-overlay, rgb(0 0 0 / 55%));
+    }
+  }
+
+  @media (min-width: 1024px) and (min-height: 720px) {
+    .post-composer {
+      position: sticky;
+      top: 1.5rem;
     }
   }
 }

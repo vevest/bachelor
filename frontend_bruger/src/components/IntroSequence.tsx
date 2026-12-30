@@ -1,112 +1,119 @@
-import { useEffect, useState } from "react";
-import { Button, Card, Icon } from "webcoreui/react";
+import { useEffect, useRef, useState } from "react";
+import { Button, Card, Flex, Grid, Icon, Progress } from "webcoreui/react";
 import LanguageSelect from "./LanguageSelect";
-import CheckboxCard from "./CheckboxCard";
-import { setSetting, getSetting } from "../utils/localDB";
-import { accommodations } from "../types/accommodation.type";
+import PreferenceGrid from "./PreferenceGrid";
+import { getSetting, setSetting } from "../utils/localDB";
+import type { localSettings } from "../types/localSettings.type";
+
+type Preferences = Pick<localSettings, "language" | "accommodations">;
 
 export default function IntroSequence() {
-  const [stepcount, setStepcount] = useState(0);
-  const [language, setLanguage] = useState("en");
-  const [ready, setReady] = useState(false);
+  const [step, setStep] = useState(1);
+  const [preferences, setPreferences] = useState<Preferences | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    async function initializeSettings() {
-      if ((await getSetting("introCompleted")) === true) {
-        window.location.href = "/feed";
+    async function loadPreferences() {
+      if (await getSetting("introCompleted")) {
+        window.location.replace("/feed");
         return;
       }
 
-      const savedLanguage = await getSetting("language");
-      if (savedLanguage === undefined) {
-        await setSetting("language", "en");
-      } else {
-        setLanguage(savedLanguage);
-      }
-
-      if ((await getSetting("accommodations")) === undefined) {
-        await setSetting("accommodations", []);
-      }
-
-      setReady(true);
+      const [language, accommodations] = await Promise.all([
+        getSetting("language"),
+        getSetting("accommodations"),
+      ]);
+      setPreferences({ language: language ?? "en", accommodations: accommodations ?? [] });
     }
-    void initializeSettings().catch(console.error);
+
+    loadPreferences().catch(() => setError("Could not load preferences. Please reload the page."));
   }, []);
 
-  async function nextStep() {
-    if (stepcount === 1) {
-      await setSetting("introCompleted", true);
-      window.location.href = "/feed";
-    } else {
-      setStepcount(stepcount + 1);
+  useEffect(() => {
+    heading.current?.focus();
+  }, [step]);
+
+  async function save<K extends keyof Preferences>(key: K, value: localSettings[K]) {
+    if (!preferences || saving) return;
+    setSaving(true);
+    setError("");
+    try {
+      await setSetting(key, value);
+      setPreferences({ ...preferences, [key]: value });
+    } catch {
+      setError("Could not save your choice. Please try again.");
+    } finally {
+      setSaving(false);
     }
   }
 
-  if (!ready) {
-    return <p>Loading...</p>;
+  async function nextStep() {
+    if (!preferences || saving) return;
+    setSaving(true);
+    setError("");
+    try {
+      if (step === 1) {
+        await setSetting("language", preferences.language);
+        setStep(2);
+      } else {
+        await setSetting("accommodations", preferences.accommodations);
+        await setSetting("introCompleted", true);
+        window.location.replace("/feed");
+      }
+    } catch {
+      setError("Could not save your preferences. Please try again.");
+    } finally {
+      setSaving(false);
+    }
   }
 
+  if (!preferences) {
+    return error ? <p role="alert">{error}</p> : <p role="status">Loading preferences…</p>;
+  }
+
+  const first = step === 1;
+  const count = preferences.accommodations.length;
+
   return (
-    <>
-      <section>
-        {stepcount === 0 ? (
-          <>
-            <Card secondary={true}>
-              <h3>Welcome</h3>
-              <p>Please choose your preferred language below</p>
-            </Card>
-
-            <LanguageSelect
-              value={language}
-              onChange={(key, value) => {
-                setLanguage(value);
-                return setSetting(key, value);
-              }}
-            />
-          </>
+    <Card className={first ? "intro-language" : undefined}>
+      <Grid gap="default">
+        <Grid gap="xs">
+          <small>Step {step} of 2</small>
+          <Progress value={step * 50} color="var(--w-color-info)" />
+        </Grid>
+        <Grid gap="sm">
+          <h1 ref={heading} tabIndex={-1}>{first ? "Welcome" : "What do you need?"}</h1>
+          <p>
+            {first
+              ? "Choose your preferred language. You can change it later in Settings."
+              : "Select anything you need, or leave all options unselected to see every service."}
+          </p>
+        </Grid>
+        {first ? (
+          <LanguageSelect value={preferences.language} onChange={save} disabled={saving} />
         ) : (
-          false
+          <PreferenceGrid
+            selected={preferences.accommodations}
+            disabled={saving}
+            onChange={(ids) => save("accommodations", ids)}
+          />
         )}
-
-        {stepcount === 1 ? (
-          <>
-            <Card secondary={true}>
-              <h3>Accommodations</h3>
-              <p>Please choose the accommodations you are in need of</p>
-            </Card>
-            <Card>
-              <form
-                onChange={(e) => {
-                  const data = Object.fromEntries(
-                    new FormData(e.currentTarget),
-                  );
-                  console.log(Object.keys(data));
-                  setSetting("accommodations", Object.keys(data));
-                }}
-              >
-                {accommodations.map((accommodation) => (
-                  <CheckboxCard
-                    key={accommodation.id}
-                    label={accommodation.label}
-                    value={accommodation.id}
-                    checked={false}
-                  />
-                ))}
-              </form>
-            </Card>
-          </>
-        ) : (
-          false
-        )}
-      </section>
-
-      <Button
-        onClick={() => void nextStep().catch(console.error)}
-        theme="outline"
-      >
-        Next
-        <Icon type="chevron-right" />
-      </Button>
-    </>
+        {error && <p role="alert">{error}</p>}
+        <Flex wrap="wrap" gap="sm" alignment={{ horizontal: first ? "end" : "between" }}>
+          {!first && (
+            <Button theme="flat" disabled={saving} onClick={() => setStep(1)}>
+              <Icon type="chevron-left" size={16} />
+              Back
+            </Button>
+          )}
+          <Button theme="info" disabled={saving} onClick={nextStep}>
+            {first ? "Continue" : count ? "Show services" : "Show all services"}
+            <Icon type="chevron-right" size={16} />
+          </Button>
+        </Flex>
+      </Grid>
+    </Card>
   );
 }

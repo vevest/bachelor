@@ -1,3 +1,4 @@
+import { Grid } from "webcoreui/react";
 import { useState } from "react";
 import type { service } from "../types/service.type";
 import PostDashboard from "./PostDashboard";
@@ -13,7 +14,7 @@ export default function Posts({
   const [posts, setPosts] = useState(initialPosts);
 
   return (
-    <>
+    <Grid column={{ md: 2 }} gap="default" className="posts-columns">
       <PostDashboard
         service={service}
         onPostCreated={(post) => setPosts((list) => [post, ...list])}
@@ -29,6 +30,6 @@ export default function Posts({
           )
         }
       />
-    </>
+    </Grid>
   );
 }

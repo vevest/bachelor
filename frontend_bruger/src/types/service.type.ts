@@ -22,6 +22,7 @@ export type service = {
   deleted_at: string | null;
   service_description: string;
   opening_hours: OpeningHours;
+  opening_hours_note?: string;
   service_news: {
     title: string;
     date: string;

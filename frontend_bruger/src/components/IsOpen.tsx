@@ -6,7 +6,10 @@ export default function IsOpen({
 }: {
   openingHours: OpeningHours;
 }) {
-  const open = isCurrentlyOpen(openingHours);
+  return <OpenStatus open={isCurrentlyOpen(openingHours)} />;
+}
+
+export function OpenStatus({ open }: { open: boolean }) {
 
   return (
     <Badge theme={open ? "success" : "alert"}>{open ? "Open" : "Closed"}</Badge>

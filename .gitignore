@@ -37,3 +37,6 @@ __pycache__/
 # QR codes for signup
 backend/qrcodes/*
 qrcodes/
+
+# internal notes
+DOCUMENTATION.md

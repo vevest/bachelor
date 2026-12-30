@@ -1,44 +1,36 @@
+import { Grid } from "webcoreui/react";
 import ServiceCard from "./ServiceCard";
 import type { service } from "../types/service.type";
 import { useEffect, useState } from "react";
 import { getSetting } from "../utils/localDB";
 
 export default function Feed({ services }: { services: service[] }) {
-  // Display services
-  const [isloading, setIsloading] = useState(true);
-  const [filteredServices, setFilteredServices] = useState<service[]>([]);
+  const [preferences, setPreferences] = useState<string[] | null>(null);
+
   useEffect(() => {
-    const filters = async () => {
-      const accommodationSettings = await getSetting("accommodations");
-      if (accommodationSettings?.length == 0) {
-        setFilteredServices(services);
-      } else {
-        setFilteredServices(
-          services.filter((service) => {
-            return service.service_accommodations
-              .map((acc) => acc.id)
-              .some((i) => new Set(accommodationSettings).has(i));
-          }),
-        );
-      }
-    };
-    if (filteredServices.length == 0) {
-      filters();
-    }
-    if (filteredServices.length != 0) {
-      setIsloading(false);
-      console.log(filteredServices);
-    }
-  }, [filteredServices]);
+    getSetting("accommodations")
+      .then((ids) => setPreferences(ids ?? []))
+      .catch(() => setPreferences([]));
+  }, []);
+
+  if (preferences === null) return <p role="status">Loading services…</p>;
+
+  const selected = new Set(preferences);
+  const filteredServices = selected.size === 0
+    ? services
+    : services.filter((item) =>
+        item.service_accommodations.some(({ id }) => selected.has(id)),
+      );
+
+  if (!filteredServices.length) {
+    return <p role="status">No services match your preferences.</p>;
+  }
 
   return (
-    <>
-      {isloading ? <p>...loading</p> : false}
-      {filteredServices
-        ? filteredServices.map((service) => {
-            return <ServiceCard key={service.service_pk} service={service} />;
-          })
-        : false}
-    </>
+    <Grid column={{ sm: 2, lg: 3 }} gap="default">
+      {filteredServices.map((item) => (
+        <ServiceCard key={item.service_pk} service={item} />
+      ))}
+    </Grid>
   );
 }

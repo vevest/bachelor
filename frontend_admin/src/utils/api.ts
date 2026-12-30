@@ -1,13 +1,16 @@
 /* import { getSetting } from "./localDB"; */
 import type { service } from "../types/service.type";
 import type { Post } from "../components/PostList";
+
+const backendUrl = import.meta.env.SSR
+  ? import.meta.env.BACKEND_BASE_URL
+  : import.meta.env.PUBLIC_BACKEND_BASE_URL;
 // ------------ Get all services ---------------------
 export async function getServices(lang?: string): Promise<service[]> {
   const language = "en";
   //(await getSetting("language")) ?? "en";
-  console.log(import.meta.env.PUBLIC_BACKEND_BASE_URL + "/services");
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/services?language=" + lang,
+    backendUrl + "/services?language=" + lang,
     {
       method: "GET",
       headers: { "Content-Type": "application/json" },
@@ -27,11 +30,9 @@ export async function getService({
   service_slug: string;
   lang: string;
 }): Promise<service> {
-  console.log(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/services/" + service_slug,
-  );
+
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL +
+    backendUrl +
       "/services/" +
       service_slug +
       "?language=" +
@@ -54,7 +55,7 @@ export async function getAccountService(
   if (!session) return "unauthorized";
 
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/account/service?language=en",
+    backendUrl+ "/account/service?language=en",
     {
       headers: { Cookie: `session=${encodeURIComponent(session)}` },
       signal: AbortSignal.timeout(5000),
@@ -73,7 +74,7 @@ export async function updateService(
   data: Record<string, unknown>,
 ): Promise<{ service_slug: string }> {
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/services/" + encodeURIComponent(service_slug),
+    backendUrl + "/services/" + encodeURIComponent(service_slug),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -91,7 +92,7 @@ export async function getPosts(
   service_slug: string,
 ): Promise<{ posts: Post[] }> {
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/posts/" + service_slug,
+    backendUrl + "/posts/" + service_slug,
     {
       method: "GET",
       headers: { "Content-Type": "application/json" },
@@ -109,7 +110,7 @@ export async function createPost(
   data: Pick<Post, "post_title" | "post_content">,
 ): Promise<{ post_pk: string }> {
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/posts/" + service_slug,
+    backendUrl + "/posts/" + service_slug,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -128,7 +129,7 @@ export async function updatePost(
   data: Pick<Post, "post_title" | "post_content">,
 ) {
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/posts/" + post_pk,
+    backendUrl + "/posts/" + post_pk,
     {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -143,7 +144,7 @@ export async function updatePost(
 // ------------ Delete post ---------------------
 export async function deletePost(post_pk: string) {
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/posts/" + post_pk,
+    backendUrl + "/posts/" + post_pk,
     {
       method: "DELETE",
       credentials: "include",

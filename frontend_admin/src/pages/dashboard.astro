@@ -11,9 +11,12 @@ if (service === "unauthorized") return Astro.redirect("/login");
 ---
 
 <Layout>
-  {service ? (
-    <Dashboard client:load service={service} />
-  ) : (
-    <p>No service is assigned to your account.</p>
-  )}
+  <main class="admin-dashboard">
+    <h1>Service dashboard</h1>
+    {service ? (
+      <Dashboard client:load service={service} />
+    ) : (
+      <p>No service is assigned to your account.</p>
+    )}
+  </main>
 </Layout>

@@ -1,71 +1,89 @@
 import { useEffect, useState } from "react";
-import { Card } from "webcoreui/react";
-import CheckboxCard from "./CheckboxCard";
+import { Badge, Button, Card, Flex, Grid } from "webcoreui/react";
 import LanguageSelect from "./LanguageSelect";
 import { getSetting, setSetting } from "../utils/localDB";
-import { accommodations } from "../types/accommodation.type";
+import PreferenceGrid from "./PreferenceGrid";
 import type { localSettings } from "../types/localSettings.type";
 
+type Preferences = Pick<localSettings, "language" | "accommodations">;
+
 export default function SettingsDashboard() {
-  const [settings, setSettings] = useState<localSettings | null>(null);
-  const [error, setError] = useState(false);
+  const [settings, setSettings] = useState<Preferences | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
     async function loadSettings() {
-      const [language, savedAccommodations] = await Promise.all([
+      const [language, saved] = await Promise.all([
         getSetting("language"),
         getSetting("accommodations"),
       ]);
-
-      setSettings({
-        language: language ?? "en",
-        accommodations: savedAccommodations ?? [],
-        introCompleted: true,
-      });
+      setSettings({ language: language ?? "en", accommodations: saved ?? [] });
     }
 
-    loadSettings().catch((error) => {
-      console.error(error);
-      setError(true);
-    });
+    loadSettings().catch(() => setLoadError(true));
   }, []);
 
-  if (error) return <p>Could not load settings. Please reload the page.</p>;
-  if (!settings) return <p>Loading settings…</p>;
+  async function save<K extends keyof Preferences>(key: K, value: localSettings[K]) {
+    if (!settings || saving) return;
+    setSaving(true);
+    setMessage("");
+    try {
+      await setSetting(key, value);
+      setSettings({ ...settings, [key]: value });
+      setMessage("Saved on this device.");
+    } catch {
+      setMessage("Could not save your changes. Please try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (loadError) return <p role="alert">Could not load settings. Please reload the page.</p>;
+  if (!settings) return <p role="status">Loading settings…</p>;
+
+  const selected = settings.accommodations;
 
   return (
-    <section>
-      <Card title="Language" secondary>
-        <LanguageSelect
-          value={settings.language}
-          onChange={(key, value) => {
-            setSetting(key, value).catch(console.error);
-          }}
-        />
-      </Card>
+    <main className="settings-page">
+      <Grid gap="default">
+        <Grid gap="xs">
+          <h1>Settings</h1>
+          <p role="status">
+            {saving ? "Saving…" : message || "Changes are saved automatically on this device."}
+          </p>
+        </Grid>
 
-      <Card title="What you need" secondary>
-        <form
-          onChange={(e) => {
-            const data = Object.fromEntries(new FormData(e.currentTarget));
-            setSetting("accommodations", Object.keys(data));
-          }}
-        >
-          {accommodations.map((accommodation) => {
-            console.log(settings.accommodations);
-            return (
-              <CheckboxCard
-                key={accommodation.id}
-                label={accommodation.label}
-                value={accommodation.id}
-                checked={
-                  settings.accommodations.includes(accommodation.id) ?? false
-                }
-              />
-            );
-          })}
-        </form>
-      </Card>
-    </section>
+        <Card>
+          <Grid gap="sm">
+            <h2>Language</h2>
+            <LanguageSelect value={settings.language} onChange={save} disabled={saving} />
+          </Grid>
+        </Card>
+
+        <Card>
+          <Grid gap="md">
+            <Flex wrap="wrap" gap="sm" alignment={{ horizontal: "between", vertical: "center" }}>
+              <h2>What you need</h2>
+              <Badge theme="secondary" rounded>{selected.length} selected</Badge>
+            </Flex>
+            <p>Choose what you need to filter your feed. Leave everything unselected to see all services.</p>
+            <PreferenceGrid
+              selected={selected}
+              disabled={saving}
+              onChange={(ids) => save("accommodations", ids)}
+            />
+            {selected.length > 0 && (
+              <Flex alignment={{ horizontal: "end" }}>
+                <Button theme="flat" disabled={saving} onClick={() => save("accommodations", [])}>
+                  Clear selection
+                </Button>
+              </Flex>
+            )}
+          </Grid>
+        </Card>
+      </Grid>
+    </main>
   );
 }

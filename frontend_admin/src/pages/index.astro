@@ -1,12 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import type { service } from "../types/service.type";
-
 import FeedWrapper from "../components/FeedWrapper";
 import { getServices } from "../utils/api";
-const serviceList: service[] = await getServices("en");
+
+const services = await getServices("en");
 ---
 
 <Layout>
-  <FeedWrapper services={serviceList} client:load />
+  <main class="admin-feed">
+    <FeedWrapper services={services} client:load />
+  </main>
 </Layout>

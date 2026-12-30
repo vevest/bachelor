@@ -1,109 +1,101 @@
-
-import ServiceCard from "./ServiceCard.sub";
-import type { service } from "../types/service.type";
-import { Checkbox, Collapsible, Button, Grid,Card,Icon, Input } from "webcoreui/react";
+import { useEffect, useRef, useState } from "react";
+import { Badge, Button, Card, Flex, Grid, Icon, Input } from "webcoreui/react";
 import { accommodations } from "../types/accommodation.type";
-import { useEffect, useState } from "react";
+import type { service } from "../types/service.type";
+import ServiceCard from "./ServiceCard.sub";
 
-const knownIds = new Set(accommodations.map((item) => item.id));
+function normalize(text: string) {
+  return text.toLowerCase().replace(/\s+/g, "");
+}
 
 export default function FeedWrapper({ services }: { services: service[] }) {
-  const [searchResult, setSearchResult] = useState(services);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [filters, setFilters] = useState(accommodations.map((item) => item.id));
+  const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<string[]>([]);
+  const [now, setNow] = useState<Date>();
+  const form = useRef<HTMLFormElement>(null);
 
-  const onSearch = (e: any) => {
-    setSearchTerm(e.target.value.trim().toLowerCase().replaceAll(" ", ""));
-  };
-  const onChange = (e: any) => {
-    const accommodations = Object.keys(
-      Object.fromEntries(new FormData(e.currentTarget)),
-    );
-    setFilters(accommodations.filter((id) => knownIds.has(id)));
-  };
   useEffect(() => {
-    const searchResponse = services.filter((service) => {
-      return service.service_name
-        .trim()
-        .toLowerCase()
-        .replaceAll(" ", "")
-        .includes(searchTerm);
-    });
-    const filterResponse = searchResponse.filter((service) => {
-      if (!filters.length) return true;
-      const serviceAccommodations = service.service_accommodations.map(
-        (accommodation) => {
-          return accommodation.id;
-        },
-      );
-      return (
-        filters.filter((filter) => {
-          return serviceAccommodations.includes(filter);
-        }).length > 0
-      );
-    });
+    setNow(new Date());
+    const timer = window.setInterval(() => setNow(new Date()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
-    setSearchResult(filterResponse);
-  }, [searchTerm, filters]);
+  const term = normalize(query);
+  const results = services.filter((item) =>
+    normalize(item.service_name).includes(term) &&
+    (!filters.length || item.service_accommodations.some(({ id }) => filters.includes(id))),
+  );
+
+  function toggleFilter(id: string) {
+    setFilters((current) => current.includes(id)
+      ? current.filter((value) => value !== id)
+      : [...current, id]);
+  }
+
   return (
-    <Grid>
+    <Grid gap="default">
+      <Flex wrap="wrap" alignment={{ horizontal: "between", vertical: "center" }}>
+        <h1>Services</h1>
+        <Badge theme="secondary" rounded aria-live="polite">
+          {results.length} of {services.length} services
+        </Badge>
+      </Flex>
       <Card>
-        <Grid>
-          <SearchBar onSearch={onSearch}></SearchBar>
-          <ServiceFilter onChange={onChange}></ServiceFilter>
-        </Grid>
+        <form
+          ref={form}
+          role="search"
+          onSubmit={(e) => e.preventDefault()}
+          onReset={() => {
+            setQuery("");
+            setFilters([]);
+          }}
+        >
+          <Grid gap="md">
+            <Input
+              type="search"
+              placeholder="Search by service name"
+              aria-label="Search services"
+              maxLength={100}
+              onChange={(e) => setQuery(e.currentTarget.value)}
+            >
+              <Icon type="search" />
+            </Input>
+            <Flex wrap="wrap" gap="xs" alignment={{ vertical: "center" }}>
+              {accommodations.map(({ id, label }) => (
+                <Button
+                  key={id}
+                  type="button"
+                  theme={filters.includes(id) ? "info" : "outline"}
+                  aria-pressed={filters.includes(id)}
+                  onClick={() => toggleFilter(id)}
+                >
+                  {label}
+                </Button>
+              ))}
+              {(query || filters.length > 0) && (
+                <Button type="reset" theme="flat">Clear all</Button>
+              )}
+            </Flex>
+          </Grid>
+        </form>
       </Card>
 
-      {searchResult.length > 0 ? (
-        searchResult.map((service) => {
-          return (
-            <ServiceCard
-              service={service}
-              key={service.service_pk}
-            ></ServiceCard>
-          );
-        })
+      {results.length ? (
+        <Grid column={{ sm: 2, lg: 3 }} gap="default">
+          {results.map((item) => (
+            <ServiceCard key={item.service_pk} service={item} now={now} />
+          ))}
+        </Grid>
       ) : (
         <Card>
-          <p>no results :(</p>
+          <Grid gap="sm">
+            <p role="status">{services.length ? "No services match your search or filters." : "No services available."}</p>
+            {!!services.length && (
+              <Button theme="outline" onClick={() => form.current?.reset()}>Show all services</Button>
+            )}
+          </Grid>
         </Card>
       )}
     </Grid>
-  );
-}
-
- function ServiceFilter({
-  onChange,
-}: {
-  onChange: (e: any) => void;
-}) {
-  return (
-      <form onChange={onChange}>
-        <Grid>
-          {accommodations.map((accommodation) => {
-            return (
-              <Checkbox
-                label={accommodation.label}
-                name={accommodation.id}
-                checked={true}
-                key={accommodation.id}
-              ></Checkbox>
-            );
-          })}
-        </Grid>
-      </form>
-   
-  );
-}
-
-function SearchBar({
-  onSearch,
-}: {
-  onSearch: (e: any) => void;
-}) {
-  return (
-    <Input aria-label="Search services" maxLength={100} onChange={onSearch}>
-      <Icon type="search"></Icon>
-    </Input>
   );
 }

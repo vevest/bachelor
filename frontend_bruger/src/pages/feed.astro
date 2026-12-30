@@ -1,20 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Feed from "../components/Feed";
-import { Grid } from "webcoreui/astro";
 import { getServices } from "../utils/api";
 const services = await getServices("en");
 ---
 
 <!-- TODO: make open services be at the top -->
 <Layout>
-  <Grid class="container grid">
+  <main class="feed-wrapper">
     <Feed services={services} client:load />
-    <div class="spacer"></div>
-  </Grid>
-  <style>
-    .spacer {
-      height: 75px;
-    }
-  </style>
+  </main>
 </Layout>

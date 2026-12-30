@@ -1,6 +1,10 @@
+const backendUrl = import.meta.env.SSR
+  ? import.meta.env.BACKEND_BASE_URL
+  : import.meta.env.PUBLIC_BACKEND_BASE_URL;
+
 export async function checkLogin(options: RequestInit = {}): Promise<boolean> {
   const response = await fetch(
-    import.meta.env.PUBLIC_BACKEND_BASE_URL + "/session",
+    backendUrl + "/session",
     { credentials: "include", ...options },
   );
   if (!response.ok) throw new Error("Could not check login status");

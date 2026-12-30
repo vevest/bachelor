@@ -1,6 +1,6 @@
 import { Field, ValidatedForm, TextField } from "./ValidatedForm";
 import { hoursError, serviceEmailMaxLength } from "../utils/validations";
-import { Button, Card, Checkbox, Grid } from "webcoreui/react";
+import { Button, Card, Checkbox, Flex, Grid, Icon } from "webcoreui/react";
 import { useState, type SubmitEvent } from "react";
 import type { service, OpeningHourRow } from "../types/service.type";
 import type { Weekday } from "../types/openingHours.type";
@@ -14,9 +14,9 @@ const contactFields = [
   { name: "service_street_number", label: "Street number", maxLength: 8 },
   { name: "service_zip", inputMode: "numeric", label: "ZIP code", maxLength: 4 },
   { name: "service_city", label: "City", maxLength: 25 },
-  { name: "service_phone", type: "tel", label: "Phone", maxLength: 15 },
+  { name: "service_phone", type: "tel", label: "Phone (optional)", maxLength: 15 },
   { name: "service_email", type: "email", label: "Email", maxLength: serviceEmailMaxLength },
-  { name: "service_website", type: "url", label: "Website", maxLength: 255 },
+  { name: "service_website", type: "url", label: "Website (optional)", maxLength: 255 },
 ] as const;
 
 export default function Dashboard({ service }: { service: service }) {
@@ -79,112 +79,106 @@ export default function Dashboard({ service }: { service: service }) {
   }
 
   return (
-    <Card>
-      <ValidatedForm onSubmit={updateInfo}>
-        <Grid>
-          <Card>
-            <Grid>
-              <h3>Service information</h3>
-              <Field
-                label="Service name"
-                name="service_name"
-                value={service.service_name}
-                maxLength={100}
-                required
-              />
-              <TextField
-                label="Description"
-                name="service_description"
-                value={service.service_description}
-                subText={`${descriptionLength}/${descriptionMaxLength}`}
-                maxLength={descriptionMaxLength}
-                rows={14}
-                onChange={(e) => setDescriptionLength(e.currentTarget.value.length)}
-              />
-            </Grid>
-          </Card>
-
-          <OpeningHoursWeek
-            openingHours={openingHours}
-            onChange={updateHour}
-            error={scheduleError}
-          />
-
-          <Card>
-            <TextField
-              label="Opening hours note"
-              name="opening_hours_note"
-              value={service.opening_hours_note}
-              maxLength={1024}
-              subText={`${noteLength}/1024`}
-              onChange={(e) => setNoteLength(e.currentTarget.value.length)}
-              rows={4}
-            />
-          </Card>
-
-          <Card>
-            <Grid>
-              <h3>Contact information</h3>
-              {contactFields.map((field) => (
+    <ValidatedForm onSubmit={updateInfo} onInput={() => setMessage("")}>
+      <Grid gap="default">
+        <Grid column={{ md: 2 }} gap="default" className="dashboard-columns">
+          <Grid gap="default">
+            <Card>
+              <Grid gap="md">
+                <h2>Service information</h2>
                 <Field
-                  key={field.name}
-                  {...field}
-                  required={field.name !== "service_phone" && field.name !== "service_website"}
-                  value={service[field.name]}
+                  label="Service name"
+                  name="service_name"
+                  value={service.service_name}
+                  maxLength={100}
+                  required
                 />
-              ))}
-            </Grid>
-          </Card>
+                <TextField
+                  label="Description"
+                  name="service_description"
+                  value={service.service_description}
+                  subText={`${descriptionLength}/${descriptionMaxLength}`}
+                  maxLength={descriptionMaxLength}
+                  rows={6}
+                  onChange={(e) => setDescriptionLength(e.currentTarget.value.length)}
+                />
+              </Grid>
+            </Card>
+
+            <Card>
+              <Grid gap="md">
+                <h2>Contact information</h2>
+                <Grid column={{ xs: 2 }} gap="md" className="contact-fields">
+                  {contactFields.map((field) => (
+                    <Field
+                      key={field.name}
+                      {...field}
+                      required={field.name !== "service_phone" && field.name !== "service_website"}
+                      value={service[field.name]}
+                    />
+                  ))}
+                </Grid>
+              </Grid>
+            </Card>
+
+            <Card>
+              <Grid gap="md">
+                <h2>Accommodations</h2>
+                <Grid column={2} gap="sm" className="dashboard-options">
+                  {accommodations.map(({ id, label }) => (
+                    <Checkbox
+                      key={id}
+                      label={label}
+                      name="service_accommodations"
+                      value={id}
+                      checked={service.service_accommodations.some((item) => item.id === id)}
+                    />
+                  ))}
+                </Grid>
+              </Grid>
+            </Card>
+          </Grid>
 
           <Card>
-            <Grid>
-              <h3>Accommodations</h3>
-              {accommodations.map(({ id, label }) => (
-                <Checkbox
-                  key={id}
-                  label={label}
-                  name="service_accommodations"
-                  value={id}
-                  checked={service.service_accommodations.some((item) => item.id === id)}
-                />
-              ))}
+            <Grid gap="md">
+              <h2>Opening hours</h2>
+              <small>
+                Use 00:00–00:00 for a 24-hour day. If closing time is earlier
+                than opening time, the service closes the next day.
+              </small>
+              <div className="opening-hours">
+                {openingHours.map((hour) => (
+                  <OpeningHoursDay
+                    key={hour.opening_hours_pk}
+                    openingHour={hour}
+                    onChange={updateHour}
+                  />
+                ))}
+                {!openingHours.length && <p>No opening hours have been set.</p>}
+              </div>
+              {scheduleError && <p className="field-error" role="alert">{scheduleError}</p>}
+              <TextField
+                label="Opening hours note (optional)"
+                name="opening_hours_note"
+                value={service.opening_hours_note}
+                maxLength={1024}
+                subText={`${noteLength}/1024`}
+                onChange={(e) => setNoteLength(e.currentTarget.value.length)}
+                rows={4}
+              />
             </Grid>
           </Card>
-
-          <Button type="submit" disabled={saving || !!scheduleError}>
-            {saving ? "Saving..." : "Update info"}
-          </Button>
-          {message && <p role="status">{message}</p>}
         </Grid>
-      </ValidatedForm>
-    </Card>
-  );
-}
 
-function OpeningHoursWeek({
-  error,
-  openingHours,
-  onChange,
-}: {
-  error: string;
-  openingHours: OpeningHourRow[];
-  onChange: (openingHour: OpeningHourRow) => void;
-}) {
-  return (
-    <Card>
-      <section className="opening-hours">
-        <h3>Opening hours</h3>
-        <p>Use 00:00–00:00 for 24 hours. An earlier closing time means the next day.</p>
-        {error && <p className="field-error" role="alert">{error}</p>}
-        {openingHours.map((hour) => (
-          <OpeningHoursDay
-            openingHour={hour}
-            onChange={onChange}
-            key={hour.opening_hours_pk}
-          />
-        ))}
-      </section>
-    </Card>
+        <Flex wrap="wrap" alignment={{ horizontal: "end", vertical: "center" }}>
+          {message && <p role="status">{message}</p>}
+          <Button type="submit" theme="info" disabled={saving || !!scheduleError}>
+            <Icon type="check" size={18} />
+            {saving ? "Saving..." : "Save changes"}
+          </Button>
+        </Flex>
+      </Grid>
+    </ValidatedForm>
   );
 }
 
@@ -199,7 +193,7 @@ function OpeningHoursDay({
 
   return (
     <div className="hours-day" role="group" aria-label={weekday}>
-      <div className="hours-heading">
+      <Flex gap="xs" wrap="wrap" alignment={{ horizontal: "between", vertical: "center" }}>
         <strong>{openingHour.day_name || weekday}</strong>
         <Checkbox
           label="Open"
@@ -213,7 +207,7 @@ function OpeningHoursDay({
             })
           }
         />
-      </div>
+      </Flex>
       <div className="hours-times">
         <Field
           label="Opens"

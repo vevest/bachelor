@@ -29,7 +29,7 @@ def generate_signup_token(service_pk):
 
         # TODO ! HUSK AT ERSTATTE MED ENV VARIABLE I PRODUCTION
         # Create signup URL
-        signup_url = f"http://localhost:4321/signup?token={token}"
+        signup_url = f"http://localhost:4322/signup?token={token}"
 
         # Generate QR code
         qr_path = generate_signup_qr(signup_url)
@@ -116,7 +116,7 @@ def signup():
 
         # TODO ! OBS ERSTAT URL MED ENV VARIABEL
         # Create email verification link
-        verify_link = f"http://localhost:4321/verify-email?token={verification_token}"
+        verify_link = f"http://localhost:4322/verify-email?token={verification_token}"
 
         # Add verification link to email template
         html_content = render_template(

@@ -47,7 +47,7 @@ def forgot_password():
             connection.commit()
             
             # Create reset link
-            reset_link = f"http://localhost:4321/reset-password?token={reset_token}"
+            reset_link = f"http://localhost:4322/reset-password?token={reset_token}"
 
             # Render email template
             html_content = render_template("reset_password.html", reset_link=reset_link)

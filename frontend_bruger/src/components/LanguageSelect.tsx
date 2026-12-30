@@ -1,29 +1,37 @@
 import { Select } from "webcoreui/react";
 import { languages, type language } from "../types/language.type";
-import { useState } from "react";
 
 const list = languages.map((language: language) => {
   return {
     name: language.title,
     value: language.languageCode,
     icon: language.icon,
-    subText: language.title,
   };
 });
 
 type languageSelectProps = {
   value?: string;
+  disabled?: boolean;
   onChange: (key: "language", value: string) => void | Promise<void>;
 };
 
 export default function LanguageSelect(props: languageSelectProps) {
-  const [language, setLanguage] = useState(props.value ?? "en");
-
   return (
-    <Select key={language} name="selectLanguage" label="Select your Language" value={language} itemGroups={[{ items: list }]} required={true} showSearchBar={false} showSearchBarIcon={false} onChange={(e) => {
-      if (!list.some((item) => item.value === e.value)) return;
-      setLanguage(e.value);
-      void props.onChange("language", e.value);
+    <Select
+      key={props.value}
+      name="selectLanguage"
+      label="Preferred language"
+      value={props.value ?? "en"}
+      disabled={props.disabled}
+      updateValue={false}
+      itemGroups={[{ items: list }]}
+      required
+      showSearchBar={false}
+      showSearchBarIcon={false}
+      onChange={(e) => {
+        if (list.some((item) => item.value === e.value)) {
+          void props.onChange("language", e.value);
+        }
       }}
     />
   );

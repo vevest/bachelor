@@ -15,7 +15,7 @@ export default function PostDashboard({
   const [pending, setPending] = useState(false);
 
   return (
-    <Card>
+    <Card className="post-composer">
       <PostForm
         pending={pending}
         onSave={async (draft) => {

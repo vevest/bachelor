@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from "react";
-import { Button, Flex, Grid } from "webcoreui/react";
+import { Button, Flex, Grid, Icon } from "webcoreui/react";
 import { Field, TextField, ValidatedForm } from "./ValidatedForm";
 import type { Post } from "./PostList";
 
@@ -39,8 +39,8 @@ export default function PostForm({
 
   return (
     <ValidatedForm onSubmit={submit}>
-      <Grid>
-        <h2>{post ? "Edit post" : "New Post"}</h2>
+      <Grid gap="md">
+        <h2>{post ? "Edit post" : "New post"}</h2>
         <Field
           label="Title"
           name="post_title"
@@ -58,19 +58,20 @@ export default function PostForm({
           onChange={(e) => setContent(e.currentTarget.value)}
           subText={`${content.length}/500`}
           maxLength={500}
-          rows={10}
+          rows={7}
           disabled={pending}
           required
         />
-        {error && <p role="alert">{error}</p>}
-        <Flex>
+        {error && <p className="field-error" role="alert">{error}</p>}
+        <Flex wrap="wrap" gap="sm" alignment={{ horizontal: "end" }}>
           {onCancel && (
             <Button type="button" theme="outline" disabled={pending} onClick={onCancel}>
               Cancel
             </Button>
           )}
-          <Button type="submit" disabled={pending || unchanged}>
-            {pending ? "Saving..." : post ? "Save" : "Post"}
+          <Button type="submit" theme="info" disabled={pending || unchanged}>
+            <Icon type={post ? "check" : "plus"} size={16} />
+            {pending ? "Saving..." : post ? "Save changes" : "Publish post"}
           </Button>
         </Flex>
       </Grid>

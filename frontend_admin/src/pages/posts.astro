@@ -13,9 +13,15 @@ const posts = service ? (await getPosts(service.service_slug)).posts : [];
 ---
 
 <Layout>
-  {service ? (
-    <Posts client:load service={service} initialPosts={posts} />
-  ) : (
-    <p>No service is assigned to your account.</p>
-  )}
+  <main class="admin-posts">
+    <header>
+      <h1>Posts</h1>
+      {service && <p>{service.service_name}</p>}
+    </header>
+    {service ? (
+      <Posts client:load service={service} initialPosts={posts} />
+    ) : (
+      <p>No service is assigned to your account.</p>
+    )}
+  </main>
 </Layout>
