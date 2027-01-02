@@ -2,10 +2,10 @@
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: mariadb
--- Generation Time: Dec 28, 2026 at 06:28 PM
--- Server version: 10.6.20-MariaDB-ubu2004
--- PHP Version: 8.3.36
+-- Vært: mariadb
+-- Genereringstid: 02. 01 2027 kl. 11:53:16
+-- Serverversion: 10.6.20-MariaDB-ubu2004
+-- PHP-version: 8.3.26
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -24,7 +24,7 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accommodations`
+-- Struktur-dump for tabellen `accommodations`
 --
 
 CREATE TABLE `accommodations` (
@@ -33,7 +33,7 @@ CREATE TABLE `accommodations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `accommodations`
+-- Data dump for tabellen `accommodations`
 --
 
 INSERT INTO `accommodations` (`accommodation_fk`, `service_fk`) VALUES
@@ -142,7 +142,7 @@ INSERT INTO `accommodations` (`accommodation_fk`, `service_fk`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accommodation_trans`
+-- Struktur-dump for tabellen `accommodation_trans`
 --
 
 CREATE TABLE `accommodation_trans` (
@@ -152,7 +152,7 @@ CREATE TABLE `accommodation_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `accommodation_trans`
+-- Data dump for tabellen `accommodation_trans`
 --
 
 INSERT INTO `accommodation_trans` (`accommodation_fk`, `lang_fk`, `accommodation_text`) VALUES
@@ -208,7 +208,7 @@ INSERT INTO `accommodation_trans` (`accommodation_fk`, `lang_fk`, `accommodation
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accommodation_types`
+-- Struktur-dump for tabellen `accommodation_types`
 --
 
 CREATE TABLE `accommodation_types` (
@@ -217,7 +217,7 @@ CREATE TABLE `accommodation_types` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `accommodation_types`
+-- Data dump for tabellen `accommodation_types`
 --
 
 INSERT INTO `accommodation_types` (`accommodation_pk`, `accommodation_icon`) VALUES
@@ -233,7 +233,7 @@ INSERT INTO `accommodation_types` (`accommodation_pk`, `accommodation_icon`) VAL
 -- --------------------------------------------------------
 
 --
--- Table structure for table `accounts`
+-- Struktur-dump for tabellen `accounts`
 --
 
 CREATE TABLE `accounts` (
@@ -251,7 +251,7 @@ CREATE TABLE `accounts` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `accounts`
+-- Data dump for tabellen `accounts`
 --
 
 INSERT INTO `accounts` (`account_pk`, `service_fk`, `account_username`, `account_email`, `account_email_verified_at`, `account_password_hash`, `created_at`, `account_verification_token_hash`, `account_verification_expires_at`, `account_reset_token_hash`, `account_reset_expires_at`) VALUES
@@ -262,7 +262,7 @@ INSERT INTO `accounts` (`account_pk`, `service_fk`, `account_username`, `account
 -- --------------------------------------------------------
 
 --
--- Table structure for table `day_names`
+-- Struktur-dump for tabellen `day_names`
 --
 
 CREATE TABLE `day_names` (
@@ -271,7 +271,7 @@ CREATE TABLE `day_names` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `day_names`
+-- Data dump for tabellen `day_names`
 --
 
 INSERT INTO `day_names` (`day_name_pk`, `day_name`) VALUES
@@ -286,7 +286,7 @@ INSERT INTO `day_names` (`day_name_pk`, `day_name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `day_name_trans`
+-- Struktur-dump for tabellen `day_name_trans`
 --
 
 CREATE TABLE `day_name_trans` (
@@ -296,7 +296,7 @@ CREATE TABLE `day_name_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `day_name_trans`
+-- Data dump for tabellen `day_name_trans`
 --
 
 INSERT INTO `day_name_trans` (`day_name_fk`, `lang_fk`, `day_name_text`) VALUES
@@ -346,7 +346,7 @@ INSERT INTO `day_name_trans` (`day_name_fk`, `lang_fk`, `day_name_text`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `langs`
+-- Struktur-dump for tabellen `langs`
 --
 
 CREATE TABLE `langs` (
@@ -356,7 +356,7 @@ CREATE TABLE `langs` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `langs`
+-- Data dump for tabellen `langs`
 --
 
 INSERT INTO `langs` (`lang_pk`, `lang`, `lang_icon`) VALUES
@@ -370,7 +370,7 @@ INSERT INTO `langs` (`lang_pk`, `lang`, `lang_icon`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `opening_hours`
+-- Struktur-dump for tabellen `opening_hours`
 --
 
 CREATE TABLE `opening_hours` (
@@ -384,7 +384,7 @@ CREATE TABLE `opening_hours` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `opening_hours`
+-- Data dump for tabellen `opening_hours`
 --
 
 INSERT INTO `opening_hours` (`opening_hours_pk`, `service_fk`, `day_name_fk`, `open`, `start_time`, `end_time`, `updated_at`) VALUES
@@ -772,7 +772,7 @@ INSERT INTO `opening_hours` (`opening_hours_pk`, `service_fk`, `day_name_fk`, `o
 -- --------------------------------------------------------
 
 --
--- Table structure for table `opening_hours_notes`
+-- Struktur-dump for tabellen `opening_hours_notes`
 --
 
 CREATE TABLE `opening_hours_notes` (
@@ -781,7 +781,7 @@ CREATE TABLE `opening_hours_notes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `opening_hours_notes`
+-- Data dump for tabellen `opening_hours_notes`
 --
 
 INSERT INTO `opening_hours_notes` (`opening_hours_note_pk`, `service_fk`) VALUES
@@ -826,7 +826,7 @@ INSERT INTO `opening_hours_notes` (`opening_hours_note_pk`, `service_fk`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `opening_hours_notes_trans`
+-- Struktur-dump for tabellen `opening_hours_notes_trans`
 --
 
 CREATE TABLE `opening_hours_notes_trans` (
@@ -836,7 +836,7 @@ CREATE TABLE `opening_hours_notes_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `opening_hours_notes_trans`
+-- Data dump for tabellen `opening_hours_notes_trans`
 --
 
 INSERT INTO `opening_hours_notes_trans` (`opening_hours_note_fk`, `lang_fk`, `opening_hours_note`) VALUES
@@ -874,7 +874,7 @@ INSERT INTO `opening_hours_notes_trans` (`opening_hours_note_fk`, `lang_fk`, `op
 -- --------------------------------------------------------
 
 --
--- Table structure for table `organisations`
+-- Struktur-dump for tabellen `organisations`
 --
 
 CREATE TABLE `organisations` (
@@ -886,7 +886,7 @@ CREATE TABLE `organisations` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `organisations`
+-- Data dump for tabellen `organisations`
 --
 
 INSERT INTO `organisations` (`organisation_pk`, `organisation_logo_path`, `organisation_phone`, `organisation_email`, `organisation_cvr`) VALUES
@@ -895,7 +895,7 @@ INSERT INTO `organisations` (`organisation_pk`, `organisation_logo_path`, `organ
 -- --------------------------------------------------------
 
 --
--- Table structure for table `posts`
+-- Struktur-dump for tabellen `posts`
 --
 
 CREATE TABLE `posts` (
@@ -908,7 +908,7 @@ CREATE TABLE `posts` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `post_trans`
+-- Struktur-dump for tabellen `post_trans`
 --
 
 CREATE TABLE `post_trans` (
@@ -921,7 +921,7 @@ CREATE TABLE `post_trans` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `services`
+-- Struktur-dump for tabellen `services`
 --
 
 CREATE TABLE `services` (
@@ -946,7 +946,7 @@ CREATE TABLE `services` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `services`
+-- Data dump for tabellen `services`
 --
 
 INSERT INTO `services` (`service_pk`, `organisation_fk`, `service_name`, `service_street`, `service_street_number`, `service_zip`, `service_city`, `service_phone`, `service_email`, `service_website`, `service_cvr`, `created_at`, `updated_at`, `deleted_at`, `service_logo`, `service_coords_lon`, `service_coords_lat`, `service_slug`) VALUES
@@ -1004,7 +1004,7 @@ INSERT INTO `services` (`service_pk`, `organisation_fk`, `service_name`, `servic
 ('ef54c5a9-5c87-4d9e-bed5-7f33c1d227d1', '7597512e-1f88-40f7-a406-90788ef87c6f', 'Stengade Nightcafe\nKirkens Korshær', 'Stengade', '40', '2200', 'København N', '23268691', 'a@a', 'test', '00000000', '2026-12-14 11:02:52', '0000-00-00 00:00:00', '0000-00-00 00:00:00', '', 12.5554662, 55.6877044, 'stengade-nightcafe\nkirkens-korshær');
 
 --
--- Triggers `services`
+-- Triggers/udløsere `services`
 --
 DELIMITER $$
 CREATE TRIGGER `services_clear_coords_on_address_change` BEFORE UPDATE ON `services` FOR EACH ROW BEGIN
@@ -1032,7 +1032,7 @@ DELIMITER ;
 -- --------------------------------------------------------
 
 --
--- Table structure for table `service_descriptions`
+-- Struktur-dump for tabellen `service_descriptions`
 --
 
 CREATE TABLE `service_descriptions` (
@@ -1041,67 +1041,67 @@ CREATE TABLE `service_descriptions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `service_descriptions`
+-- Data dump for tabellen `service_descriptions`
 --
 
 INSERT INTO `service_descriptions` (`service_description_pk`, `service_fk`) VALUES
-('09439140-9853-40cd-a0da-b54241bf1a2d', '16bceda0-d91a-4b6a-b37c-bb9454b9cfb5'),
-('0a2b7077-ab82-4747-aaae-6298aa0f5749', 'cf27ffc3-42af-41dd-8abf-b3892a625398'),
-('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', '31f9cd32-9e86-434f-a362-dfb191d3d78a'),
-('14f4637e-a272-417c-a612-3bc5cf285152', '045f5d9f-d288-407f-a29a-935870224d04'),
-('1e3d528e-090e-4383-98d2-8c720e5b76c1', 'b8782774-7814-4b9a-b4e8-383588bbb5d1'),
-('2276149a-9309-47c2-938d-25239c1c6593', '9377c94e-5071-4293-919d-b810e1fefa03'),
-('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 'b3121c36-fef7-4125-b729-2d3540f489e3'),
-('2b038ca4-7979-475f-85ba-1fcd19a2a723', 'e305e66c-cab6-489a-bf06-09c3e6d55036'),
-('2e656de1-6303-4101-a795-60b7e043565f', '1f60fed2-d94e-4e8c-94f7-9f279dc43d01'),
 ('38ae9168-fac8-4f5e-81fc-81532ace5e5d', '01647168-da87-442a-8131-278622efa8a3'),
+('14f4637e-a272-417c-a612-3bc5cf285152', '045f5d9f-d288-407f-a29a-935870224d04'),
 ('4410b5b1-34f3-40e9-8729-41871298d95d', '0dfa4f6f-df41-40cd-8897-9a4bcafeb375'),
-('45b1f0c3-93eb-474e-967a-e706125be91f', 'a385ea18-6829-4638-99cd-794fe22effe9'),
-('499426c9-4571-47c9-96ba-feafb36905f0', '78015679-60f0-4932-b214-d9f68efaf78b'),
-('4fefd738-2157-41a3-b782-6fb1138d474f', '685a5808-156d-4665-a934-3f68b96cdc55'),
-('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 'b1c40dbb-6788-4bd0-a537-925025923e76'),
-('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 'c46c9975-e3d5-4bd1-8217-29b52ea723b5'),
-('684fb1c1-d5dd-41f1-9df4-fb0656f01023', '372913eb-5893-4722-bfbf-6a24b3e28933'),
-('72e0126a-208b-400b-99aa-81cc4da09b39', '91ff8f9d-a42b-43ce-adb7-f704e8d203d4'),
-('77537c42-a9dc-4a4a-858d-8325c69c1e86', '86d693b1-e437-4829-8908-ecbc1a2bd900'),
 ('77c7f270-684c-492c-9f56-5b4b347ce766', '10ae6739-b6f5-4505-9cf4-879de327f452'),
-('783dc5d7-7e60-4932-8473-8bd98fe12407', '6f75f60c-b9dc-4324-85c4-0848e2f24bac'),
-('822c424d-9398-4290-806a-f55a47b4e6b4', '93e15360-b7cb-4f48-958e-bb105f954dce'),
-('823553b1-5879-4829-9643-aa04d3726d9a', '4100ae82-87e8-46c0-8d57-74d48d170a5e'),
-('834689cb-3441-45b5-aad5-a6f5b678ffbe', '73a8ade7-c6cb-4602-bcfb-460522190e87'),
-('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', '62342d3a-4779-4ef9-984f-88ca0cdb2baf'),
-('880255c5-7178-4be9-bfdd-bac6c527603b', 'ac39b2b7-fc64-411d-ab1e-8bee461e624e'),
-('95721563-3de0-4def-9b71-1219096d35f9', 'ef54c5a9-5c87-4d9e-bed5-7f33c1d227d1'),
-('9a282921-32a9-4605-85e2-e6f03fc262ea', '245c8f4d-0619-4dda-9aab-d2972ae467eb'),
-('9fb47ded-13f4-47e9-a625-e12d56bb141e', '9856020a-2d9a-4291-9b45-67a453ae63cf'),
-('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', '86ad8d0f-0f57-4b42-9985-0e56b3bc2111'),
-('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 'd33ec61e-d581-4e07-acc6-1e0c11c80955'),
-('aa56125d-3737-47eb-b80d-29f779458fd1', '6dcb1957-33da-493b-b5de-01f494a16e1c'),
-('aadc1c86-6f7d-47a9-bef7-91e287bea554', '2f57df31-88e5-4bd7-bf1f-70427aee25ef'),
-('b0537103-e6b7-4099-b234-b375318c2f67', '95f58cfe-0c06-4acc-b358-ec585c6af5ef'),
-('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 'e351910e-0d58-46a6-a0ae-82c5a6bf537c'),
-('b92cf681-5e46-4870-bbde-ca8b8c5c2618', '9c25bf82-2d4e-4c48-afd2-7747ed3de21a'),
-('c5c0e988-16ea-45eb-bb18-3271580f6b37', 'b05cb14f-b19a-4a6d-bb07-9099adfe23b3'),
-('cc34d780-53ef-46f4-85f8-891d4e45a708', '9ec85825-77ab-4f7c-9f88-9a720c4d1b13'),
-('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', '3ee653f2-ac55-4089-969e-1a810f5a5513'),
-('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 'c3a7a18d-c584-4ff7-97d5-97d37efbf2af'),
-('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 'bb45932f-c741-4d0c-b8f7-8c7652c83b17'),
-('db213975-5c45-420f-b247-d235deb81f1b', '566faf05-cdc9-4e31-98e0-da6d1650dc32'),
-('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', '455557c1-fdf6-4f02-aaa3-b3fc660ced52'),
-('de18472b-5e38-4682-9dec-3a358f883c57', 'd8491672-35e3-49e3-98a4-3a9452bf30dc'),
-('deb8d435-e12c-4b58-b0a1-ff070b21a676', 'b3f9628f-092d-4355-9caa-4c9d8cac055f'),
+('09439140-9853-40cd-a0da-b54241bf1a2d', '16bceda0-d91a-4b6a-b37c-bb9454b9cfb5'),
 ('df212c34-2c42-4689-a7c4-f13ca5fe3512', '1ba7b535-4270-4be3-847d-93dd3ac8b04f'),
+('2e656de1-6303-4101-a795-60b7e043565f', '1f60fed2-d94e-4e8c-94f7-9f279dc43d01'),
+('9a282921-32a9-4605-85e2-e6f03fc262ea', '245c8f4d-0619-4dda-9aab-d2972ae467eb'),
 ('e282de86-715d-4d8c-803a-5bbb1ded5454', '24c53fc7-ec2d-424b-b088-fa856818014d'),
-('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 'b6651071-18b9-4e78-9f39-095039e5788c'),
-('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 'e03eef24-c7e6-4df6-9602-c6a5dbad160a'),
+('aadc1c86-6f7d-47a9-bef7-91e287bea554', '2f57df31-88e5-4bd7-bf1f-70427aee25ef'),
+('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', '31f9cd32-9e86-434f-a362-dfb191d3d78a'),
+('684fb1c1-d5dd-41f1-9df4-fb0656f01023', '372913eb-5893-4722-bfbf-6a24b3e28933'),
+('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', '3ee653f2-ac55-4089-969e-1a810f5a5513'),
+('823553b1-5879-4829-9643-aa04d3726d9a', '4100ae82-87e8-46c0-8d57-74d48d170a5e'),
+('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', '455557c1-fdf6-4f02-aaa3-b3fc660ced52'),
 ('eec8fb55-d134-4b04-a609-cf28de827963', '484094e8-2ee8-4ef4-80d5-5d57d4927410'),
+('db213975-5c45-420f-b247-d235deb81f1b', '566faf05-cdc9-4e31-98e0-da6d1650dc32'),
+('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', '62342d3a-4779-4ef9-984f-88ca0cdb2baf'),
+('4fefd738-2157-41a3-b782-6fb1138d474f', '685a5808-156d-4665-a934-3f68b96cdc55'),
+('aa56125d-3737-47eb-b80d-29f779458fd1', '6dcb1957-33da-493b-b5de-01f494a16e1c'),
+('783dc5d7-7e60-4932-8473-8bd98fe12407', '6f75f60c-b9dc-4324-85c4-0848e2f24bac'),
 ('fc1ce52f-f072-4874-98ce-bf2b4a8be641', '71b7729b-1bec-492e-a22a-157d85c3b500'),
-('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 'c7ddafa8-7f76-4f29-8203-4a8b78c5cb90');
+('834689cb-3441-45b5-aad5-a6f5b678ffbe', '73a8ade7-c6cb-4602-bcfb-460522190e87'),
+('499426c9-4571-47c9-96ba-feafb36905f0', '78015679-60f0-4932-b214-d9f68efaf78b'),
+('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', '86ad8d0f-0f57-4b42-9985-0e56b3bc2111'),
+('77537c42-a9dc-4a4a-858d-8325c69c1e86', '86d693b1-e437-4829-8908-ecbc1a2bd900'),
+('72e0126a-208b-400b-99aa-81cc4da09b39', '91ff8f9d-a42b-43ce-adb7-f704e8d203d4'),
+('2276149a-9309-47c2-938d-25239c1c6593', '9377c94e-5071-4293-919d-b810e1fefa03'),
+('822c424d-9398-4290-806a-f55a47b4e6b4', '93e15360-b7cb-4f48-958e-bb105f954dce'),
+('b0537103-e6b7-4099-b234-b375318c2f67', '95f58cfe-0c06-4acc-b358-ec585c6af5ef'),
+('9fb47ded-13f4-47e9-a625-e12d56bb141e', '9856020a-2d9a-4291-9b45-67a453ae63cf'),
+('b92cf681-5e46-4870-bbde-ca8b8c5c2618', '9c25bf82-2d4e-4c48-afd2-7747ed3de21a'),
+('cc34d780-53ef-46f4-85f8-891d4e45a708', '9ec85825-77ab-4f7c-9f88-9a720c4d1b13'),
+('45b1f0c3-93eb-474e-967a-e706125be91f', 'a385ea18-6829-4638-99cd-794fe22effe9'),
+('880255c5-7178-4be9-bfdd-bac6c527603b', 'ac39b2b7-fc64-411d-ab1e-8bee461e624e'),
+('c5c0e988-16ea-45eb-bb18-3271580f6b37', 'b05cb14f-b19a-4a6d-bb07-9099adfe23b3'),
+('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 'b1c40dbb-6788-4bd0-a537-925025923e76'),
+('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 'b3121c36-fef7-4125-b729-2d3540f489e3'),
+('deb8d435-e12c-4b58-b0a1-ff070b21a676', 'b3f9628f-092d-4355-9caa-4c9d8cac055f'),
+('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 'b6651071-18b9-4e78-9f39-095039e5788c'),
+('1e3d528e-090e-4383-98d2-8c720e5b76c1', 'b8782774-7814-4b9a-b4e8-383588bbb5d1'),
+('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 'bb45932f-c741-4d0c-b8f7-8c7652c83b17'),
+('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 'c3a7a18d-c584-4ff7-97d5-97d37efbf2af'),
+('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 'c46c9975-e3d5-4bd1-8217-29b52ea723b5'),
+('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 'c7ddafa8-7f76-4f29-8203-4a8b78c5cb90'),
+('0a2b7077-ab82-4747-aaae-6298aa0f5749', 'cf27ffc3-42af-41dd-8abf-b3892a625398'),
+('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 'd33ec61e-d581-4e07-acc6-1e0c11c80955'),
+('de18472b-5e38-4682-9dec-3a358f883c57', 'd8491672-35e3-49e3-98a4-3a9452bf30dc'),
+('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 'e03eef24-c7e6-4df6-9602-c6a5dbad160a'),
+('2b038ca4-7979-475f-85ba-1fcd19a2a723', 'e305e66c-cab6-489a-bf06-09c3e6d55036'),
+('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 'e351910e-0d58-46a6-a0ae-82c5a6bf537c'),
+('95721563-3de0-4def-9b71-1219096d35f9', 'ef54c5a9-5c87-4d9e-bed5-7f33c1d227d1');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `service_description_trans`
+-- Struktur-dump for tabellen `service_description_trans`
 --
 
 CREATE TABLE `service_description_trans` (
@@ -1111,327 +1111,327 @@ CREATE TABLE `service_description_trans` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `service_description_trans`
+-- Data dump for tabellen `service_description_trans`
 --
 
 INSERT INTO `service_description_trans` (`service_description_fk`, `lang_fk`, `service_description`) VALUES
-('09439140-9853-40cd-a0da-b54241bf1a2d', 1, 'test'),
-('09439140-9853-40cd-a0da-b54241bf1a2d', 2, 'test'),
-('09439140-9853-40cd-a0da-b54241bf1a2d', 3, 'test'),
-('09439140-9853-40cd-a0da-b54241bf1a2d', 4, 'test'),
-('09439140-9853-40cd-a0da-b54241bf1a2d', 5, 'test'),
-('09439140-9853-40cd-a0da-b54241bf1a2d', 6, 'test'),
-('0a2b7077-ab82-4747-aaae-6298aa0f5749', 1, 'test'),
-('0a2b7077-ab82-4747-aaae-6298aa0f5749', 2, 'test'),
-('0a2b7077-ab82-4747-aaae-6298aa0f5749', 3, 'test'),
-('0a2b7077-ab82-4747-aaae-6298aa0f5749', 4, 'test'),
-('0a2b7077-ab82-4747-aaae-6298aa0f5749', 5, 'test'),
-('0a2b7077-ab82-4747-aaae-6298aa0f5749', 6, 'test'),
-('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 1, 'test'),
-('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 2, 'test'),
-('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 3, 'test'),
-('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 4, 'test'),
-('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 5, 'test'),
-('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 6, 'test'),
-('14f4637e-a272-417c-a612-3bc5cf285152', 1, 'test'),
-('14f4637e-a272-417c-a612-3bc5cf285152', 2, 'test'),
-('14f4637e-a272-417c-a612-3bc5cf285152', 3, 'test'),
-('14f4637e-a272-417c-a612-3bc5cf285152', 4, 'test'),
-('14f4637e-a272-417c-a612-3bc5cf285152', 5, 'test'),
-('14f4637e-a272-417c-a612-3bc5cf285152', 6, 'test'),
-('1e3d528e-090e-4383-98d2-8c720e5b76c1', 1, 'test'),
-('1e3d528e-090e-4383-98d2-8c720e5b76c1', 2, 'test'),
-('1e3d528e-090e-4383-98d2-8c720e5b76c1', 3, 'test'),
-('1e3d528e-090e-4383-98d2-8c720e5b76c1', 4, 'test'),
-('1e3d528e-090e-4383-98d2-8c720e5b76c1', 5, 'test'),
-('1e3d528e-090e-4383-98d2-8c720e5b76c1', 6, 'test'),
-('2276149a-9309-47c2-938d-25239c1c6593', 1, 'test'),
-('2276149a-9309-47c2-938d-25239c1c6593', 2, 'test'),
-('2276149a-9309-47c2-938d-25239c1c6593', 3, 'test'),
-('2276149a-9309-47c2-938d-25239c1c6593', 4, 'test'),
-('2276149a-9309-47c2-938d-25239c1c6593', 5, 'test'),
-('2276149a-9309-47c2-938d-25239c1c6593', 6, 'test'),
-('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 1, 'test'),
-('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 2, 'test'),
-('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 3, 'test'),
-('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 4, 'test'),
-('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 5, 'test'),
-('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 6, 'test'),
-('2b038ca4-7979-475f-85ba-1fcd19a2a723', 1, 'test'),
-('2b038ca4-7979-475f-85ba-1fcd19a2a723', 2, 'test'),
-('2b038ca4-7979-475f-85ba-1fcd19a2a723', 3, 'test'),
-('2b038ca4-7979-475f-85ba-1fcd19a2a723', 4, 'test'),
-('2b038ca4-7979-475f-85ba-1fcd19a2a723', 5, 'test'),
-('2b038ca4-7979-475f-85ba-1fcd19a2a723', 6, 'test'),
-('2e656de1-6303-4101-a795-60b7e043565f', 1, 'test'),
-('2e656de1-6303-4101-a795-60b7e043565f', 2, 'test'),
-('2e656de1-6303-4101-a795-60b7e043565f', 3, 'test'),
-('2e656de1-6303-4101-a795-60b7e043565f', 4, 'test'),
-('2e656de1-6303-4101-a795-60b7e043565f', 5, 'test'),
-('2e656de1-6303-4101-a795-60b7e043565f', 6, 'test'),
-('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 1, 'test'),
-('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 2, 'test'),
-('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 3, 'test'),
-('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 4, 'test'),
-('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 5, 'test'),
-('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 6, 'test'),
-('4410b5b1-34f3-40e9-8729-41871298d95d', 1, 'test'),
-('4410b5b1-34f3-40e9-8729-41871298d95d', 2, 'test'),
-('4410b5b1-34f3-40e9-8729-41871298d95d', 3, 'test'),
-('4410b5b1-34f3-40e9-8729-41871298d95d', 4, 'test'),
-('4410b5b1-34f3-40e9-8729-41871298d95d', 5, 'test'),
-('4410b5b1-34f3-40e9-8729-41871298d95d', 6, 'test'),
-('45b1f0c3-93eb-474e-967a-e706125be91f', 1, 'test'),
-('45b1f0c3-93eb-474e-967a-e706125be91f', 2, 'test'),
-('45b1f0c3-93eb-474e-967a-e706125be91f', 3, 'test'),
-('45b1f0c3-93eb-474e-967a-e706125be91f', 4, 'test'),
-('45b1f0c3-93eb-474e-967a-e706125be91f', 5, 'test'),
-('45b1f0c3-93eb-474e-967a-e706125be91f', 6, 'test'),
-('499426c9-4571-47c9-96ba-feafb36905f0', 1, 'test'),
-('499426c9-4571-47c9-96ba-feafb36905f0', 2, 'test'),
-('499426c9-4571-47c9-96ba-feafb36905f0', 3, 'test'),
-('499426c9-4571-47c9-96ba-feafb36905f0', 4, 'test'),
-('499426c9-4571-47c9-96ba-feafb36905f0', 5, 'test'),
-('499426c9-4571-47c9-96ba-feafb36905f0', 6, 'test'),
-('4fefd738-2157-41a3-b782-6fb1138d474f', 1, 'test'),
-('4fefd738-2157-41a3-b782-6fb1138d474f', 2, 'test'),
-('4fefd738-2157-41a3-b782-6fb1138d474f', 3, 'test'),
-('4fefd738-2157-41a3-b782-6fb1138d474f', 4, 'test'),
-('4fefd738-2157-41a3-b782-6fb1138d474f', 5, 'test'),
-('4fefd738-2157-41a3-b782-6fb1138d474f', 6, 'test'),
-('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 1, 'test'),
-('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 2, 'test'),
-('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 3, 'test'),
-('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 4, 'test'),
-('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 5, 'test'),
-('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 6, 'test'),
-('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 1, 'test'),
-('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 2, 'test'),
-('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 3, 'test'),
-('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 4, 'test'),
-('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 5, 'test'),
-('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 6, 'test'),
-('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 1, 'test'),
-('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 2, 'test'),
-('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 3, 'test'),
-('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 4, 'test'),
-('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 5, 'test'),
-('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 6, 'test'),
-('72e0126a-208b-400b-99aa-81cc4da09b39', 1, 'test'),
-('72e0126a-208b-400b-99aa-81cc4da09b39', 2, 'test'),
-('72e0126a-208b-400b-99aa-81cc4da09b39', 3, 'test'),
-('72e0126a-208b-400b-99aa-81cc4da09b39', 4, 'test'),
-('72e0126a-208b-400b-99aa-81cc4da09b39', 5, 'test'),
-('72e0126a-208b-400b-99aa-81cc4da09b39', 6, 'test'),
-('77537c42-a9dc-4a4a-858d-8325c69c1e86', 1, 'test'),
-('77537c42-a9dc-4a4a-858d-8325c69c1e86', 2, 'test'),
-('77537c42-a9dc-4a4a-858d-8325c69c1e86', 3, 'test'),
-('77537c42-a9dc-4a4a-858d-8325c69c1e86', 4, 'test'),
-('77537c42-a9dc-4a4a-858d-8325c69c1e86', 5, 'test'),
-('77537c42-a9dc-4a4a-858d-8325c69c1e86', 6, 'test'),
-('77c7f270-684c-492c-9f56-5b4b347ce766', 1, 'test'),
-('77c7f270-684c-492c-9f56-5b4b347ce766', 2, 'test'),
-('77c7f270-684c-492c-9f56-5b4b347ce766', 3, 'test'),
-('77c7f270-684c-492c-9f56-5b4b347ce766', 4, 'test'),
-('77c7f270-684c-492c-9f56-5b4b347ce766', 5, 'test'),
-('77c7f270-684c-492c-9f56-5b4b347ce766', 6, 'test'),
-('783dc5d7-7e60-4932-8473-8bd98fe12407', 1, 'test'),
-('783dc5d7-7e60-4932-8473-8bd98fe12407', 2, 'test'),
-('783dc5d7-7e60-4932-8473-8bd98fe12407', 3, 'test'),
-('783dc5d7-7e60-4932-8473-8bd98fe12407', 4, 'test'),
-('783dc5d7-7e60-4932-8473-8bd98fe12407', 5, 'test'),
-('783dc5d7-7e60-4932-8473-8bd98fe12407', 6, 'test'),
-('822c424d-9398-4290-806a-f55a47b4e6b4', 1, 'test'),
-('822c424d-9398-4290-806a-f55a47b4e6b4', 2, 'test'),
-('822c424d-9398-4290-806a-f55a47b4e6b4', 3, 'test'),
-('822c424d-9398-4290-806a-f55a47b4e6b4', 4, 'test'),
-('822c424d-9398-4290-806a-f55a47b4e6b4', 5, 'test'),
-('822c424d-9398-4290-806a-f55a47b4e6b4', 6, 'test'),
-('823553b1-5879-4829-9643-aa04d3726d9a', 1, 'test'),
-('823553b1-5879-4829-9643-aa04d3726d9a', 2, 'test'),
-('823553b1-5879-4829-9643-aa04d3726d9a', 3, 'test'),
-('823553b1-5879-4829-9643-aa04d3726d9a', 4, 'test'),
-('823553b1-5879-4829-9643-aa04d3726d9a', 5, 'test'),
-('823553b1-5879-4829-9643-aa04d3726d9a', 6, 'test'),
-('834689cb-3441-45b5-aad5-a6f5b678ffbe', 1, 'test'),
-('834689cb-3441-45b5-aad5-a6f5b678ffbe', 2, 'test'),
-('834689cb-3441-45b5-aad5-a6f5b678ffbe', 3, 'test'),
-('834689cb-3441-45b5-aad5-a6f5b678ffbe', 4, 'test'),
-('834689cb-3441-45b5-aad5-a6f5b678ffbe', 5, 'test'),
-('834689cb-3441-45b5-aad5-a6f5b678ffbe', 6, 'test'),
-('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 1, 'test'),
-('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 2, 'test'),
-('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 3, 'test'),
-('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 4, 'test'),
-('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 5, 'test'),
-('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 6, 'test'),
-('880255c5-7178-4be9-bfdd-bac6c527603b', 1, 'test'),
-('880255c5-7178-4be9-bfdd-bac6c527603b', 2, 'test'),
-('880255c5-7178-4be9-bfdd-bac6c527603b', 3, 'test'),
-('880255c5-7178-4be9-bfdd-bac6c527603b', 4, 'test'),
-('880255c5-7178-4be9-bfdd-bac6c527603b', 5, 'test'),
-('880255c5-7178-4be9-bfdd-bac6c527603b', 6, 'test'),
-('95721563-3de0-4def-9b71-1219096d35f9', 1, 'test'),
-('95721563-3de0-4def-9b71-1219096d35f9', 2, 'test'),
-('95721563-3de0-4def-9b71-1219096d35f9', 3, 'test'),
-('95721563-3de0-4def-9b71-1219096d35f9', 4, 'test'),
-('95721563-3de0-4def-9b71-1219096d35f9', 5, 'test'),
-('95721563-3de0-4def-9b71-1219096d35f9', 6, 'test'),
-('9a282921-32a9-4605-85e2-e6f03fc262ea', 1, 'test'),
-('9a282921-32a9-4605-85e2-e6f03fc262ea', 2, 'test'),
-('9a282921-32a9-4605-85e2-e6f03fc262ea', 3, 'test'),
-('9a282921-32a9-4605-85e2-e6f03fc262ea', 4, 'test'),
-('9a282921-32a9-4605-85e2-e6f03fc262ea', 5, 'test'),
-('9a282921-32a9-4605-85e2-e6f03fc262ea', 6, 'test'),
-('9fb47ded-13f4-47e9-a625-e12d56bb141e', 1, 'test'),
-('9fb47ded-13f4-47e9-a625-e12d56bb141e', 2, 'test'),
-('9fb47ded-13f4-47e9-a625-e12d56bb141e', 3, 'test'),
-('9fb47ded-13f4-47e9-a625-e12d56bb141e', 4, 'test'),
-('9fb47ded-13f4-47e9-a625-e12d56bb141e', 5, 'test'),
-('9fb47ded-13f4-47e9-a625-e12d56bb141e', 6, 'test'),
-('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 1, 'test'),
-('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 2, 'test'),
-('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 3, 'test'),
-('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 4, 'test'),
-('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 5, 'test'),
-('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 6, 'test'),
-('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 1, 'test'),
-('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 2, 'test'),
-('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 3, 'test'),
-('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 4, 'test'),
-('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 5, 'test'),
-('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 6, 'test'),
-('aa56125d-3737-47eb-b80d-29f779458fd1', 1, 'test'),
-('aa56125d-3737-47eb-b80d-29f779458fd1', 2, 'test'),
-('aa56125d-3737-47eb-b80d-29f779458fd1', 3, 'test'),
-('aa56125d-3737-47eb-b80d-29f779458fd1', 4, 'test'),
-('aa56125d-3737-47eb-b80d-29f779458fd1', 5, 'test'),
-('aa56125d-3737-47eb-b80d-29f779458fd1', 6, 'test'),
-('aadc1c86-6f7d-47a9-bef7-91e287bea554', 1, 'test'),
-('aadc1c86-6f7d-47a9-bef7-91e287bea554', 2, 'test'),
-('aadc1c86-6f7d-47a9-bef7-91e287bea554', 3, 'test'),
-('aadc1c86-6f7d-47a9-bef7-91e287bea554', 4, 'test'),
-('aadc1c86-6f7d-47a9-bef7-91e287bea554', 5, 'test'),
-('aadc1c86-6f7d-47a9-bef7-91e287bea554', 6, 'test'),
-('b0537103-e6b7-4099-b234-b375318c2f67', 1, 'test'),
-('b0537103-e6b7-4099-b234-b375318c2f67', 2, 'test'),
-('b0537103-e6b7-4099-b234-b375318c2f67', 3, 'test'),
-('b0537103-e6b7-4099-b234-b375318c2f67', 4, 'test'),
-('b0537103-e6b7-4099-b234-b375318c2f67', 5, 'test'),
-('b0537103-e6b7-4099-b234-b375318c2f67', 6, 'test'),
-('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 1, 'test'),
-('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 2, 'test'),
-('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 3, 'test'),
-('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 4, 'test'),
-('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 5, 'test'),
-('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 6, 'test'),
-('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 1, 'test'),
-('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 2, 'test'),
-('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 3, 'test'),
-('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 4, 'test'),
-('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 5, 'test'),
-('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 6, 'test'),
-('c5c0e988-16ea-45eb-bb18-3271580f6b37', 1, 'test'),
-('c5c0e988-16ea-45eb-bb18-3271580f6b37', 2, 'test'),
-('c5c0e988-16ea-45eb-bb18-3271580f6b37', 3, 'test'),
-('c5c0e988-16ea-45eb-bb18-3271580f6b37', 4, 'test'),
-('c5c0e988-16ea-45eb-bb18-3271580f6b37', 5, 'test'),
-('c5c0e988-16ea-45eb-bb18-3271580f6b37', 6, 'test'),
-('cc34d780-53ef-46f4-85f8-891d4e45a708', 1, 'test'),
-('cc34d780-53ef-46f4-85f8-891d4e45a708', 2, 'test'),
-('cc34d780-53ef-46f4-85f8-891d4e45a708', 3, 'test'),
-('cc34d780-53ef-46f4-85f8-891d4e45a708', 4, 'test'),
-('cc34d780-53ef-46f4-85f8-891d4e45a708', 5, 'test'),
-('cc34d780-53ef-46f4-85f8-891d4e45a708', 6, 'test'),
-('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 1, 'test'),
-('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 2, 'test'),
-('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 3, 'test'),
-('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 4, 'test'),
-('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 5, 'test'),
-('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 6, 'test'),
-('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 1, 'test'),
-('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 2, 'test'),
-('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 3, 'test'),
-('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 4, 'test'),
-('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 5, 'test'),
-('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 6, 'test'),
-('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 1, 'test'),
-('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 2, 'test'),
-('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 3, 'test'),
-('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 4, 'test'),
-('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 5, 'test'),
-('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 6, 'test'),
-('db213975-5c45-420f-b247-d235deb81f1b', 1, 'test'),
-('db213975-5c45-420f-b247-d235deb81f1b', 2, 'test'),
-('db213975-5c45-420f-b247-d235deb81f1b', 3, 'test'),
-('db213975-5c45-420f-b247-d235deb81f1b', 4, 'test'),
-('db213975-5c45-420f-b247-d235deb81f1b', 5, 'test'),
-('db213975-5c45-420f-b247-d235deb81f1b', 6, 'test'),
-('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 1, 'test'),
-('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 2, 'test'),
-('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 3, 'test'),
-('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 4, 'test'),
-('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 5, 'test'),
-('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 6, 'test'),
-('de18472b-5e38-4682-9dec-3a358f883c57', 1, 'test'),
-('de18472b-5e38-4682-9dec-3a358f883c57', 2, 'test'),
-('de18472b-5e38-4682-9dec-3a358f883c57', 3, 'test'),
-('de18472b-5e38-4682-9dec-3a358f883c57', 4, 'test'),
-('de18472b-5e38-4682-9dec-3a358f883c57', 5, 'test'),
-('de18472b-5e38-4682-9dec-3a358f883c57', 6, 'test'),
-('deb8d435-e12c-4b58-b0a1-ff070b21a676', 1, 'test'),
-('deb8d435-e12c-4b58-b0a1-ff070b21a676', 2, 'test'),
-('deb8d435-e12c-4b58-b0a1-ff070b21a676', 3, 'test'),
-('deb8d435-e12c-4b58-b0a1-ff070b21a676', 4, 'test'),
-('deb8d435-e12c-4b58-b0a1-ff070b21a676', 5, 'test'),
-('deb8d435-e12c-4b58-b0a1-ff070b21a676', 6, 'test'),
-('df212c34-2c42-4689-a7c4-f13ca5fe3512', 1, 'test'),
-('df212c34-2c42-4689-a7c4-f13ca5fe3512', 2, 'test'),
-('df212c34-2c42-4689-a7c4-f13ca5fe3512', 3, 'test'),
-('df212c34-2c42-4689-a7c4-f13ca5fe3512', 4, 'test'),
-('df212c34-2c42-4689-a7c4-f13ca5fe3512', 5, 'test'),
-('df212c34-2c42-4689-a7c4-f13ca5fe3512', 6, 'test'),
-('e282de86-715d-4d8c-803a-5bbb1ded5454', 1, 'test'),
-('e282de86-715d-4d8c-803a-5bbb1ded5454', 2, 'test'),
-('e282de86-715d-4d8c-803a-5bbb1ded5454', 3, 'test'),
-('e282de86-715d-4d8c-803a-5bbb1ded5454', 4, 'test'),
-('e282de86-715d-4d8c-803a-5bbb1ded5454', 5, 'test'),
-('e282de86-715d-4d8c-803a-5bbb1ded5454', 6, 'test'),
-('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 1, 'test'),
-('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 2, 'test'),
-('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 3, 'test'),
-('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 4, 'test'),
-('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 5, 'test'),
-('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 6, 'test'),
-('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 1, 'test'),
-('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 2, 'test'),
-('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 3, 'test'),
-('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 4, 'test'),
-('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 5, 'test'),
-('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 6, 'test'),
-('eec8fb55-d134-4b04-a609-cf28de827963', 1, 'test'),
-('eec8fb55-d134-4b04-a609-cf28de827963', 2, 'test'),
-('eec8fb55-d134-4b04-a609-cf28de827963', 3, 'test'),
-('eec8fb55-d134-4b04-a609-cf28de827963', 4, 'test'),
-('eec8fb55-d134-4b04-a609-cf28de827963', 5, 'test'),
-('eec8fb55-d134-4b04-a609-cf28de827963', 6, 'test'),
-('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 1, 'test'),
-('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 2, 'test'),
+('09439140-9853-40cd-a0da-b54241bf1a2d', 1, 'This is a placeholder for service description'),
+('09439140-9853-40cd-a0da-b54241bf1a2d', 2, 'This is a placeholder for service description'),
+('09439140-9853-40cd-a0da-b54241bf1a2d', 3, 'This is a placeholder for service description'),
+('09439140-9853-40cd-a0da-b54241bf1a2d', 4, 'This is a placeholder for service description'),
+('09439140-9853-40cd-a0da-b54241bf1a2d', 5, 'This is a placeholder for service description'),
+('09439140-9853-40cd-a0da-b54241bf1a2d', 6, 'This is a placeholder for service description'),
+('0a2b7077-ab82-4747-aaae-6298aa0f5749', 1, 'This is a placeholder for service description'),
+('0a2b7077-ab82-4747-aaae-6298aa0f5749', 2, 'This is a placeholder for service description'),
+('0a2b7077-ab82-4747-aaae-6298aa0f5749', 3, 'This is a placeholder for service description'),
+('0a2b7077-ab82-4747-aaae-6298aa0f5749', 4, 'This is a placeholder for service description'),
+('0a2b7077-ab82-4747-aaae-6298aa0f5749', 5, 'This is a placeholder for service description'),
+('0a2b7077-ab82-4747-aaae-6298aa0f5749', 6, 'This is a placeholder for service description'),
+('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 1, 'This is a placeholder for service description'),
+('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 2, 'This is a placeholder for service description'),
+('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 3, 'This is a placeholder for service description'),
+('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 4, 'This is a placeholder for service description'),
+('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 5, 'This is a placeholder for service description'),
+('0a45bf9a-a2b3-4b34-bca6-7c53cfb4c635', 6, 'This is a placeholder for service description'),
+('14f4637e-a272-417c-a612-3bc5cf285152', 1, 'This is a placeholder for service description'),
+('14f4637e-a272-417c-a612-3bc5cf285152', 2, 'This is a placeholder for service description'),
+('14f4637e-a272-417c-a612-3bc5cf285152', 3, 'This is a placeholder for service description'),
+('14f4637e-a272-417c-a612-3bc5cf285152', 4, 'This is a placeholder for service description'),
+('14f4637e-a272-417c-a612-3bc5cf285152', 5, 'This is a placeholder for service description'),
+('14f4637e-a272-417c-a612-3bc5cf285152', 6, 'This is a placeholder for service description'),
+('1e3d528e-090e-4383-98d2-8c720e5b76c1', 1, 'This is a placeholder for service description'),
+('1e3d528e-090e-4383-98d2-8c720e5b76c1', 2, 'This is a placeholder for service description'),
+('1e3d528e-090e-4383-98d2-8c720e5b76c1', 3, 'This is a placeholder for service description'),
+('1e3d528e-090e-4383-98d2-8c720e5b76c1', 4, 'This is a placeholder for service description'),
+('1e3d528e-090e-4383-98d2-8c720e5b76c1', 5, 'This is a placeholder for service description'),
+('1e3d528e-090e-4383-98d2-8c720e5b76c1', 6, 'This is a placeholder for service description'),
+('2276149a-9309-47c2-938d-25239c1c6593', 1, 'This is a placeholder for service description'),
+('2276149a-9309-47c2-938d-25239c1c6593', 2, 'This is a placeholder for service description'),
+('2276149a-9309-47c2-938d-25239c1c6593', 3, 'This is a placeholder for service description'),
+('2276149a-9309-47c2-938d-25239c1c6593', 4, 'This is a placeholder for service description'),
+('2276149a-9309-47c2-938d-25239c1c6593', 5, 'This is a placeholder for service description'),
+('2276149a-9309-47c2-938d-25239c1c6593', 6, 'This is a placeholder for service description'),
+('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 1, 'This is a placeholder for service description'),
+('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 2, 'This is a placeholder for service description'),
+('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 3, 'This is a placeholder for service description'),
+('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 4, 'This is a placeholder for service description'),
+('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 5, 'This is a placeholder for service description'),
+('23ddeb2f-02ec-4b5c-9e16-5034d11a2e6b', 6, 'This is a placeholder for service description'),
+('2b038ca4-7979-475f-85ba-1fcd19a2a723', 1, 'This is a placeholder for service description'),
+('2b038ca4-7979-475f-85ba-1fcd19a2a723', 2, 'This is a placeholder for service description'),
+('2b038ca4-7979-475f-85ba-1fcd19a2a723', 3, 'This is a placeholder for service description'),
+('2b038ca4-7979-475f-85ba-1fcd19a2a723', 4, 'This is a placeholder for service description'),
+('2b038ca4-7979-475f-85ba-1fcd19a2a723', 5, 'This is a placeholder for service description'),
+('2b038ca4-7979-475f-85ba-1fcd19a2a723', 6, 'This is a placeholder for service description'),
+('2e656de1-6303-4101-a795-60b7e043565f', 1, 'This is a placeholder for service description'),
+('2e656de1-6303-4101-a795-60b7e043565f', 2, 'This is a placeholder for service description'),
+('2e656de1-6303-4101-a795-60b7e043565f', 3, 'This is a placeholder for service description'),
+('2e656de1-6303-4101-a795-60b7e043565f', 4, 'This is a placeholder for service description'),
+('2e656de1-6303-4101-a795-60b7e043565f', 5, 'This is a placeholder for service description'),
+('2e656de1-6303-4101-a795-60b7e043565f', 6, 'This is a placeholder for service description'),
+('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 1, 'This is a placeholder for service description'),
+('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 2, 'This is a placeholder for service description'),
+('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 3, 'This is a placeholder for service description'),
+('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 4, 'This is a placeholder for service description'),
+('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 5, 'This is a placeholder for service description'),
+('38ae9168-fac8-4f5e-81fc-81532ace5e5d', 6, 'This is a placeholder for service description'),
+('4410b5b1-34f3-40e9-8729-41871298d95d', 1, 'This is a placeholder for service description'),
+('4410b5b1-34f3-40e9-8729-41871298d95d', 2, 'This is a placeholder for service description'),
+('4410b5b1-34f3-40e9-8729-41871298d95d', 3, 'This is a placeholder for service description'),
+('4410b5b1-34f3-40e9-8729-41871298d95d', 4, 'This is a placeholder for service description'),
+('4410b5b1-34f3-40e9-8729-41871298d95d', 5, 'This is a placeholder for service description'),
+('4410b5b1-34f3-40e9-8729-41871298d95d', 6, 'This is a placeholder for service description'),
+('45b1f0c3-93eb-474e-967a-e706125be91f', 1, 'This is a placeholder for service description'),
+('45b1f0c3-93eb-474e-967a-e706125be91f', 2, 'This is a placeholder for service description'),
+('45b1f0c3-93eb-474e-967a-e706125be91f', 3, 'This is a placeholder for service description'),
+('45b1f0c3-93eb-474e-967a-e706125be91f', 4, 'This is a placeholder for service description'),
+('45b1f0c3-93eb-474e-967a-e706125be91f', 5, 'This is a placeholder for service description'),
+('45b1f0c3-93eb-474e-967a-e706125be91f', 6, 'This is a placeholder for service description'),
+('499426c9-4571-47c9-96ba-feafb36905f0', 1, 'This is a placeholder for service description'),
+('499426c9-4571-47c9-96ba-feafb36905f0', 2, 'This is a placeholder for service description'),
+('499426c9-4571-47c9-96ba-feafb36905f0', 3, 'This is a placeholder for service description'),
+('499426c9-4571-47c9-96ba-feafb36905f0', 4, 'This is a placeholder for service description'),
+('499426c9-4571-47c9-96ba-feafb36905f0', 5, 'This is a placeholder for service description'),
+('499426c9-4571-47c9-96ba-feafb36905f0', 6, 'This is a placeholder for service description'),
+('4fefd738-2157-41a3-b782-6fb1138d474f', 1, 'This is a placeholder for service description'),
+('4fefd738-2157-41a3-b782-6fb1138d474f', 2, 'This is a placeholder for service description'),
+('4fefd738-2157-41a3-b782-6fb1138d474f', 3, 'This is a placeholder for service description'),
+('4fefd738-2157-41a3-b782-6fb1138d474f', 4, 'This is a placeholder for service description'),
+('4fefd738-2157-41a3-b782-6fb1138d474f', 5, 'This is a placeholder for service description'),
+('4fefd738-2157-41a3-b782-6fb1138d474f', 6, 'This is a placeholder for service description'),
+('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 1, 'This is a placeholder for service description'),
+('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 2, 'This is a placeholder for service description'),
+('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 3, 'This is a placeholder for service description'),
+('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 4, 'This is a placeholder for service description'),
+('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 5, 'This is a placeholder for service description'),
+('548a8ac0-6431-4a4f-8f16-02fdccdc8511', 6, 'This is a placeholder for service description'),
+('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 1, 'This is a placeholder for service description'),
+('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 2, 'This is a placeholder for service description'),
+('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 3, 'This is a placeholder for service description'),
+('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 4, 'This is a placeholder for service description'),
+('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 5, 'This is a placeholder for service description'),
+('56b13634-9a5d-4ddb-a798-0fdfdc3afb50', 6, 'This is a placeholder for service description'),
+('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 1, 'This is a placeholder for service description'),
+('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 2, 'This is a placeholder for service description'),
+('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 3, 'This is a placeholder for service description'),
+('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 4, 'This is a placeholder for service description'),
+('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 5, 'This is a placeholder for service description'),
+('684fb1c1-d5dd-41f1-9df4-fb0656f01023', 6, 'This is a placeholder for service description'),
+('72e0126a-208b-400b-99aa-81cc4da09b39', 1, 'This is a placeholder for service description'),
+('72e0126a-208b-400b-99aa-81cc4da09b39', 2, 'This is a placeholder for service description'),
+('72e0126a-208b-400b-99aa-81cc4da09b39', 3, 'This is a placeholder for service description'),
+('72e0126a-208b-400b-99aa-81cc4da09b39', 4, 'This is a placeholder for service description'),
+('72e0126a-208b-400b-99aa-81cc4da09b39', 5, 'This is a placeholder for service description'),
+('72e0126a-208b-400b-99aa-81cc4da09b39', 6, 'This is a placeholder for service description'),
+('77537c42-a9dc-4a4a-858d-8325c69c1e86', 1, 'This is a placeholder for service description'),
+('77537c42-a9dc-4a4a-858d-8325c69c1e86', 2, 'This is a placeholder for service description'),
+('77537c42-a9dc-4a4a-858d-8325c69c1e86', 3, 'This is a placeholder for service description'),
+('77537c42-a9dc-4a4a-858d-8325c69c1e86', 4, 'This is a placeholder for service description'),
+('77537c42-a9dc-4a4a-858d-8325c69c1e86', 5, 'This is a placeholder for service description'),
+('77537c42-a9dc-4a4a-858d-8325c69c1e86', 6, 'This is a placeholder for service description'),
+('77c7f270-684c-492c-9f56-5b4b347ce766', 1, 'This is a placeholder for service description'),
+('77c7f270-684c-492c-9f56-5b4b347ce766', 2, 'This is a placeholder for service description'),
+('77c7f270-684c-492c-9f56-5b4b347ce766', 3, 'This is a placeholder for service description'),
+('77c7f270-684c-492c-9f56-5b4b347ce766', 4, 'This is a placeholder for service description'),
+('77c7f270-684c-492c-9f56-5b4b347ce766', 5, 'This is a placeholder for service description'),
+('77c7f270-684c-492c-9f56-5b4b347ce766', 6, 'This is a placeholder for service description'),
+('783dc5d7-7e60-4932-8473-8bd98fe12407', 1, 'This is a placeholder for service description'),
+('783dc5d7-7e60-4932-8473-8bd98fe12407', 2, 'This is a placeholder for service description'),
+('783dc5d7-7e60-4932-8473-8bd98fe12407', 3, 'This is a placeholder for service description'),
+('783dc5d7-7e60-4932-8473-8bd98fe12407', 4, 'This is a placeholder for service description'),
+('783dc5d7-7e60-4932-8473-8bd98fe12407', 5, 'This is a placeholder for service description'),
+('783dc5d7-7e60-4932-8473-8bd98fe12407', 6, 'This is a placeholder for service description'),
+('822c424d-9398-4290-806a-f55a47b4e6b4', 1, 'This is a placeholder for service description'),
+('822c424d-9398-4290-806a-f55a47b4e6b4', 2, 'This is a placeholder for service description'),
+('822c424d-9398-4290-806a-f55a47b4e6b4', 3, 'This is a placeholder for service description'),
+('822c424d-9398-4290-806a-f55a47b4e6b4', 4, 'This is a placeholder for service description'),
+('822c424d-9398-4290-806a-f55a47b4e6b4', 5, 'This is a placeholder for service description'),
+('822c424d-9398-4290-806a-f55a47b4e6b4', 6, 'This is a placeholder for service description'),
+('823553b1-5879-4829-9643-aa04d3726d9a', 1, 'This is a placeholder for service description'),
+('823553b1-5879-4829-9643-aa04d3726d9a', 2, 'This is a placeholder for service description'),
+('823553b1-5879-4829-9643-aa04d3726d9a', 3, 'This is a placeholder for service description'),
+('823553b1-5879-4829-9643-aa04d3726d9a', 4, 'This is a placeholder for service description'),
+('823553b1-5879-4829-9643-aa04d3726d9a', 5, 'This is a placeholder for service description'),
+('823553b1-5879-4829-9643-aa04d3726d9a', 6, 'This is a placeholder for service description'),
+('834689cb-3441-45b5-aad5-a6f5b678ffbe', 1, 'This is a placeholder for service description'),
+('834689cb-3441-45b5-aad5-a6f5b678ffbe', 2, 'This is a placeholder for service description'),
+('834689cb-3441-45b5-aad5-a6f5b678ffbe', 3, 'This is a placeholder for service description'),
+('834689cb-3441-45b5-aad5-a6f5b678ffbe', 4, 'This is a placeholder for service description'),
+('834689cb-3441-45b5-aad5-a6f5b678ffbe', 5, 'This is a placeholder for service description'),
+('834689cb-3441-45b5-aad5-a6f5b678ffbe', 6, 'This is a placeholder for service description'),
+('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 1, 'This is a placeholder for service description'),
+('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 2, 'This is a placeholder for service description'),
+('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 3, 'This is a placeholder for service description'),
+('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 4, 'This is a placeholder for service description'),
+('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 5, 'This is a placeholder for service description'),
+('83b45dc1-b565-4a10-87b4-b6c9b4d6083b', 6, 'This is a placeholder for service description'),
+('880255c5-7178-4be9-bfdd-bac6c527603b', 1, 'This is a placeholder for service description'),
+('880255c5-7178-4be9-bfdd-bac6c527603b', 2, 'This is a placeholder for service description'),
+('880255c5-7178-4be9-bfdd-bac6c527603b', 3, 'This is a placeholder for service description'),
+('880255c5-7178-4be9-bfdd-bac6c527603b', 4, 'This is a placeholder for service description'),
+('880255c5-7178-4be9-bfdd-bac6c527603b', 5, 'This is a placeholder for service description'),
+('880255c5-7178-4be9-bfdd-bac6c527603b', 6, 'This is a placeholder for service description'),
+('95721563-3de0-4def-9b71-1219096d35f9', 1, 'This is a placeholder for service description'),
+('95721563-3de0-4def-9b71-1219096d35f9', 2, 'This is a placeholder for service description'),
+('95721563-3de0-4def-9b71-1219096d35f9', 3, 'This is a placeholder for service description'),
+('95721563-3de0-4def-9b71-1219096d35f9', 4, 'This is a placeholder for service description'),
+('95721563-3de0-4def-9b71-1219096d35f9', 5, 'This is a placeholder for service description'),
+('95721563-3de0-4def-9b71-1219096d35f9', 6, 'This is a placeholder for service description'),
+('9a282921-32a9-4605-85e2-e6f03fc262ea', 1, 'This is a placeholder for service description'),
+('9a282921-32a9-4605-85e2-e6f03fc262ea', 2, 'This is a placeholder for service description'),
+('9a282921-32a9-4605-85e2-e6f03fc262ea', 3, 'This is a placeholder for service description'),
+('9a282921-32a9-4605-85e2-e6f03fc262ea', 4, 'This is a placeholder for service description'),
+('9a282921-32a9-4605-85e2-e6f03fc262ea', 5, 'This is a placeholder for service description'),
+('9a282921-32a9-4605-85e2-e6f03fc262ea', 6, 'This is a placeholder for service description'),
+('9fb47ded-13f4-47e9-a625-e12d56bb141e', 1, 'This is a placeholder for service description'),
+('9fb47ded-13f4-47e9-a625-e12d56bb141e', 2, 'This is a placeholder for service description'),
+('9fb47ded-13f4-47e9-a625-e12d56bb141e', 3, 'This is a placeholder for service description'),
+('9fb47ded-13f4-47e9-a625-e12d56bb141e', 4, 'This is a placeholder for service description'),
+('9fb47ded-13f4-47e9-a625-e12d56bb141e', 5, 'This is a placeholder for service description'),
+('9fb47ded-13f4-47e9-a625-e12d56bb141e', 6, 'This is a placeholder for service description'),
+('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 1, 'This is a placeholder for service description'),
+('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 2, 'This is a placeholder for service description'),
+('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 3, 'This is a placeholder for service description'),
+('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 4, 'This is a placeholder for service description'),
+('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 5, 'This is a placeholder for service description'),
+('a11b6f1d-2c3a-4bd2-acc4-89c68d297548', 6, 'This is a placeholder for service description'),
+('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 1, 'This is a placeholder for service description'),
+('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 2, 'This is a placeholder for service description'),
+('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 3, 'This is a placeholder for service description'),
+('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 4, 'This is a placeholder for service description'),
+('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 5, 'This is a placeholder for service description'),
+('a14fba0d-4fd4-4a0f-b518-4cf519e921db', 6, 'This is a placeholder for service description'),
+('aa56125d-3737-47eb-b80d-29f779458fd1', 1, 'This is a placeholder for service description'),
+('aa56125d-3737-47eb-b80d-29f779458fd1', 2, 'This is a placeholder for service description'),
+('aa56125d-3737-47eb-b80d-29f779458fd1', 3, 'This is a placeholder for service description'),
+('aa56125d-3737-47eb-b80d-29f779458fd1', 4, 'This is a placeholder for service description'),
+('aa56125d-3737-47eb-b80d-29f779458fd1', 5, 'This is a placeholder for service description'),
+('aa56125d-3737-47eb-b80d-29f779458fd1', 6, 'This is a placeholder for service description'),
+('aadc1c86-6f7d-47a9-bef7-91e287bea554', 1, 'This is a placeholder for service description'),
+('aadc1c86-6f7d-47a9-bef7-91e287bea554', 2, 'This is a placeholder for service description'),
+('aadc1c86-6f7d-47a9-bef7-91e287bea554', 3, 'This is a placeholder for service description'),
+('aadc1c86-6f7d-47a9-bef7-91e287bea554', 4, 'This is a placeholder for service description'),
+('aadc1c86-6f7d-47a9-bef7-91e287bea554', 5, 'This is a placeholder for service description'),
+('aadc1c86-6f7d-47a9-bef7-91e287bea554', 6, 'This is a placeholder for service description'),
+('b0537103-e6b7-4099-b234-b375318c2f67', 1, 'This is a placeholder for service description'),
+('b0537103-e6b7-4099-b234-b375318c2f67', 2, 'This is a placeholder for service description'),
+('b0537103-e6b7-4099-b234-b375318c2f67', 3, 'This is a placeholder for service description'),
+('b0537103-e6b7-4099-b234-b375318c2f67', 4, 'This is a placeholder for service description'),
+('b0537103-e6b7-4099-b234-b375318c2f67', 5, 'This is a placeholder for service description'),
+('b0537103-e6b7-4099-b234-b375318c2f67', 6, 'This is a placeholder for service description'),
+('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 1, 'This is a placeholder for service description'),
+('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 2, 'This is a placeholder for service description'),
+('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 3, 'This is a placeholder for service description'),
+('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 4, 'This is a placeholder for service description'),
+('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 5, 'This is a placeholder for service description'),
+('b707e8d4-2aed-4c20-9ad7-19f4652b172b', 6, 'This is a placeholder for service description'),
+('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 1, 'This is a placeholder for service description'),
+('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 2, 'This is a placeholder for service description'),
+('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 3, 'This is a placeholder for service description'),
+('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 4, 'This is a placeholder for service description'),
+('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 5, 'This is a placeholder for service description'),
+('b92cf681-5e46-4870-bbde-ca8b8c5c2618', 6, 'This is a placeholder for service description'),
+('c5c0e988-16ea-45eb-bb18-3271580f6b37', 1, 'This is a placeholder for service description'),
+('c5c0e988-16ea-45eb-bb18-3271580f6b37', 2, 'This is a placeholder for service description'),
+('c5c0e988-16ea-45eb-bb18-3271580f6b37', 3, 'This is a placeholder for service description'),
+('c5c0e988-16ea-45eb-bb18-3271580f6b37', 4, 'This is a placeholder for service description'),
+('c5c0e988-16ea-45eb-bb18-3271580f6b37', 5, 'This is a placeholder for service description'),
+('c5c0e988-16ea-45eb-bb18-3271580f6b37', 6, 'This is a placeholder for service description'),
+('cc34d780-53ef-46f4-85f8-891d4e45a708', 1, 'This is a placeholder for service description'),
+('cc34d780-53ef-46f4-85f8-891d4e45a708', 2, 'This is a placeholder for service description'),
+('cc34d780-53ef-46f4-85f8-891d4e45a708', 3, 'This is a placeholder for service description'),
+('cc34d780-53ef-46f4-85f8-891d4e45a708', 4, 'This is a placeholder for service description'),
+('cc34d780-53ef-46f4-85f8-891d4e45a708', 5, 'This is a placeholder for service description'),
+('cc34d780-53ef-46f4-85f8-891d4e45a708', 6, 'This is a placeholder for service description'),
+('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 1, 'This is a placeholder for service description'),
+('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 2, 'This is a placeholder for service description'),
+('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 3, 'This is a placeholder for service description'),
+('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 4, 'This is a placeholder for service description'),
+('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 5, 'This is a placeholder for service description'),
+('ccc7aac4-6fc4-44bf-9a33-9c0a8850ad28', 6, 'This is a placeholder for service description'),
+('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 1, 'This is a placeholder for service description'),
+('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 2, 'This is a placeholder for service description'),
+('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 3, 'This is a placeholder for service description'),
+('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 4, 'This is a placeholder for service description'),
+('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 5, 'This is a placeholder for service description'),
+('cdc899ce-593a-4724-8e6f-c607ef6b31bd', 6, 'This is a placeholder for service description'),
+('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 1, 'This is a placeholder for service description'),
+('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 2, 'This is a placeholder for service description'),
+('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 3, 'This is a placeholder for service description'),
+('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 4, 'This is a placeholder for service description'),
+('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 5, 'This is a placeholder for service description'),
+('d3a1fb43-211d-4198-8b6d-5c18780ac9df', 6, 'This is a placeholder for service description'),
+('db213975-5c45-420f-b247-d235deb81f1b', 1, 'This is a placeholder for service description'),
+('db213975-5c45-420f-b247-d235deb81f1b', 2, 'This is a placeholder for service description'),
+('db213975-5c45-420f-b247-d235deb81f1b', 3, 'This is a placeholder for service description'),
+('db213975-5c45-420f-b247-d235deb81f1b', 4, 'This is a placeholder for service description'),
+('db213975-5c45-420f-b247-d235deb81f1b', 5, 'This is a placeholder for service description'),
+('db213975-5c45-420f-b247-d235deb81f1b', 6, 'This is a placeholder for service description'),
+('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 1, 'This is a placeholder for service description'),
+('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 2, 'This is a placeholder for service description'),
+('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 3, 'This is a placeholder for service description'),
+('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 4, 'This is a placeholder for service description'),
+('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 5, 'This is a placeholder for service description'),
+('dd3d43fc-4246-4f24-a91a-8aa6ee0b703a', 6, 'This is a placeholder for service description'),
+('de18472b-5e38-4682-9dec-3a358f883c57', 1, 'This is a placeholder for service description'),
+('de18472b-5e38-4682-9dec-3a358f883c57', 2, 'This is a placeholder for service description'),
+('de18472b-5e38-4682-9dec-3a358f883c57', 3, 'This is a placeholder for service description'),
+('de18472b-5e38-4682-9dec-3a358f883c57', 4, 'This is a placeholder for service description'),
+('de18472b-5e38-4682-9dec-3a358f883c57', 5, 'This is a placeholder for service description'),
+('de18472b-5e38-4682-9dec-3a358f883c57', 6, 'This is a placeholder for service description'),
+('deb8d435-e12c-4b58-b0a1-ff070b21a676', 1, 'This is a placeholder for service description'),
+('deb8d435-e12c-4b58-b0a1-ff070b21a676', 2, 'This is a placeholder for service description'),
+('deb8d435-e12c-4b58-b0a1-ff070b21a676', 3, 'This is a placeholder for service description'),
+('deb8d435-e12c-4b58-b0a1-ff070b21a676', 4, 'This is a placeholder for service description'),
+('deb8d435-e12c-4b58-b0a1-ff070b21a676', 5, 'This is a placeholder for service description'),
+('deb8d435-e12c-4b58-b0a1-ff070b21a676', 6, 'This is a placeholder for service description'),
+('df212c34-2c42-4689-a7c4-f13ca5fe3512', 1, 'This is a placeholder for service description'),
+('df212c34-2c42-4689-a7c4-f13ca5fe3512', 2, 'This is a placeholder for service description'),
+('df212c34-2c42-4689-a7c4-f13ca5fe3512', 3, 'This is a placeholder for service description'),
+('df212c34-2c42-4689-a7c4-f13ca5fe3512', 4, 'This is a placeholder for service description'),
+('df212c34-2c42-4689-a7c4-f13ca5fe3512', 5, 'This is a placeholder for service description'),
+('df212c34-2c42-4689-a7c4-f13ca5fe3512', 6, 'This is a placeholder for service description'),
+('e282de86-715d-4d8c-803a-5bbb1ded5454', 1, 'This is a placeholder for service description'),
+('e282de86-715d-4d8c-803a-5bbb1ded5454', 2, 'This is a placeholder for service description'),
+('e282de86-715d-4d8c-803a-5bbb1ded5454', 3, 'This is a placeholder for service description'),
+('e282de86-715d-4d8c-803a-5bbb1ded5454', 4, 'This is a placeholder for service description'),
+('e282de86-715d-4d8c-803a-5bbb1ded5454', 5, 'This is a placeholder for service description'),
+('e282de86-715d-4d8c-803a-5bbb1ded5454', 6, 'This is a placeholder for service description'),
+('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 1, 'This is a placeholder for service description'),
+('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 2, 'This is a placeholder for service description'),
+('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 3, 'This is a placeholder for service description'),
+('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 4, 'This is a placeholder for service description'),
+('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 5, 'This is a placeholder for service description'),
+('e8cb6342-7f1c-4799-9cf2-f635bca2e872', 6, 'This is a placeholder for service description'),
+('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 1, 'This is a placeholder for service description'),
+('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 2, 'This is a placeholder for service description'),
+('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 3, 'This is a placeholder for service description'),
+('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 4, 'This is a placeholder for service description'),
+('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 5, 'This is a placeholder for service description'),
+('ec450401-582f-4c0b-ba3d-43e0d9e0b67c', 6, 'This is a placeholder for service description'),
+('eec8fb55-d134-4b04-a609-cf28de827963', 1, 'This is a placeholder for service description'),
+('eec8fb55-d134-4b04-a609-cf28de827963', 2, 'This is a placeholder for service description'),
+('eec8fb55-d134-4b04-a609-cf28de827963', 3, 'This is a placeholder for service description'),
+('eec8fb55-d134-4b04-a609-cf28de827963', 4, 'This is a placeholder for service description'),
+('eec8fb55-d134-4b04-a609-cf28de827963', 5, 'This is a placeholder for service description'),
+('eec8fb55-d134-4b04-a609-cf28de827963', 6, 'This is a placeholder for service description'),
+('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 1, 'This is a placeholder for service description'),
+('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 2, 'This is a placeholder for service description'),
 ('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 3, 'Mariatjenestens description'),
-('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 4, 'test'),
-('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 5, 'test'),
-('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 6, 'test'),
-('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 1, 'test'),
-('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 2, 'test'),
-('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 3, 'test'),
-('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 4, 'test'),
-('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 5, 'test'),
-('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 6, 'test');
+('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 4, 'This is a placeholder for service description'),
+('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 5, 'This is a placeholder for service description'),
+('fc1ce52f-f072-4874-98ce-bf2b4a8be641', 6, 'This is a placeholder for service description'),
+('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 1, 'This is a placeholder for service description'),
+('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 2, 'This is a placeholder for service description'),
+('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 3, 'This is a placeholder for service description'),
+('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 4, 'This is a placeholder for service description'),
+('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 5, 'This is a placeholder for service description'),
+('fc4ca574-d334-4a7f-9c91-4b1aba49c27b', 6, 'This is a placeholder for service description');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `signup_tokens`
+-- Struktur-dump for tabellen `signup_tokens`
 --
 
 CREATE TABLE `signup_tokens` (
@@ -1444,7 +1444,7 @@ CREATE TABLE `signup_tokens` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `signup_tokens`
+-- Data dump for tabellen `signup_tokens`
 --
 
 INSERT INTO `signup_tokens` (`signup_token_pk`, `service_fk`, `token_hash`, `created_at`, `expires_at`, `used_at`) VALUES
@@ -1454,31 +1454,31 @@ INSERT INTO `signup_tokens` (`signup_token_pk`, `service_fk`, `token_hash`, `cre
 ('c174e273-0af8-4b44-99d0-6b39f85a7ad0', '73a8ade7-c6cb-4602-bcfb-460522190e87', 'b004db61283673c525c1d3d6596611aca38cfb742d4f0b987c71effbc19f1ddb', '2026-12-21 15:34:43', '2026-12-28 15:34:43', '2026-12-21 18:38:58');
 
 --
--- Indexes for dumped tables
+-- Begrænsninger for dumpede tabeller
 --
 
 --
--- Indexes for table `accommodations`
+-- Indeks for tabel `accommodations`
 --
 ALTER TABLE `accommodations`
   ADD PRIMARY KEY (`accommodation_fk`,`service_fk`),
   ADD KEY `fk_accommodation_service` (`service_fk`);
 
 --
--- Indexes for table `accommodation_trans`
+-- Indeks for tabel `accommodation_trans`
 --
 ALTER TABLE `accommodation_trans`
   ADD PRIMARY KEY (`accommodation_fk`,`lang_fk`),
   ADD KEY `fk_accommodation_trans_lang` (`lang_fk`);
 
 --
--- Indexes for table `accommodation_types`
+-- Indeks for tabel `accommodation_types`
 --
 ALTER TABLE `accommodation_types`
   ADD PRIMARY KEY (`accommodation_pk`);
 
 --
--- Indexes for table `accounts`
+-- Indeks for tabel `accounts`
 --
 ALTER TABLE `accounts`
   ADD PRIMARY KEY (`account_pk`,`service_fk`),
@@ -1487,26 +1487,26 @@ ALTER TABLE `accounts`
   ADD KEY `fk_account_service` (`service_fk`);
 
 --
--- Indexes for table `day_names`
+-- Indeks for tabel `day_names`
 --
 ALTER TABLE `day_names`
   ADD PRIMARY KEY (`day_name_pk`);
 
 --
--- Indexes for table `day_name_trans`
+-- Indeks for tabel `day_name_trans`
 --
 ALTER TABLE `day_name_trans`
   ADD PRIMARY KEY (`day_name_fk`,`lang_fk`),
   ADD KEY `fk_name_trans_lang` (`lang_fk`);
 
 --
--- Indexes for table `langs`
+-- Indeks for tabel `langs`
 --
 ALTER TABLE `langs`
   ADD PRIMARY KEY (`lang_pk`);
 
 --
--- Indexes for table `opening_hours`
+-- Indeks for tabel `opening_hours`
 --
 ALTER TABLE `opening_hours`
   ADD PRIMARY KEY (`opening_hours_pk`),
@@ -1514,62 +1514,63 @@ ALTER TABLE `opening_hours`
   ADD KEY `fk_opening_hours_service` (`service_fk`);
 
 --
--- Indexes for table `opening_hours_notes`
+-- Indeks for tabel `opening_hours_notes`
 --
 ALTER TABLE `opening_hours_notes`
   ADD PRIMARY KEY (`opening_hours_note_pk`),
   ADD UNIQUE KEY `service_fk` (`service_fk`);
 
 --
--- Indexes for table `opening_hours_notes_trans`
+-- Indeks for tabel `opening_hours_notes_trans`
 --
 ALTER TABLE `opening_hours_notes_trans`
   ADD PRIMARY KEY (`opening_hours_note_fk`,`lang_fk`),
   ADD KEY `lang_fk` (`lang_fk`);
 
 --
--- Indexes for table `organisations`
+-- Indeks for tabel `organisations`
 --
 ALTER TABLE `organisations`
   ADD PRIMARY KEY (`organisation_pk`);
 
 --
--- Indexes for table `posts`
+-- Indeks for tabel `posts`
 --
 ALTER TABLE `posts`
   ADD PRIMARY KEY (`post_pk`),
   ADD KEY `fk_post_service` (`service_fk`);
 
 --
--- Indexes for table `post_trans`
+-- Indeks for tabel `post_trans`
 --
 ALTER TABLE `post_trans`
   ADD PRIMARY KEY (`post_fk`,`lang_fk`),
   ADD KEY `fk_post_trans_lang` (`lang_fk`);
 
 --
--- Indexes for table `services`
+-- Indeks for tabel `services`
 --
 ALTER TABLE `services`
   ADD PRIMARY KEY (`service_pk`),
   ADD KEY `fk_services_organisation` (`organisation_fk`);
 
 --
--- Indexes for table `service_descriptions`
+-- Indeks for tabel `service_descriptions`
 --
 ALTER TABLE `service_descriptions`
-  ADD PRIMARY KEY (`service_description_pk`,`service_fk`),
+  ADD PRIMARY KEY (`service_description_pk`),
+  ADD UNIQUE KEY `service_fk` (`service_fk`),
   ADD KEY `fk_service_description_service` (`service_fk`);
 
 --
--- Indexes for table `service_description_trans`
+-- Indeks for tabel `service_description_trans`
 --
 ALTER TABLE `service_description_trans`
   ADD PRIMARY KEY (`service_description_fk`,`lang_fk`),
   ADD KEY `fk_description_trans_lang` (`lang_fk`);
 
 --
--- Indexes for table `signup_tokens`
+-- Indeks for tabel `signup_tokens`
 --
 ALTER TABLE `signup_tokens`
   ADD PRIMARY KEY (`signup_token_pk`),
@@ -1577,90 +1578,90 @@ ALTER TABLE `signup_tokens`
   ADD KEY `service_fk` (`service_fk`);
 
 --
--- Constraints for dumped tables
+-- Begrænsninger for dumpede tabeller
 --
 
 --
--- Constraints for table `accommodations`
+-- Begrænsninger for tabel `accommodations`
 --
 ALTER TABLE `accommodations`
   ADD CONSTRAINT `fk_accommodation_accommondation_type` FOREIGN KEY (`accommodation_fk`) REFERENCES `accommodation_types` (`accommodation_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_accommodation_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `accommodation_trans`
+-- Begrænsninger for tabel `accommodation_trans`
 --
 ALTER TABLE `accommodation_trans`
   ADD CONSTRAINT `fk_accommodation_trans_accommodation_type` FOREIGN KEY (`accommodation_fk`) REFERENCES `accommodation_types` (`accommodation_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_accommodation_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `accounts`
+-- Begrænsninger for tabel `accounts`
 --
 ALTER TABLE `accounts`
   ADD CONSTRAINT `fk_account_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `day_name_trans`
+-- Begrænsninger for tabel `day_name_trans`
 --
 ALTER TABLE `day_name_trans`
   ADD CONSTRAINT `fk_name_trans_day_name` FOREIGN KEY (`day_name_fk`) REFERENCES `day_names` (`day_name_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_name_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `opening_hours`
+-- Begrænsninger for tabel `opening_hours`
 --
 ALTER TABLE `opening_hours`
   ADD CONSTRAINT `fk_opening_hours_day` FOREIGN KEY (`day_name_fk`) REFERENCES `day_names` (`day_name_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_opening_hours_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `opening_hours_notes`
+-- Begrænsninger for tabel `opening_hours_notes`
 --
 ALTER TABLE `opening_hours_notes`
   ADD CONSTRAINT `opening_hours_notes_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `opening_hours_notes_trans`
+-- Begrænsninger for tabel `opening_hours_notes_trans`
 --
 ALTER TABLE `opening_hours_notes_trans`
   ADD CONSTRAINT `opening_hours_notes_trans_ibfk_1` FOREIGN KEY (`opening_hours_note_fk`) REFERENCES `opening_hours_notes` (`opening_hours_note_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `opening_hours_notes_trans_ibfk_2` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `posts`
+-- Begrænsninger for tabel `posts`
 --
 ALTER TABLE `posts`
   ADD CONSTRAINT `fk_post_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `post_trans`
+-- Begrænsninger for tabel `post_trans`
 --
 ALTER TABLE `post_trans`
   ADD CONSTRAINT `fk_post_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_post_trans_post` FOREIGN KEY (`post_fk`) REFERENCES `posts` (`post_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `services`
+-- Begrænsninger for tabel `services`
 --
 ALTER TABLE `services`
   ADD CONSTRAINT `fk_services_organisation` FOREIGN KEY (`organisation_fk`) REFERENCES `organisations` (`organisation_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `service_descriptions`
+-- Begrænsninger for tabel `service_descriptions`
 --
 ALTER TABLE `service_descriptions`
   ADD CONSTRAINT `fk_service_description_service` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `service_description_trans`
+-- Begrænsninger for tabel `service_description_trans`
 --
 ALTER TABLE `service_description_trans`
   ADD CONSTRAINT `fk_description_trans_lang` FOREIGN KEY (`lang_fk`) REFERENCES `langs` (`lang_pk`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_description_trans_service` FOREIGN KEY (`service_description_fk`) REFERENCES `service_descriptions` (`service_description_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `signup_tokens`
+-- Begrænsninger for tabel `signup_tokens`
 --
 ALTER TABLE `signup_tokens`
   ADD CONSTRAINT `signup_tokens_ibfk_1` FOREIGN KEY (`service_fk`) REFERENCES `services` (`service_pk`) ON DELETE CASCADE ON UPDATE CASCADE;
