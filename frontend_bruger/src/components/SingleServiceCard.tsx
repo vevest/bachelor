@@ -51,10 +51,11 @@ export default function SingleServiceCard({ service }: Props) {
               )}
               <Grid gap="xs" className="service-details">
                 <h1>{service.service_name}</h1>
-                {address && <p>{address}</p>}
+                 {service.service_description?.trim() && <p>{service.service_description}</p>}
               </Grid>
             </Flex>
-            {service.service_description?.trim() && <p>{service.service_description}</p>}
+            {address && <p>{address}</p>}
+           
             {hasLocation(service) && (
               <Flex>
                 <Button theme="info" href={`/map?service=${encodeURIComponent(service.slug)}`}>

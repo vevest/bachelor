@@ -40,10 +40,10 @@ export default function ServiceCard({ service }: { service: service }) {
             )}
             <Grid gap="xs" className="service-details">
               <h2>{service.service_name}</h2>
-              {address && <small>{address}</small>}
+              {description && <p>{descriptionPreview(description)}</p>}
             </Grid>
           </Flex>
-          {description && <p>{descriptionPreview(description)}</p>}
+          {address && <small>{address}</small>}
         </Grid>
 
         {service.service_accommodations.length > 0 && (
