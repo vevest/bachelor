@@ -11,9 +11,12 @@ function descriptionPreview(text: string) {
 
   const preview = text.slice(0, descriptionMaxLength);
   const lastSpace = preview.lastIndexOf(" ");
-  return (lastSpace > 0 && text[descriptionMaxLength] !== " "
-    ? preview.slice(0, lastSpace)
-    : preview).trimEnd() + "…";
+  return (
+    (lastSpace > 0 && text[descriptionMaxLength] !== " "
+      ? preview.slice(0, lastSpace)
+      : preview
+    ).trimEnd() + "…"
+  );
 }
 
 export default function ServiceCard({ service }: { service: service }) {
@@ -35,7 +38,9 @@ export default function ServiceCard({ service }: { service: service }) {
                 height={48}
                 lazy
                 style={{ objectFit: "contain" }}
-                onError={(e) => { e.currentTarget.style.display = "none"; }}
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
               />
             )}
             <Grid gap="xs" className="service-details">
@@ -49,7 +54,10 @@ export default function ServiceCard({ service }: { service: service }) {
         {service.service_accommodations.length > 0 && (
           <Flex wrap="wrap" gap="sm" alignment={{ vertical: "center" }}>
             {service.service_accommodations.map((item) => {
-              const icon = accommodationIcons[`../assets/icons/${item.accommodation_icon}`];
+              const icon =
+                accommodationIcons[
+                  `../assets/icons/${item.accommodation_icon}`
+                ];
               return icon ? (
                 <Image
                   key={item.id}
@@ -71,7 +79,7 @@ export default function ServiceCard({ service }: { service: service }) {
             See more
           </Button>
           <Button theme="outline" href={`/map?service=${service.slug}`}>
-            Directions
+            Show on map
           </Button>
         </Grid>
       </Flex>

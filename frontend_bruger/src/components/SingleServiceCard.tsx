@@ -3,11 +3,21 @@ import { Badge, Button, Card, Flex, Grid, Icon, Image } from "webcoreui/react";
 import type { service } from "../types/service.type";
 import { accommodationIcons } from "../utils/accommodationIcons";
 import { isFullDay } from "../utils/openingHours.utils";
-import { hasLocation, serviceAddress } from "../utils/serviceAddress";
+import {
+  addressToGoogleMaps,
+  hasLocation,
+  serviceAddress,
+} from "../utils/serviceAddress";
 import OpenUntil from "./OpenUntil";
 
 const weekdays = [
-  "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
 ];
 
 type Props = { service: service };
@@ -26,14 +36,21 @@ export default function SingleServiceCard({ service }: Props) {
   return (
     <main className="service-page">
       <Grid gap="default">
-        <Flex wrap="wrap" gap="sm" alignment={{ horizontal: "between", vertical: "center" }}>
-          <Button theme="flat" onClick={() => {
-            if (document.referrer.startsWith(window.location.origin + "/")) {
-              window.history.back();
-            } else {
-              window.location.href = "/feed";
-            }
-          }}>
+        <Flex
+          wrap="wrap"
+          gap="sm"
+          alignment={{ horizontal: "between", vertical: "center" }}
+        >
+          <Button
+            theme="flat"
+            onClick={() => {
+              if (document.referrer.startsWith(window.location.origin + "/")) {
+                window.history.back();
+              } else {
+                window.location.href = "/feed";
+              }
+            }}
+          >
             <Icon type="chevron-left" size={16} />
             Go back
           </Button>
@@ -44,22 +61,35 @@ export default function SingleServiceCard({ service }: Props) {
           <Grid gap="md">
             <Flex alignment={{ vertical: "center" }} gap="md">
               {logo && (
-                <Image src={logo} alt="" width={56} height={56}
+                <Image
+                  src={logo}
+                  alt=""
+                  width={56}
+                  height={56}
                   style={{ objectFit: "contain" }}
-                  onError={(e) => { e.currentTarget.style.display = "none"; }}
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
                 />
               )}
               <Grid gap="xs" className="service-details">
                 <h1>{service.service_name}</h1>
-                 {service.service_description?.trim() && <p>{service.service_description}</p>}
+                {service.service_description?.trim() && (
+                  <p>{service.service_description}</p>
+                )}
               </Grid>
             </Flex>
             {address && <p>{address}</p>}
-           
             {hasLocation(service) && (
               <Flex>
-                <Button theme="info" href={`/map?service=${encodeURIComponent(service.slug)}`}>
-                  Show on map
+                <Button
+                  theme="info"
+                  href={
+                    addressToGoogleMaps(service) ??
+                    `/map?service=${encodeURIComponent(service.slug)}`
+                  }
+                >
+                  Directions via google maps
                   <Icon type="chevron-right" size={16} />
                 </Button>
               </Flex>
@@ -76,10 +106,15 @@ export default function SingleServiceCard({ service }: Props) {
                   <h2>What’s available</h2>
                   <Flex wrap="wrap" gap="sm">
                     {service.service_accommodations.map((item) => {
-                      const icon = accommodationIcons[`../assets/icons/${item.accommodation_icon}`];
+                      const icon =
+                        accommodationIcons[
+                          `../assets/icons/${item.accommodation_icon}`
+                        ];
                       return (
                         <Badge theme="outline" key={item.id}>
-                          {icon && <Image src={icon} width={24} height={24} alt="" />}
+                          {icon && (
+                            <Image src={icon} width={24} height={24} alt="" />
+                          )}
                           {item.label}
                         </Badge>
                       );
@@ -98,7 +133,9 @@ export default function SingleServiceCard({ service }: Props) {
             {service.service_news.map((post, index) => (
               <Card Element="article" key={index}>
                 <Grid gap="sm">
-                  <small><time dateTime={post.date}>{post.date}</time></small>
+                  <small>
+                    <time dateTime={post.date}>{post.date}</time>
+                  </small>
                   <h3>{post.title}</h3>
                   <p>{post.description}</p>
                 </Grid>
@@ -118,10 +155,16 @@ function Hours({ service, today }: Props & { today: number }) {
         <h2>Opening hours</h2>
         <Grid gap="sm">
           {Object.entries(service.opening_hours.weekly).map(([day, hours]) => (
-            <Flex key={day} wrap="wrap" gap="xs"
-              alignment={{ horizontal: "between", vertical: "start" }}>
+            <Flex
+              key={day}
+              wrap="wrap"
+              gap="xs"
+              alignment={{ horizontal: "between", vertical: "start" }}
+            >
               {Number(day) === today ? (
-                <Badge theme="info" aria-current="date">{weekdays[today]}</Badge>
+                <Badge theme="info" aria-current="date">
+                  {weekdays[today]}
+                </Badge>
               ) : (
                 <span>{weekdays[Number(day)]}</span>
               )}
@@ -129,15 +172,18 @@ function Hours({ service, today }: Props & { today: number }) {
                 {!hours.length && <span>Closed</span>}
                 {hours.map((hour) => (
                   <span key={hour.opens}>
-                    {isFullDay(hour) ? "Open 24 hours" :
-                      `${hour.opens}–${hour.closes}${hour.closes < hour.opens ? " (+1 day)" : ""}`}
+                    {isFullDay(hour)
+                      ? "Open 24 hours"
+                      : `${hour.opens}–${hour.closes}${hour.closes < hour.opens ? " (+1 day)" : ""}`}
                   </span>
                 ))}
               </Grid>
             </Flex>
           ))}
         </Grid>
-        {service.opening_hours_note?.trim() && <p>{service.opening_hours_note}</p>}
+        {service.opening_hours_note?.trim() && (
+          <p>{service.opening_hours_note}</p>
+        )}
       </Grid>
     </Card>
   );
