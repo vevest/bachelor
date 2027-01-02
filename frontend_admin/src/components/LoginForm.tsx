@@ -1,5 +1,5 @@
 import { Field, ValidatedForm } from "./ValidatedForm";
-import { Button, Card, Grid } from "webcoreui/react";
+import { Button, Card, Grid, Badge } from "webcoreui/react";
 import { useEffect, useState, type SubmitEvent } from "react";
 import { checkLogin } from "../utils/checkLogin.utils";
 
@@ -90,7 +90,11 @@ export default function LoginForm() {
               autoComplete="current-password"
               required
             />
-            {error && <p role="alert">{error}</p>}
+            {error && (
+              <Badge role="alert" theme="alert">
+                {error}
+              </Badge>
+            )}
             <Button type="submit" disabled={pending}>
               {pending ? "Logging in..." : "Log in"}
             </Button>

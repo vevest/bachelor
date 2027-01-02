@@ -5,7 +5,6 @@ import { getServices } from "../utils/api";
 const services = await getServices("en");
 ---
 
-<!-- TODO: make open services be at the top -->
 <Layout>
   <main class="feed-wrapper">
     <Feed services={services} client:load />

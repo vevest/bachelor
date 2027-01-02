@@ -19,7 +19,7 @@ function descriptionPreview(text: string) {
   );
 }
 
-export default function ServiceCard({ service }: { service: service }) {
+export default function ServiceCard({ service, now }: { service: service; now: Date }) {
   const address = serviceAddress(service);
   const logo = service.service_logo?.trim();
   const description = service.service_description?.trim();
@@ -28,7 +28,7 @@ export default function ServiceCard({ service }: { service: service }) {
     <Card Element="article" className="feed-service-card">
       <Flex direction="column" gap="md" className="feed-card-content">
         <Grid gap="sm">
-          <OpenUntil openingHours={service.opening_hours} />
+          <OpenUntil openingHours={service.opening_hours} now={now} />
           <Flex gap="sm" alignment={{ vertical: "center" }}>
             {logo && (
               <Image
